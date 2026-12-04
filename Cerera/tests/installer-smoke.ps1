@@ -2,7 +2,7 @@ param([ValidateSet('Install','Check','Uninstall')][string]$Action = 'Install')
 $ErrorActionPreference = 'Stop'
 $component = Split-Path $PSScriptRoot -Parent
 $testRoot = Join-Path $component '.verify\installer-smoke'
-$installPath = Join-Path $testRoot 'Установка с пробелами\Cerera'
+$installPath = Join-Path $testRoot 'Установка с пробелами 路径\Cerera'
 $desktopLink = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Cerera.lnk'
 $startMenu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Cerera'
 $backup = Join-Path $testRoot 'desktop-original.lnk'
@@ -23,9 +23,16 @@ function Test-SameWindowsPath([string]$Actual, [string]$Expected) {
 
 function Assert-ShortcutTarget([string]$ShortcutPath, [string]$Expected) {
   if (-not (Test-Path -LiteralPath $ShortcutPath -PathType Leaf)) { throw "Missing shortcut: $ShortcutPath" }
-  $shortcut = $shell.CreateShortcut($ShortcutPath)
-  if (-not (Test-SameWindowsPath $shortcut.TargetPath $Expected) -or -not [string]::IsNullOrWhiteSpace($shortcut.Arguments)) {
-    throw "Invalid shortcut '$ShortcutPath': expected '$Expected' with no arguments; actual '$($shortcut.TargetPath)' with arguments '$($shortcut.Arguments)'."
+  # WScript.Shell.TargetPath loses characters outside the system ANSI code page.
+  # Shell.Application reads the Unicode target stored in the same .lnk file.
+  $folder = $shell.NameSpace([IO.Path]::GetDirectoryName($ShortcutPath))
+  if ($null -eq $folder) { throw "Cannot read shortcut folder: $ShortcutPath" }
+  $item = $folder.ParseName([IO.Path]::GetFileName($ShortcutPath))
+  if ($null -eq $item) { throw "Cannot read shortcut: $ShortcutPath" }
+  $shortcut = $item.GetLink
+  if ($null -eq $shortcut) { throw "Invalid shell link: $ShortcutPath" }
+  if (-not (Test-SameWindowsPath $shortcut.Path $Expected) -or -not [string]::IsNullOrWhiteSpace($shortcut.Arguments)) {
+    throw "Invalid shortcut '$ShortcutPath': expected '$Expected' with no arguments; actual '$($shortcut.Path)' with arguments '$($shortcut.Arguments)'."
   }
 }
 
@@ -53,7 +60,7 @@ if ($Action -ne 'Uninstall') {
   foreach ($relative in @('Cerera.exe','resources\app.asar','ReportEditor\Polya.exe','ReportEditor\resources\app.asar','Uninstall Cerera.exe')) {
     if (-not (Test-Path -LiteralPath (Join-Path $installPath $relative))) { throw ('Missing installed file: ' + $relative) }
   }
-  $shell = New-Object -ComObject WScript.Shell
+  $shell = New-Object -ComObject Shell.Application
   $main = Join-Path $installPath 'Cerera.exe'
   $editor = Join-Path $installPath 'ReportEditor\Polya.exe'
   Assert-ShortcutTarget $desktopLink $main

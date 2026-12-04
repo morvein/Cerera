@@ -103,7 +103,8 @@ jobs:
         run: |
           try {
             ./Cerera/tests/installer-smoke.ps1 -Action Install
-            $env:CERERA_TEST_EXECUTABLE = Join-Path $PWD 'Cerera/.verify/installer-smoke/Установка с пробелами/Cerera/Cerera.exe'
+            $installState = Get-Content -LiteralPath 'Cerera/.verify/installer-smoke/state.json' -Raw | ConvertFrom-Json
+            $env:CERERA_TEST_EXECUTABLE = Join-Path $installState.installPath 'Cerera.exe'
             node ./Cerera/tests/security-smoke.cjs
             if ($LASTEXITCODE -ne 0) { throw 'Installed Cerera smoke test failed' }
             Remove-Item Env:CERERA_TEST_EXECUTABLE
