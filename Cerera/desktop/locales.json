@@ -1,0 +1,7013 @@
+[
+  [
+    "Language",
+    "Язык"
+  ],
+  [
+    "Interface language",
+    "Язык интерфейса"
+  ],
+  [
+    "English",
+    "English"
+  ],
+  [
+    "Русский",
+    "Русский"
+  ],
+  [
+    "Settings",
+    "Настройки"
+  ],
+  [
+    "Dashboard",
+    "Обзор"
+  ],
+  [
+    "Investigations",
+    "Расследования"
+  ],
+  [
+    "Investigation",
+    "Расследование"
+  ],
+  [
+    "Intelligence Graph",
+    "Граф связей"
+  ],
+  [
+    "Systematisation",
+    "Систематизация"
+  ],
+  [
+    "Trash",
+    "Корзина"
+  ],
+  [
+    "Dossiers",
+    "Досье"
+  ],
+  [
+    "Dossier",
+    "Досье"
+  ],
+  [
+    "Reports",
+    "Отчеты"
+  ],
+  [
+    "Report",
+    "Отчет"
+  ],
+  [
+    "Hypotheses",
+    "Гипотезы"
+  ],
+  [
+    "Tool Catalog",
+    "Каталог инструментов"
+  ],
+  [
+    "Templates",
+    "Шаблоны"
+  ],
+  [
+    "Sources",
+    "Источники"
+  ],
+  [
+    "Entity Database",
+    "База объектов"
+  ],
+  [
+    "Sidebar",
+    "Боковая панель"
+  ],
+  [
+    "Main navigation",
+    "Основная навигация"
+  ],
+  [
+    "Workspace",
+    "Рабочее пространство"
+  ],
+  [
+    "Records and tools",
+    "Записи и инструменты"
+  ],
+  [
+    "Recent investigations",
+    "Недавние расследования"
+  ],
+  [
+    "Local profile",
+    "Локальный профиль"
+  ],
+  [
+    "Local workspace",
+    "Локальное пространство"
+  ],
+  [
+    "Local storage",
+    "Локальное хранилище"
+  ],
+  [
+    "Local investigation workspace",
+    "Локальное пространство для расследований"
+  ],
+  [
+    "New investigation",
+    "Новое расследование"
+  ],
+  [
+    "Create investigation",
+    "Создать расследование"
+  ],
+  [
+    "Search",
+    "Поиск"
+  ],
+  [
+    "Search workspace",
+    "Поиск в пространстве"
+  ],
+  [
+    "Search workspace entries",
+    "Поиск по записям"
+  ],
+  [
+    "Collapse sidebar",
+    "Свернуть панель"
+  ],
+  [
+    "Expand sidebar",
+    "Развернуть панель"
+  ],
+  [
+    "Account settings for {0}",
+    "Настройки профиля {0}"
+  ],
+  [
+    "Open recent investigation {0}",
+    "Открыть недавнее расследование {0}"
+  ],
+  [
+    "Search workspace (Ctrl K)",
+    "Поиск в пространстве (Ctrl K)"
+  ],
+  [
+    "Breadcrumb",
+    "Навигационная цепочка"
+  ],
+  [
+    "About",
+    "О приложении"
+  ],
+  [
+    "Account",
+    "Учетная запись"
+  ],
+  [
+    "Appearance",
+    "Внешний вид"
+  ],
+  [
+    "Theme",
+    "Тема"
+  ],
+  [
+    "Light",
+    "Светлая"
+  ],
+  [
+    "Dark",
+    "Темная"
+  ],
+  [
+    "Switch to dark theme",
+    "Включить темную тему"
+  ],
+  [
+    "Switch to light theme",
+    "Включить светлую тему"
+  ],
+  [
+    "Compact sidebar",
+    "Компактная боковая панель"
+  ],
+  [
+    "Reduced motion",
+    "Уменьшение анимации"
+  ],
+  [
+    "Manage appearance and your local account.",
+    "Настройте внешний вид и локальную учетную запись."
+  ],
+  [
+    "Applies across the workspace.",
+    "Применяется ко всему пространству."
+  ],
+  [
+    "Use icons for navigation.",
+    "Показывать только значки в навигации."
+  ],
+  [
+    "Turn off interface transitions.",
+    "Отключить анимацию интерфейса."
+  ],
+  [
+    "Workspace backup",
+    "Резервная копия пространства"
+  ],
+  [
+    "Back up workspace",
+    "Создать резервную копию"
+  ],
+  [
+    "Restore backup",
+    "Восстановить копию"
+  ],
+  [
+    "Change password",
+    "Изменить пароль"
+  ],
+  [
+    "Sign out",
+    "Выйти"
+  ],
+  [
+    "Report proofreading",
+    "Проверка текста отчета"
+  ],
+  [
+    "Sends the selected text to Google when you confirm a request.",
+    "Отправляет выделенный текст в Google после подтверждения запроса."
+  ],
+  [
+    "Manage API key",
+    "Управление API-ключом"
+  ],
+  [
+    "Create local account",
+    "Создать локальную учетную запись"
+  ],
+  [
+    "Welcome back",
+    "С возвращением"
+  ],
+  [
+    "Set up an encrypted workspace on this device.",
+    "Создайте зашифрованное пространство на этом устройстве."
+  ],
+  [
+    "Sign in to your investigation workspace.",
+    "Войдите в пространство для расследований."
+  ],
+  [
+    "Username",
+    "Имя пользователя"
+  ],
+  [
+    "Password",
+    "Пароль"
+  ],
+  [
+    "Enter your username",
+    "Введите имя пользователя"
+  ],
+  [
+    "Enter your password",
+    "Введите пароль"
+  ],
+  [
+    "At least 10 characters",
+    "Не менее 10 символов"
+  ],
+  [
+    "Show password",
+    "Показать пароль"
+  ],
+  [
+    "Hide password",
+    "Скрыть пароль"
+  ],
+  [
+    "Confirm password",
+    "Подтвердите пароль"
+  ],
+  [
+    "Remember me on this device",
+    "Запомнить меня на этом устройстве"
+  ],
+  [
+    "Please wait…",
+    "Подождите…"
+  ],
+  [
+    "Create account",
+    "Создать учетную запись"
+  ],
+  [
+    "Sign in",
+    "Войти"
+  ],
+  [
+    "Back to sign in",
+    "Вернуться ко входу"
+  ],
+  [
+    "Your workspace is stored locally on this device.",
+    "Ваше пространство хранится локально на этом устройстве."
+  ],
+  [
+    "Opening local workspace…",
+    "Открываем локальное пространство…"
+  ],
+  [
+    "Start Cerera from the desktop application.",
+    "Запустите Cerera через настольное приложение."
+  ],
+  [
+    "Current password",
+    "Текущий пароль"
+  ],
+  [
+    "New password",
+    "Новый пароль"
+  ],
+  [
+    "Confirm new password",
+    "Подтвердите новый пароль"
+  ],
+  [
+    "Save password",
+    "Сохранить пароль"
+  ],
+  [
+    "Password changed.",
+    "Пароль изменен."
+  ],
+  [
+    "The passwords do not match.",
+    "Пароли не совпадают."
+  ],
+  [
+    "Backup password",
+    "Пароль резервной копии"
+  ],
+  [
+    "Confirm backup password",
+    "Подтвердите пароль резервной копии"
+  ],
+  [
+    "Create encrypted backup",
+    "Создать зашифрованную копию"
+  ],
+  [
+    "Restore encrypted backup",
+    "Восстановить зашифрованную копию"
+  ],
+  [
+    "The backup password protects a copy of your investigations, evidence and library.",
+    "Пароль защищает копию ваших расследований, материалов и библиотеки."
+  ],
+  [
+    "Restoring adds copies of the investigations and library entries to the current profile.",
+    "Восстановление добавляет копии расследований и записей библиотеки в текущий профиль."
+  ],
+  [
+    "Working…",
+    "Выполняется…"
+  ],
+  [
+    "Choose destination",
+    "Выбрать место сохранения"
+  ],
+  [
+    "Choose backup file",
+    "Выбрать файл копии"
+  ],
+  [
+    "Encrypted backup saved.",
+    "Зашифрованная копия сохранена."
+  ],
+  [
+    "{0} investigations restored as copies.",
+    "Восстановлено расследований: {0}."
+  ],
+  [
+    "Cancel",
+    "Отмена"
+  ],
+  [
+    "Close",
+    "Закрыть"
+  ],
+  [
+    "Close dialog",
+    "Закрыть диалог"
+  ],
+  [
+    "Save",
+    "Сохранить"
+  ],
+  [
+    "Saved",
+    "Сохранено"
+  ],
+  [
+    "Saving…",
+    "Сохранение…"
+  ],
+  [
+    "Save changes",
+    "Сохранить изменения"
+  ],
+  [
+    "Unsaved changes",
+    "Несохраненные изменения"
+  ],
+  [
+    "Not saved",
+    "Не сохранено"
+  ],
+  [
+    "Retry",
+    "Повторить"
+  ],
+  [
+    "Retry save",
+    "Повторить сохранение"
+  ],
+  [
+    "Delete",
+    "Удалить"
+  ],
+  [
+    "Deleted",
+    "Удалено"
+  ],
+  [
+    "Restore",
+    "Восстановить"
+  ],
+  [
+    "Duplicate",
+    "Дублировать"
+  ],
+  [
+    "Edit",
+    "Изменить"
+  ],
+  [
+    "Open",
+    "Открыть"
+  ],
+  [
+    "New",
+    "Новый"
+  ],
+  [
+    "Add",
+    "Добавить"
+  ],
+  [
+    "Remove",
+    "Убрать"
+  ],
+  [
+    "Apply changes",
+    "Применить изменения"
+  ],
+  [
+    "Before",
+    "До"
+  ],
+  [
+    "After",
+    "После"
+  ],
+  [
+    "Optional",
+    "Необязательно"
+  ],
+  [
+    "None",
+    "Нет"
+  ],
+  [
+    "Never",
+    "Никогда"
+  ],
+  [
+    "Name",
+    "Название"
+  ],
+  [
+    "Title",
+    "Название"
+  ],
+  [
+    "Description",
+    "Описание"
+  ],
+  [
+    "Folder",
+    "Папка"
+  ],
+  [
+    "Folder name",
+    "Название папки"
+  ],
+  [
+    "Favorite",
+    "Избранное"
+  ],
+  [
+    "Favorites",
+    "Избранное"
+  ],
+  [
+    "Favorites only",
+    "Только избранное"
+  ],
+  [
+    "Favorite cases",
+    "Избранные расследования"
+  ],
+  [
+    "All folders",
+    "Все папки"
+  ],
+  [
+    "All types",
+    "Все типы"
+  ],
+  [
+    "By name",
+    "По названию"
+  ],
+  [
+    "Newest first",
+    "Сначала новые"
+  ],
+  [
+    "Recently opened",
+    "Недавно открытые"
+  ],
+  [
+    "Sort by",
+    "Сортировать по"
+  ],
+  [
+    "Filter by folder",
+    "Фильтр по папке"
+  ],
+  [
+    "Filter folder",
+    "Фильтр папки"
+  ],
+  [
+    "Filter by name or folder…",
+    "Поиск по названию или папке…"
+  ],
+  [
+    "Filter by name or details…",
+    "Поиск по названию или описанию…"
+  ],
+  [
+    "Filter cases…",
+    "Поиск расследований…"
+  ],
+  [
+    "Filter cases",
+    "Фильтр расследований"
+  ],
+  [
+    "Find a case…",
+    "Найти расследование…"
+  ],
+  [
+    "Clear filters",
+    "Сбросить фильтры"
+  ],
+  [
+    "Filters",
+    "Фильтры"
+  ],
+  [
+    "Groups",
+    "Группы"
+  ],
+  [
+    "Display",
+    "Отображение"
+  ],
+  [
+    "Forces",
+    "Силы"
+  ],
+  [
+    "Case map",
+    "Карта расследований"
+  ],
+  [
+    "Investigation map",
+    "Карта расследований"
+  ],
+  [
+    "Map controls",
+    "Управление картой"
+  ],
+  [
+    "Map case status",
+    "Статус расследования на карте"
+  ],
+  [
+    "Map case folder",
+    "Папка расследования на карте"
+  ],
+  [
+    "Map color by",
+    "Окраска карты"
+  ],
+  [
+    "Map node size",
+    "Размер узлов карты"
+  ],
+  [
+    "Map center force",
+    "Притяжение к центру"
+  ],
+  [
+    "Map repulsion",
+    "Отталкивание узлов"
+  ],
+  [
+    "Map zoom controls",
+    "Масштаб карты"
+  ],
+  [
+    "Filter map cases",
+    "Поиск на карте"
+  ],
+  [
+    "Cluster by folder",
+    "Группировать по папке"
+  ],
+  [
+    "Color by",
+    "Окрашивать по"
+  ],
+  [
+    "Show labels",
+    "Показывать подписи"
+  ],
+  [
+    "Node size",
+    "Размер узлов"
+  ],
+  [
+    "Enable physics",
+    "Включить физику"
+  ],
+  [
+    "Repulsion",
+    "Отталкивание"
+  ],
+  [
+    "Center force",
+    "Притяжение к центру"
+  ],
+  [
+    "Reset map view",
+    "Сбросить вид карты"
+  ],
+  [
+    "Reset forces",
+    "Сбросить силы"
+  ],
+  [
+    "Zoom in map",
+    "Приблизить карту"
+  ],
+  [
+    "Zoom out map",
+    "Отдалить карту"
+  ],
+  [
+    "Drag a case to move the map",
+    "Перетащите расследование для перемещения карты"
+  ],
+  [
+    "Your map is empty",
+    "Карта пока пуста"
+  ],
+  [
+    "No investigations yet",
+    "Пока нет расследований"
+  ],
+  [
+    "No investigations yet.",
+    "Пока нет расследований."
+  ],
+  [
+    "Create an investigation to place it on the map.",
+    "Создайте расследование, чтобы добавить его на карту."
+  ],
+  [
+    "No cases match your filters.",
+    "Нет расследований, соответствующих фильтрам."
+  ],
+  [
+    "No cases match",
+    "Расследования не найдены"
+  ],
+  [
+    "Choose another status or clear the search.",
+    "Выберите другой статус или сбросьте поиск."
+  ],
+  [
+    "Case list",
+    "Список расследований"
+  ],
+  [
+    "Case details",
+    "Сведения о расследовании"
+  ],
+  [
+    "Close case list",
+    "Закрыть список расследований"
+  ],
+  [
+    "Close case details",
+    "Закрыть сведения о расследовании"
+  ],
+  [
+    "Open case",
+    "Открыть расследование"
+  ],
+  [
+    "Edit case",
+    "Изменить расследование"
+  ],
+  [
+    "Duplicate case",
+    "Дублировать расследование"
+  ],
+  [
+    "Case name",
+    "Название расследования"
+  ],
+  [
+    "Case folder",
+    "Папка расследования"
+  ],
+  [
+    "New cases will appear here.",
+    "Здесь появятся новые расследования."
+  ],
+  [
+    "New record",
+    "Новая запись"
+  ],
+  [
+    "Active",
+    "Активно"
+  ],
+  [
+    "Completed",
+    "Завершено"
+  ],
+  [
+    "Archived",
+    "В архиве"
+  ],
+  [
+    "Status",
+    "Статус"
+  ],
+  [
+    "Created",
+    "Создано"
+  ],
+  [
+    "Last opened",
+    "Последнее открытие"
+  ],
+  [
+    "All investigations",
+    "Все расследования"
+  ],
+  [
+    "Browse investigations",
+    "Открыть список расследований"
+  ],
+  [
+    "Pick up where you left off.",
+    "Продолжите с того места, где остановились."
+  ],
+  [
+    "Investigation dashboard",
+    "Обзор расследования"
+  ],
+  [
+    "Case overview",
+    "Сведения о расследовании"
+  ],
+  [
+    "Case records",
+    "Записи расследования"
+  ],
+  [
+    "Recent activity",
+    "Последние действия"
+  ],
+  [
+    "No activity recorded.",
+    "Действий пока нет."
+  ],
+  [
+    "No description added.",
+    "Описание не добавлено."
+  ],
+  [
+    "Open a case to see it here.",
+    "Откройте расследование, чтобы оно появилось здесь."
+  ],
+  [
+    "Edit investigation",
+    "Изменить расследование"
+  ],
+  [
+    "Move investigation to trash?",
+    "Переместить расследование в корзину?"
+  ],
+  [
+    "Move to trash",
+    "Переместить в корзину"
+  ],
+  [
+    "Move to Trash",
+    "Переместить в корзину"
+  ],
+  [
+    "Moved to trash",
+    "Перемещено в корзину"
+  ],
+  [
+    "Deleted investigations",
+    "Удаленные расследования"
+  ],
+  [
+    "Trash is empty.",
+    "Корзина пуста."
+  ],
+  [
+    "Trash is empty",
+    "Корзина пуста"
+  ],
+  [
+    "Restore investigations to put them back on the map.",
+    "Восстановите расследования, чтобы вернуть их на карту."
+  ],
+  [
+    "Create case",
+    "Создать расследование"
+  ],
+  [
+    "Case details saved.",
+    "Сведения о расследовании сохранены."
+  ],
+  [
+    "Investigation created.",
+    "Расследование создано."
+  ],
+  [
+    "Investigation duplicated.",
+    "Расследование продублировано."
+  ],
+  [
+    "Investigation moved to Trash.",
+    "Расследование перемещено в корзину."
+  ],
+  [
+    "Investigation restored.",
+    "Расследование восстановлено."
+  ],
+  [
+    "Investigation imported.",
+    "Расследование импортировано."
+  ],
+  [
+    "Investigation exported.",
+    "Расследование экспортировано."
+  ],
+  [
+    "Investigation created",
+    "Расследование создано"
+  ],
+  [
+    "Case details updated",
+    "Сведения о расследовании изменены"
+  ],
+  [
+    "Investigation duplicated",
+    "Расследование продублировано"
+  ],
+  [
+    "Restored from trash",
+    "Восстановлено из корзины"
+  ],
+  [
+    "Graph created",
+    "Граф создан"
+  ],
+  [
+    "Graph renamed",
+    "Граф переименован"
+  ],
+  [
+    "Record created",
+    "Запись создана"
+  ],
+  [
+    "Record updated",
+    "Запись изменена"
+  ],
+  [
+    "Record moved to trash",
+    "Запись перемещена в корзину"
+  ],
+  [
+    "Record restored",
+    "Запись восстановлена"
+  ],
+  [
+    "Investigation imported",
+    "Расследование импортировано"
+  ],
+  [
+    "Import case",
+    "Импорт расследования"
+  ],
+  [
+    "Export case",
+    "Экспорт расследования"
+  ],
+  [
+    "Import investigation",
+    "Импорт расследования"
+  ],
+  [
+    "Export investigation",
+    "Экспорт расследования"
+  ],
+  [
+    "Export…",
+    "Экспорт…"
+  ],
+  [
+    "Exporting…",
+    "Экспорт…"
+  ],
+  [
+    "Export document",
+    "Экспорт документа"
+  ],
+  [
+    "Export graph",
+    "Экспорт графа"
+  ],
+  [
+    "Download PDF",
+    "Скачать PDF"
+  ],
+  [
+    "Document exported.",
+    "Документ экспортирован."
+  ],
+  [
+    "PDF report exported.",
+    "PDF-отчет экспортирован."
+  ],
+  [
+    "Attachment saved.",
+    "Вложение сохранено."
+  ],
+  [
+    "Evidence saved.",
+    "Материал сохранен."
+  ],
+  [
+    "Folder renamed.",
+    "Папка переименована."
+  ],
+  [
+    "Rename",
+    "Переименовать"
+  ],
+  [
+    "Rename folder",
+    "Переименовать папку"
+  ],
+  [
+    "Edit folder and favorite",
+    "Изменить папку и избранное"
+  ],
+  [
+    "Enter a folder name.",
+    "Введите название папки."
+  ],
+  [
+    "Enter a name.",
+    "Введите название."
+  ],
+  [
+    "Tag",
+    "Тег"
+  ],
+  [
+    "Tags",
+    "Теги"
+  ],
+  [
+    "Search scope",
+    "Область поиска"
+  ],
+  [
+    "Entire workspace",
+    "Все пространство"
+  ],
+  [
+    "Current investigation",
+    "Текущее расследование"
+  ],
+  [
+    "Searching…",
+    "Поиск…"
+  ],
+  [
+    "No records match this search.",
+    "Записи по запросу не найдены."
+  ],
+  [
+    "Type a name, tag or a phrase from a document.",
+    "Введите название, тег или фразу из документа."
+  ],
+  [
+    "Search cases, records and graphs…",
+    "Поиск расследований, записей и графов…"
+  ],
+  [
+    "Graph",
+    "Граф"
+  ],
+  [
+    "Graphs",
+    "Графы"
+  ],
+  [
+    "Nodes",
+    "Узлы"
+  ],
+  [
+    "Connections",
+    "Связи"
+  ],
+  [
+    "Open graphs",
+    "Открыть графы"
+  ],
+  [
+    "Manage graphs",
+    "Управление графами"
+  ],
+  [
+    "New graph",
+    "Новый граф"
+  ],
+  [
+    "Create graph",
+    "Создать граф"
+  ],
+  [
+    "Create first graph",
+    "Создать первый граф"
+  ],
+  [
+    "Graph name",
+    "Название графа"
+  ],
+  [
+    "Graphs in this investigation",
+    "Графы расследования"
+  ],
+  [
+    "Choose an investigation to open its graphs.",
+    "Выберите расследование, чтобы открыть его графы."
+  ],
+  [
+    "Create an investigation to add its first graph.",
+    "Создайте расследование, чтобы добавить граф."
+  ],
+  [
+    "No graphs yet",
+    "Пока нет графов"
+  ],
+  [
+    "No nodes yet",
+    "Пока нет узлов"
+  ],
+  [
+    "Place an object or paste an image or a link.",
+    "Добавьте объект, изображение или ссылку."
+  ],
+  [
+    "Opening graph editor…",
+    "Открываем редактор графов…"
+  ],
+  [
+    "Opening editor…",
+    "Открываем редактор…"
+  ],
+  [
+    "Opening section…",
+    "Открываем раздел…"
+  ],
+  [
+    "Loading graphs…",
+    "Загрузка графов…"
+  ],
+  [
+    "Loading investigations…",
+    "Загрузка расследований…"
+  ],
+  [
+    "Loading records…",
+    "Загрузка записей…"
+  ],
+  [
+    "Loading reports…",
+    "Загрузка отчетов…"
+  ],
+  [
+    "Loading image…",
+    "Загрузка изображения…"
+  ],
+  [
+    "Graph tools",
+    "Инструменты графа"
+  ],
+  [
+    "Graph zoom",
+    "Масштаб графа"
+  ],
+  [
+    "Investigation graph canvas",
+    "Холст графа расследования"
+  ],
+  [
+    "Board view",
+    "Вид доски"
+  ],
+  [
+    "Board minimap",
+    "Мини-карта доски"
+  ],
+  [
+    "Board outline",
+    "Содержание доски"
+  ],
+  [
+    "Close board outline",
+    "Закрыть содержание доски"
+  ],
+  [
+    "Frames & groups",
+    "Рамки и группы"
+  ],
+  [
+    "Frames &amp; groups",
+    "Рамки и группы"
+  ],
+  [
+    "Frame and group names will appear here.",
+    "Здесь появятся названия рамок и групп."
+  ],
+  [
+    "Focus board",
+    "Развернуть доску"
+  ],
+  [
+    "Exit board focus",
+    "Выйти из режима доски"
+  ],
+  [
+    "Focus mode",
+    "Режим фокуса"
+  ],
+  [
+    "Exit focus",
+    "Выйти из режима фокуса"
+  ],
+  [
+    "Pan",
+    "Перемещение"
+  ],
+  [
+    "Select",
+    "Выбор"
+  ],
+  [
+    "Place text",
+    "Добавить текст"
+  ],
+  [
+    "Place entity",
+    "Добавить объект"
+  ],
+  [
+    "Place frame",
+    "Добавить рамку"
+  ],
+  [
+    "Place sticky note",
+    "Добавить заметку"
+  ],
+  [
+    "Place shape",
+    "Добавить фигуру"
+  ],
+  [
+    "Draw with pen",
+    "Рисовать пером"
+  ],
+  [
+    "Connect nodes",
+    "Соединить узлы"
+  ],
+  [
+    "Attach files",
+    "Прикрепить файлы"
+  ],
+  [
+    "Snap to grid",
+    "Привязка к сетке"
+  ],
+  [
+    "Fit view",
+    "Показать все"
+  ],
+  [
+    "Zoom in",
+    "Приблизить"
+  ],
+  [
+    "Zoom out",
+    "Отдалить"
+  ],
+  [
+    "Undo",
+    "Отменить"
+  ],
+  [
+    "Redo",
+    "Повторить"
+  ],
+  [
+    "Delete selection",
+    "Удалить выбранное"
+  ],
+  [
+    "Duplicate selection",
+    "Дублировать выбранное"
+  ],
+  [
+    "Group selection",
+    "Сгруппировать выбранное"
+  ],
+  [
+    "Ungroup selection",
+    "Разгруппировать выбранное"
+  ],
+  [
+    "Align selection left",
+    "Выровнять слева"
+  ],
+  [
+    "Align selection top",
+    "Выровнять сверху"
+  ],
+  [
+    "Bring to front",
+    "На передний план"
+  ],
+  [
+    "Send to back",
+    "На задний план"
+  ],
+  [
+    "Selection",
+    "Выделение"
+  ],
+  [
+    "Object actions",
+    "Действия с объектом"
+  ],
+  [
+    "Delete object",
+    "Удалить объект"
+  ],
+  [
+    "Duplicate object",
+    "Дублировать объект"
+  ],
+  [
+    "Add entity",
+    "Добавить объект"
+  ],
+  [
+    "Add frame",
+    "Добавить рамку"
+  ],
+  [
+    "Add sticky note",
+    "Добавить заметку"
+  ],
+  [
+    "Add text",
+    "Добавить текст"
+  ],
+  [
+    "Add web link",
+    "Добавить веб-ссылку"
+  ],
+  [
+    "Add files",
+    "Добавить файлы"
+  ],
+  [
+    "Connect from here",
+    "Соединить отсюда"
+  ],
+  [
+    "Link case records",
+    "Связать с записями расследования"
+  ],
+  [
+    "Linked entity",
+    "Связанный объект"
+  ],
+  [
+    "Linked sources",
+    "Связанные источники"
+  ],
+  [
+    "Open link",
+    "Открыть ссылку"
+  ],
+  [
+    "Save attachment",
+    "Сохранить вложение"
+  ],
+  [
+    "Paste",
+    "Вставить"
+  ],
+  [
+    "Copy",
+    "Копировать"
+  ],
+  [
+    "Click the board and start typing.",
+    "Нажмите на холст и начните ввод."
+  ],
+  [
+    "Click the board to place an entity.",
+    "Нажмите на холст, чтобы добавить объект."
+  ],
+  [
+    "Click the board to place a frame.",
+    "Нажмите на холст, чтобы добавить рамку."
+  ],
+  [
+    "Click the board to place a note.",
+    "Нажмите на холст, чтобы добавить заметку."
+  ],
+  [
+    "Click the board to place a shape.",
+    "Нажмите на холст, чтобы добавить фигуру."
+  ],
+  [
+    "Drag to draw.",
+    "Перетаскивайте для рисования."
+  ],
+  [
+    "Drag to move around the board.",
+    "Перетаскивайте для перемещения по доске."
+  ],
+  [
+    "Choose the source object.",
+    "Выберите исходный объект."
+  ],
+  [
+    "Choose the destination object.",
+    "Выберите конечный объект."
+  ],
+  [
+    "Drag to select · Space + drag to pan",
+    "Перетаскивание — выделение · Пробел + перетаскивание — перемещение"
+  ],
+  [
+    "Node name",
+    "Название узла"
+  ],
+  [
+    "Node description",
+    "Описание узла"
+  ],
+  [
+    "Node appearance",
+    "Вид узла"
+  ],
+  [
+    "Object web address",
+    "Веб-адрес объекта"
+  ],
+  [
+    "Entity card",
+    "Карточка объекта"
+  ],
+  [
+    "Entity",
+    "Объект"
+  ],
+  [
+    "Entity type",
+    "Тип объекта"
+  ],
+  [
+    "Frame",
+    "Рамка"
+  ],
+  [
+    "Group",
+    "Группа"
+  ],
+  [
+    "Sticky note",
+    "Заметка"
+  ],
+  [
+    "Shape",
+    "Фигура"
+  ],
+  [
+    "Text label",
+    "Текстовая подпись"
+  ],
+  [
+    "Label",
+    "Подпись"
+  ],
+  [
+    "Label…",
+    "Подпись…"
+  ],
+  [
+    "Add a label",
+    "Добавить подпись"
+  ],
+  [
+    "Connection label",
+    "Подпись связи"
+  ],
+  [
+    "Graph connection",
+    "Связь графа"
+  ],
+  [
+    "Close connection editor",
+    "Закрыть редактор связи"
+  ],
+  [
+    "Connection style",
+    "Стиль связи"
+  ],
+  [
+    "Arrow direction",
+    "Направление стрелки"
+  ],
+  [
+    "Direction",
+    "Направление"
+  ],
+  [
+    "Dashed",
+    "Пунктир"
+  ],
+  [
+    "Delete connection",
+    "Удалить связь"
+  ],
+  [
+    "Straight",
+    "Прямая"
+  ],
+  [
+    "Curved",
+    "Кривая"
+  ],
+  [
+    "Smooth step",
+    "Ломаная со скруглением"
+  ],
+  [
+    "No arrow",
+    "Без стрелки"
+  ],
+  [
+    "Forward →",
+    "Вперед →"
+  ],
+  [
+    "Reverse ←",
+    "Назад ←"
+  ],
+  [
+    "Both ↔",
+    "В обе стороны ↔"
+  ],
+  [
+    "Board colors",
+    "Цвета доски"
+  ],
+  [
+    "Pen color",
+    "Цвет пера"
+  ],
+  [
+    "Pen stroke",
+    "Штрих пера"
+  ],
+  [
+    "Stroke width",
+    "Толщина линии"
+  ],
+  [
+    "Ink",
+    "Рисунок"
+  ],
+  [
+    "Freehand drawing area",
+    "Область рисования"
+  ],
+  [
+    "Canvas text",
+    "Текст на холсте"
+  ],
+  [
+    "Edit selection",
+    "Изменить выбранное"
+  ],
+  [
+    "Edit selection (F2)",
+    "Изменить выбранное (F2)"
+  ],
+  [
+    "Duplicate selection (Ctrl+D)",
+    "Дублировать выбранное (Ctrl+D)"
+  ],
+  [
+    "Place text (T)",
+    "Добавить текст (T)"
+  ],
+  [
+    "Lock text",
+    "Заблокировать текст"
+  ],
+  [
+    "Unlock text",
+    "Разблокировать текст"
+  ],
+  [
+    "Delete text",
+    "Удалить текст"
+  ],
+  [
+    "Font",
+    "Шрифт"
+  ],
+  [
+    "Font size",
+    "Размер шрифта"
+  ],
+  [
+    "Formatting",
+    "Форматирование"
+  ],
+  [
+    "Bold",
+    "Полужирный"
+  ],
+  [
+    "Bold text",
+    "Полужирный текст"
+  ],
+  [
+    "Italic",
+    "Курсив"
+  ],
+  [
+    "Italic text",
+    "Курсивный текст"
+  ],
+  [
+    "Underline",
+    "Подчеркивание"
+  ],
+  [
+    "Text color",
+    "Цвет текста"
+  ],
+  [
+    "Highlight",
+    "Маркер"
+  ],
+  [
+    "No highlight",
+    "Без выделения"
+  ],
+  [
+    "Automatic color",
+    "Автоматический цвет"
+  ],
+  [
+    "Custom color",
+    "Свой цвет"
+  ],
+  [
+    "Align left",
+    "Выровнять слева"
+  ],
+  [
+    "Align top",
+    "Выровнять сверху"
+  ],
+  [
+    "Text alignment",
+    "Выравнивание текста"
+  ],
+  [
+    "Left",
+    "Слева"
+  ],
+  [
+    "Center",
+    "По центру"
+  ],
+  [
+    "Right",
+    "Справа"
+  ],
+  [
+    "Justify",
+    "По ширине"
+  ],
+  [
+    "Bulleted list",
+    "Маркированный список"
+  ],
+  [
+    "Numbered list",
+    "Нумерованный список"
+  ],
+  [
+    "Bulleted text list",
+    "Маркированный список"
+  ],
+  [
+    "Numbered text list",
+    "Нумерованный список"
+  ],
+  [
+    "Line spacing",
+    "Межстрочный интервал"
+  ],
+  [
+    "Width",
+    "Ширина"
+  ],
+  [
+    "Height",
+    "Высота"
+  ],
+  [
+    "Padding",
+    "Внутренний отступ"
+  ],
+  [
+    "Background",
+    "Фон"
+  ],
+  [
+    "Background color",
+    "Цвет фона"
+  ],
+  [
+    "Background image",
+    "Фоновое изображение"
+  ],
+  [
+    "Background fit",
+    "Масштаб фона"
+  ],
+  [
+    "Rectangle",
+    "Прямоугольник"
+  ],
+  [
+    "Rounded rectangle",
+    "Скругленный прямоугольник"
+  ],
+  [
+    "Oval",
+    "Овал"
+  ],
+  [
+    "Diamond",
+    "Ромб"
+  ],
+  [
+    "Mint",
+    "Мятный"
+  ],
+  [
+    "Lilac",
+    "Сиреневый"
+  ],
+  [
+    "Clay",
+    "Глиняный"
+  ],
+  [
+    "Sky",
+    "Небесный"
+  ],
+  [
+    "Sand",
+    "Песочный"
+  ],
+  [
+    "Rose",
+    "Розовый"
+  ],
+  [
+    "Yellow",
+    "Желтый"
+  ],
+  [
+    "Blue",
+    "Синий"
+  ],
+  [
+    "Green",
+    "Зеленый"
+  ],
+  [
+    "Pink",
+    "Розовый"
+  ],
+  [
+    "Neutral",
+    "Нейтральный"
+  ],
+  [
+    "Add attribute",
+    "Добавить атрибут"
+  ],
+  [
+    "Add row",
+    "Добавить строку"
+  ],
+  [
+    "All reports",
+    "Все отчеты"
+  ],
+  [
+    "Back to editing",
+    "Вернуться к редактированию"
+  ],
+  [
+    "Clean text",
+    "Очистить текст"
+  ],
+  [
+    "Copy command",
+    "Копировать команду"
+  ],
+  [
+    "Duplicate report",
+    "Дублировать отчет"
+  ],
+  [
+    "Evidence files",
+    "Файлы материалов"
+  ],
+  [
+    "Gemini",
+    "Gemini"
+  ],
+  [
+    "Import PDF",
+    "Импорт PDF"
+  ],
+  [
+    "Link",
+    "Ссылка"
+  ],
+  [
+    "Page numbers",
+    "Номера страниц"
+  ],
+  [
+    "Photo",
+    "Фото"
+  ],
+  [
+    "Place a sticky note",
+    "Добавить заметку"
+  ],
+  [
+    "Preview",
+    "Предпросмотр"
+  ],
+  [
+    "Preview unavailable",
+    "Предпросмотр недоступен"
+  ],
+  [
+    "Properties",
+    "Свойства"
+  ],
+  [
+    "Show margin guides",
+    "Показать направляющие полей"
+  ],
+  [
+    "Text",
+    "Текст"
+  ],
+  [
+    "of",
+    "из"
+  ],
+  [
+    "sections",
+    "разделов"
+  ],
+  [
+    "sections filled",
+    "разделов заполнено"
+  ],
+  [
+    "selected",
+    "выбрано"
+  ],
+  [
+    "· Double-click to open",
+    "· Двойной щелчок — открыть"
+  ],
+  [
+    "· {0} selected",
+    "· {0} выбрано"
+  ],
+  [
+    "Superscript",
+    "Верхний индекс"
+  ],
+  [
+    "Insert table of contents",
+    "Вставить оглавление"
+  ],
+  [
+    "Graphic mark",
+    "Графический знак"
+  ],
+  [
+    "Add TTF / OTF",
+    "Добавить TTF / OTF"
+  ],
+  [
+    "Add source",
+    "Добавить источник"
+  ],
+  [
+    "Headings will appear here while you edit.",
+    "Заголовки появятся здесь во время редактирования."
+  ],
+  [
+    "Bookmarks",
+    "Закладки"
+  ],
+  [
+    "Strikethrough",
+    "Зачёркивание"
+  ],
+  [
+    "Logo",
+    "Логотип"
+  ],
+  [
+    "Subscript",
+    "Нижний индекс"
+  ],
+  [
+    "New page",
+    "Новый лист"
+  ],
+  [
+    "New report",
+    "Новый отчёт"
+  ],
+  [
+    "Clear formatting",
+    "Очистить форматирование"
+  ],
+  [
+    "Transfer to Report",
+    "Перенести в Report"
+  ],
+  [
+    "Apply formatting",
+    "Применить оформление"
+  ],
+  [
+    "Block size",
+    "Размер блока"
+  ],
+  [
+    "Copy formatting",
+    "Скопировать оформление"
+  ],
+  [
+    "Create style",
+    "Создать стиль"
+  ],
+  [
+    "Save page template",
+    "Сохранить шаблон листа"
+  ],
+  [
+    "Header row",
+    "Строка заголовка"
+  ],
+  [
+    "Clear selection",
+    "Убрать выделение"
+  ],
+  [
+    "Highlight color",
+    "Цвет выделения"
+  ],
+  [
+    "Export PDF",
+    "Экспорт PDF"
+  ],
+  [
+    "characters",
+    "зн."
+  ],
+  [
+    "words",
+    "слов"
+  ],
+  [
+    "pp.",
+    "стр."
+  ],
+  [
+    "01 / Start a report",
+    "01 / Создать отчет"
+  ],
+  [
+    "02 / Your reports",
+    "02 / Ваши отчеты"
+  ],
+  [
+    "A4 export · Enter after a heading starts body text",
+    "Экспорт A4 · Enter после заголовка начинает основной текст"
+  ],
+  [
+    "A4 page {0}",
+    "Страница A4 {0}"
+  ],
+  [
+    "Add a block…",
+    "Добавить блок…"
+  ],
+  [
+    "Add an API key from Google AI Studio. It is stored encrypted in this profile.",
+    "Добавьте API-ключ из Google AI Studio. Он хранится в профиле в зашифрованном виде."
+  ],
+  [
+    "Add document block",
+    "Добавить блок документа"
+  ],
+  [
+    "Add link",
+    "Добавить ссылку"
+  ],
+  [
+    "Add page",
+    "Добавить страницу"
+  ],
+  [
+    "Add the item to the investigation first.",
+    "Сначала добавьте элемент в расследование."
+  ],
+  [
+    "Add {0}",
+    "Добавить {0}"
+  ],
+  [
+    "Adding images…",
+    "Добавление изображений…"
+  ],
+  [
+    "Align {0}",
+    "Выравнивание: {0}"
+  ],
+  [
+    "An API key is saved for this profile.",
+    "API-ключ сохранен в этом профиле."
+  ],
+  [
+    "Apply correction",
+    "Применить исправление"
+  ],
+  [
+    "Apply link",
+    "Применить ссылку"
+  ],
+  [
+    "Apply template",
+    "Применить шаблон"
+  ],
+  [
+    "Archive record",
+    "Архивировать запись"
+  ],
+  [
+    "Attribute {0} name",
+    "Название атрибута {0}"
+  ],
+  [
+    "Attribute {0} value",
+    "Значение атрибута {0}"
+  ],
+  [
+    "Attributes",
+    "Атрибуты"
+  ],
+  [
+    "Back to records",
+    "Вернуться к записям"
+  ],
+  [
+    "Block editor",
+    "Редактор блоков"
+  ],
+  [
+    "Block text",
+    "Текст блока"
+  ],
+  [
+    "CONTENTS",
+    "СОДЕРЖАНИЕ"
+  ],
+  [
+    "Cards view",
+    "Карточки"
+  ],
+  [
+    "Case image…",
+    "Изображение расследования…"
+  ],
+  [
+    "Choose a reference",
+    "Выбрать ссылку"
+  ],
+  [
+    "Choose a template above to create your first report.",
+    "Выберите шаблон выше, чтобы создать первый отчет."
+  ],
+  [
+    "Choose a template, organise your findings and download a finished PDF.",
+    "Выберите шаблон, структурируйте сведения и скачайте готовый PDF."
+  ],
+  [
+    "Choose a template…",
+    "Выбрать шаблон…"
+  ],
+  [
+    "Choose an existing item",
+    "Выбрать существующий элемент"
+  ],
+  [
+    "Choose an investigation to open this section.",
+    "Выберите расследование, чтобы открыть раздел."
+  ],
+  [
+    "Choose graph",
+    "Выбрать граф"
+  ],
+  [
+    "Close preview",
+    "Закрыть предпросмотр"
+  ],
+  [
+    "Contradicting",
+    "Опровергает"
+  ],
+  [
+    "Copy to library",
+    "Скопировать в библиотеку"
+  ],
+  [
+    "Correct with Gemini",
+    "Исправить с помощью Gemini"
+  ],
+  [
+    "Create a graph to map the connections in",
+    "Создайте граф для отображения связей в"
+  ],
+  [
+    "Create an investigation to start a report.",
+    "Создайте расследование, чтобы начать отчет."
+  ],
+  [
+    "Create an investigation to start adding records.",
+    "Создайте расследование, чтобы добавлять записи."
+  ],
+  [
+    "Create page layout",
+    "Создать макет страниц"
+  ],
+  [
+    "Create {0}",
+    "Создать {0}"
+  ],
+  [
+    "Custom {0}",
+    "Свой вариант: {0}"
+  ],
+  [
+    "Delete block {0}",
+    "Удалить блок {0}"
+  ],
+  [
+    "Delete page",
+    "Удалить страницу"
+  ],
+  [
+    "Deleted reports will appear here.",
+    "Здесь появятся удаленные отчеты."
+  ],
+  [
+    "Detach {0}",
+    "Открепить {0}"
+  ],
+  [
+    "Discard changes",
+    "Отменить изменения"
+  ],
+  [
+    "Displayed text",
+    "Отображаемый текст"
+  ],
+  [
+    "Document",
+    "Документ"
+  ],
+  [
+    "Document outline",
+    "Содержание документа"
+  ],
+  [
+    "Drag the corner to resize the image.",
+    "Перетащите угол, чтобы изменить размер изображения."
+  ],
+  [
+    "Edit link",
+    "Изменить ссылку"
+  ],
+  [
+    "Evidence role for {0}",
+    "Роль материала для {0}"
+  ],
+  [
+    "Fill and crop",
+    "Заполнить и обрезать"
+  ],
+  [
+    "Fill template →",
+    "Заполнить шаблон →"
+  ],
+  [
+    "Filter record type",
+    "Фильтр типа записи"
+  ],
+  [
+    "Fit",
+    "Вписать"
+  ],
+  [
+    "Fit report width",
+    "Вписать отчет по ширине"
+  ],
+  [
+    "Fit to content",
+    "Подогнать по содержимому"
+  ],
+  [
+    "Fit width",
+    "По ширине"
+  ],
+  [
+    "Gemini API key",
+    "API-ключ Gemini"
+  ],
+  [
+    "Google AI Studio API key",
+    "API-ключ Google AI Studio"
+  ],
+  [
+    "Google Gemini receives the selected fragment below when you choose Send to Gemini.",
+    "После нажатия «Отправить в Gemini» выделенный фрагмент ниже будет отправлен в Google Gemini."
+  ],
+  [
+    "Heading",
+    "Заголовок"
+  ],
+  [
+    "Heading level",
+    "Уровень заголовка"
+  ],
+  [
+    "Heading text",
+    "Текст заголовка"
+  ],
+  [
+    "Image",
+    "Изображение"
+  ],
+  [
+    "Image unavailable",
+    "Изображение недоступно"
+  ],
+  [
+    "Incoming connection to {0}",
+    "Входящая связь с {0}"
+  ],
+  [
+    "Insert case image",
+    "Вставить изображение расследования"
+  ],
+  [
+    "Insert link",
+    "Вставить ссылку"
+  ],
+  [
+    "Insert web link",
+    "Вставить веб-ссылку"
+  ],
+  [
+    "Insert {0}",
+    "Вставить {0}"
+  ],
+  [
+    "Introduction / scope",
+    "Введение / рамки"
+  ],
+  [
+    "JSON document",
+    "Документ JSON"
+  ],
+  [
+    "Link a record",
+    "Связать запись"
+  ],
+  [
+    "Link address",
+    "Адрес ссылки"
+  ],
+  [
+    "Link an entry…",
+    "Связать запись…"
+  ],
+  [
+    "Link evidence file",
+    "Связать файл материала"
+  ],
+  [
+    "List view",
+    "Список"
+  ],
+  [
+    "Map case {0}",
+    "Расследование на карте: {0}"
+  ],
+  [
+    "Monospace",
+    "Моноширинный"
+  ],
+  [
+    "Move block {0} earlier",
+    "Переместить блок {0} выше"
+  ],
+  [
+    "Move block {0} later",
+    "Переместить блок {0} ниже"
+  ],
+  [
+    "Move page down",
+    "Переместить страницу вниз"
+  ],
+  [
+    "Move page up",
+    "Переместить страницу вверх"
+  ],
+  [
+    "Move record to Trash?",
+    "Переместить запись в корзину?"
+  ],
+  [
+    "Move report to trash",
+    "Переместить отчет в корзину"
+  ],
+  [
+    "Name this report",
+    "Назовите отчет"
+  ],
+  [
+    "New {0}",
+    "Новый элемент: {0}"
+  ],
+  [
+    "No entries yet. Add a row to record your findings.",
+    "Записей пока нет. Добавьте строку для ввода сведений."
+  ],
+  [
+    "No items match these filters.",
+    "Нет элементов, соответствующих фильтрам."
+  ],
+  [
+    "No items yet.",
+    "Пока нет элементов."
+  ],
+  [
+    "No matching records",
+    "Записи не найдены"
+  ],
+  [
+    "No matching reports",
+    "Отчеты не найдены"
+  ],
+  [
+    "No spacing changes found.",
+    "Изменений пробелов не найдено."
+  ],
+  [
+    "No {0} yet",
+    "Пока нет: {0}"
+  ],
+  [
+    "Only filled fields and rows appear in the PDF.",
+    "В PDF попадут только заполненные поля и строки."
+  ],
+  [
+    "Open report link",
+    "Открыть ссылку отчета"
+  ],
+  [
+    "Open source",
+    "Открыть источник"
+  ],
+  [
+    "Optional caption",
+    "Необязательная подпись"
+  ],
+  [
+    "Optional folder name",
+    "Необязательное название папки"
+  ],
+  [
+    "Optional introduction to the report…",
+    "Необязательное введение к отчету…"
+  ],
+  [
+    "Organize {0}",
+    "Упорядочить {0}"
+  ],
+  [
+    "Outgoing connection from {0}",
+    "Исходящая связь от {0}"
+  ],
+  [
+    "PDF preview",
+    "Предпросмотр PDF"
+  ],
+  [
+    "PNG image",
+    "Изображение PNG"
+  ],
+  [
+    "Page",
+    "Страница"
+  ],
+  [
+    "Page background",
+    "Фон страницы"
+  ],
+  [
+    "Page break",
+    "Разрыв страницы"
+  ],
+  [
+    "Page editor",
+    "Редактор страниц"
+  ],
+  [
+    "Page footer",
+    "Нижний колонтитул"
+  ],
+  [
+    "Page header",
+    "Верхний колонтитул"
+  ],
+  [
+    "Page layout",
+    "Макет страницы"
+  ],
+  [
+    "Page margin",
+    "Поля страницы"
+  ],
+  [
+    "Page text",
+    "Текст страницы"
+  ],
+  [
+    "Page {0}",
+    "Страница {0}"
+  ],
+  [
+    "Pages",
+    "Страницы"
+  ],
+  [
+    "Print preview",
+    "Предпросмотр печати"
+  ],
+  [
+    "Proofread the selected text",
+    "Проверить выделенный текст"
+  ],
+  [
+    "Recently updated",
+    "Недавно измененные"
+  ],
+  [
+    "Record Trash",
+    "Корзина записей"
+  ],
+  [
+    "Record description",
+    "Описание записи"
+  ],
+  [
+    "Record the results of your checks here.",
+    "Запишите здесь результаты проверок."
+  ],
+  [
+    "Record title",
+    "Название записи"
+  ],
+  [
+    "Redo (Ctrl+Y)",
+    "Повторить (Ctrl+Y)"
+  ],
+  [
+    "Redo report change",
+    "Повторить изменение отчета"
+  ],
+  [
+    "Reference caption",
+    "Подпись ссылки"
+  ],
+  [
+    "Related",
+    "Связано"
+  ],
+  [
+    "Related records",
+    "Связанные записи"
+  ],
+  [
+    "Remove attribute {0}",
+    "Удалить атрибут {0}"
+  ],
+  [
+    "Remove background image",
+    "Удалить фоновое изображение"
+  ],
+  [
+    "Remove key",
+    "Удалить ключ"
+  ],
+  [
+    "Remove row {0} from {1}",
+    "Удалить строку {0} из {1}"
+  ],
+  [
+    "Rename graph",
+    "Переименовать граф"
+  ],
+  [
+    "Report canvas",
+    "Холст отчета"
+  ],
+  [
+    "Report details",
+    "Сведения об отчете"
+  ],
+  [
+    "Report page editor",
+    "Редактор страниц отчета"
+  ],
+  [
+    "Report pages",
+    "Страницы отчета"
+  ],
+  [
+    "Report properties",
+    "Свойства отчета"
+  ],
+  [
+    "Report sections",
+    "Разделы отчета"
+  ],
+  [
+    "Report summary",
+    "Краткое содержание отчета"
+  ],
+  [
+    "Report title",
+    "Название отчета"
+  ],
+  [
+    "Report tools",
+    "Инструменты отчета"
+  ],
+  [
+    "Reset selected text colors",
+    "Сбросить цвета выделенного текста"
+  ],
+  [
+    "Reset text colors",
+    "Сбросить цвета текста"
+  ],
+  [
+    "Reset zoom",
+    "Сбросить масштаб"
+  ],
+  [
+    "Resize (Shift keeps proportions)",
+    "Изменить размер (Shift сохраняет пропорции)"
+  ],
+  [
+    "Resize selected object",
+    "Изменить размер выбранного объекта"
+  ],
+  [
+    "Restore record",
+    "Восстановить запись"
+  ],
+  [
+    "Restore report",
+    "Восстановить отчет"
+  ],
+  [
+    "Review local text cleanup",
+    "Проверить очистку текста"
+  ],
+  [
+    "SHA-256 mismatch",
+    "SHA-256 не совпадает"
+  ],
+  [
+    "SHA-256 verified",
+    "SHA-256 подтвержден"
+  ],
+  [
+    "SVG vector",
+    "Вектор SVG"
+  ],
+  [
+    "Sans serif",
+    "Без засечек"
+  ],
+  [
+    "Save details",
+    "Сохранить сведения"
+  ],
+  [
+    "Save error",
+    "Ошибка сохранения"
+  ],
+  [
+    "Save key",
+    "Сохранить ключ"
+  ],
+  [
+    "Save link",
+    "Сохранить ссылку"
+  ],
+  [
+    "Save links",
+    "Сохранить связи"
+  ],
+  [
+    "Save node",
+    "Сохранить узел"
+  ],
+  [
+    "Save {0}",
+    "Сохранить {0}"
+  ],
+  [
+    "Search reports…",
+    "Поиск отчетов…"
+  ],
+  [
+    "Search structured reports",
+    "Поиск структурированных отчетов"
+  ],
+  [
+    "Search {0}",
+    "Поиск: {0}"
+  ],
+  [
+    "Select (V)",
+    "Выбор (V)"
+  ],
+  [
+    "Select an item…",
+    "Выберите элемент…"
+  ],
+  [
+    "Select objects",
+    "Выбрать объекты"
+  ],
+  [
+    "Selected shape",
+    "Выбранная фигура"
+  ],
+  [
+    "Selected text",
+    "Выбранный текст"
+  ],
+  [
+    "Selection actions",
+    "Действия с выделением"
+  ],
+  [
+    "Send to Gemini",
+    "Отправить в Gemini"
+  ],
+  [
+    "Separate with commas",
+    "Разделяйте запятыми"
+  ],
+  [
+    "Serif",
+    "С засечками"
+  ],
+  [
+    "Settle layout",
+    "Упорядочить расположение"
+  ],
+  [
+    "Shape text",
+    "Текст фигуры"
+  ],
+  [
+    "Shapes",
+    "Фигуры"
+  ],
+  [
+    "Show minimap",
+    "Показать мини-карту"
+  ],
+  [
+    "Show minimap (M)",
+    "Показать мини-карту (M)"
+  ],
+  [
+    "Show reports",
+    "Показать отчеты"
+  ],
+  [
+    "Simulating",
+    "Симуляция"
+  ],
+  [
+    "Six ready-to-fill structures",
+    "Шесть готовых структур"
+  ],
+  [
+    "Sort cases",
+    "Сортировать расследования"
+  ],
+  [
+    "Sort records",
+    "Сортировать записи"
+  ],
+  [
+    "Source citation",
+    "Ссылка на источник"
+  ],
+  [
+    "Starter templates",
+    "Начальные шаблоны"
+  ],
+  [
+    "Sticky note text",
+    "Текст заметки"
+  ],
+  [
+    "Stretch",
+    "Растянуть"
+  ],
+  [
+    "Structured report preview",
+    "Предпросмотр структурированного отчета"
+  ],
+  [
+    "Suggested correction",
+    "Предложенное исправление"
+  ],
+  [
+    "Supporting",
+    "Подтверждает"
+  ],
+  [
+    "Text block",
+    "Текстовый блок"
+  ],
+  [
+    "Text box",
+    "Текстовое поле"
+  ],
+  [
+    "Text decoration",
+    "Начертание текста"
+  ],
+  [
+    "Text font",
+    "Шрифт текста"
+  ],
+  [
+    "Text font size",
+    "Размер шрифта текста"
+  ],
+  [
+    "Text formatting",
+    "Форматирование текста"
+  ],
+  [
+    "Text highlight",
+    "Выделение текста"
+  ],
+  [
+    "Text inset",
+    "Отступ текста"
+  ],
+  [
+    "Text line spacing",
+    "Межстрочный интервал текста"
+  ],
+  [
+    "Text link",
+    "Ссылка текста"
+  ],
+  [
+    "Text link address",
+    "Адрес ссылки текста"
+  ],
+  [
+    "This entry is in Trash.",
+    "Эта запись находится в корзине."
+  ],
+  [
+    "Try a different search.",
+    "Попробуйте другой запрос."
+  ],
+  [
+    "Turn your findings into a structured report. Choose an investigation to begin.",
+    "Соберите сведения в структурированный отчет. Выберите расследование для начала."
+  ],
+  [
+    "Type here…",
+    "Введите текст…"
+  ],
+  [
+    "Undo (Ctrl+Z)",
+    "Отменить (Ctrl+Z)"
+  ],
+  [
+    "Undo report change",
+    "Отменить изменение отчета"
+  ],
+  [
+    "Unlink {0}",
+    "Отвязать {0}"
+  ],
+  [
+    "Updated",
+    "Изменено"
+  ],
+  [
+    "Use case image",
+    "Использовать изображение расследования"
+  ],
+  [
+    "Use case image as background",
+    "Использовать изображение расследования как фон"
+  ],
+  [
+    "Use existing file…",
+    "Выбрать существующий файл…"
+  ],
+  [
+    "Value",
+    "Значение"
+  ],
+  [
+    "Verify SHA-256",
+    "Проверить SHA-256"
+  ],
+  [
+    "Verify {0}",
+    "Проверить {0}"
+  ],
+  [
+    "Web address",
+    "Веб-адрес"
+  ],
+  [
+    "What are you investigating?",
+    "Что вы расследуете?"
+  ],
+  [
+    "Write",
+    "Текст"
+  ],
+  [
+    "Write a note…",
+    "Напишите заметку…"
+  ],
+  [
+    "Write or paste Markdown…",
+    "Введите или вставьте Markdown…"
+  ],
+  [
+    "Writing editor",
+    "Текстовый редактор"
+  ],
+  [
+    "Writing tools",
+    "Инструменты текста"
+  ],
+  [
+    "Your cases, in one place.",
+    "Все ваши расследования в одном месте."
+  ],
+  [
+    "Your findings, organised.",
+    "Ваши сведения в порядке."
+  ],
+  [
+    "Zoom in report",
+    "Приблизить отчет"
+  ],
+  [
+    "Zoom out report",
+    "Отдалить отчет"
+  ],
+  [
+    "case",
+    "расследование"
+  ],
+  [
+    "cases",
+    "расследования"
+  ],
+  [
+    "e.g. Corporate ownership review",
+    "Например, проверка владельцев компании"
+  ],
+  [
+    "e.g. Event timeline",
+    "Например, хронология событий"
+  ],
+  [
+    "{0} color",
+    "Цвет: {0}"
+  ],
+  [
+    "{0} editor",
+    "Редактор: {0}"
+  ],
+  [
+    "{0} list",
+    "Список: {0}"
+  ],
+  [
+    "{0} options",
+    "Параметры: {0}"
+  ],
+  [
+    "{0} palette",
+    "Палитра: {0}"
+  ],
+  [
+    "{0}, row {1}, {2}",
+    "{0}, строка {1}, {2}"
+  ],
+  [
+    "” stays available in this section’s Trash.",
+    "» остается доступным в корзине раздела."
+  ],
+  [
+    "” will be removed from the map. You can restore it from Trash.",
+    "» будет удалено с карты. Его можно восстановить из корзины."
+  ],
+  [
+    "Landscape",
+    "Альбомная"
+  ],
+  [
+    "No source",
+    "Без источника"
+  ],
+  [
+    "No scaling",
+    "Без масштабирования"
+  ],
+  [
+    "Font library",
+    "Библиотека шрифтов"
+  ],
+  [
+    "Block",
+    "Блок"
+  ],
+  [
+    "A separate editable copy will appear in Reports.",
+    "В разделе Reports появится отдельная редактируемая копия."
+  ],
+  [
+    "Entire document",
+    "Весь документ"
+  ],
+  [
+    "The entire document will be transferred with its sections, lists and tables. You can edit text and cells in Reports.",
+    "Весь документ будет перенесен вместе с разделами, списками и таблицами. В Reports можно редактировать текст и ячейки."
+  ],
+  [
+    "Full page",
+    "Весь лист"
+  ],
+  [
+    "Document view",
+    "Вид документа"
+  ],
+  [
+    "Navigation modes",
+    "Виды навигации"
+  ],
+  [
+    "Enable spellcheck",
+    "Включить орфографию"
+  ],
+  [
+    "Fit to page",
+    "Вписать"
+  ],
+  [
+    "All pages",
+    "Все страницы"
+  ],
+  [
+    "All pages except the first",
+    "Все страницы, кроме первой"
+  ],
+  [
+    "Insert block",
+    "Вставить блок"
+  ],
+  [
+    "Insert image",
+    "Вставить изображение"
+  ],
+  [
+    "Insert figure reference",
+    "Вставить ссылку на рисунок"
+  ],
+  [
+    "Insert",
+    "Вставка"
+  ],
+  [
+    "Choose a figure",
+    "Выберите рисунок"
+  ],
+  [
+    "Selected pages",
+    "Выбранные страницы"
+  ],
+  [
+    "Selected pages (",
+    "Выбранные страницы ("
+  ],
+  [
+    "Select all",
+    "Выбрать все"
+  ],
+  [
+    "Choose font",
+    "Выбрать шрифт"
+  ],
+  [
+    "Disable spellcheck",
+    "Выключить орфографию"
+  ],
+  [
+    "Alignment",
+    "Выравнивание"
+  ],
+  [
+    "High",
+    "Высокое"
+  ],
+  [
+    "Double",
+    "Двойная"
+  ],
+  [
+    "Range",
+    "Диапазон"
+  ],
+  [
+    "Page range",
+    "Диапазон страниц"
+  ],
+  [
+    "The document will be appended to the selected report on a new page.",
+    "Документ добавится в конец выбранного отчета с новой страницы."
+  ],
+  [
+    "More text options",
+    "Другие параметры текста"
+  ],
+  [
+    "Upload background",
+    "Загрузить фон"
+  ],
+  [
+    "Report bookmarks",
+    "Закладки отчётов"
+  ],
+  [
+    "Close properties",
+    "Закрыть свойства"
+  ],
+  [
+    "Replace",
+    "Заменить"
+  ],
+  [
+    "Replace all",
+    "Заменить все"
+  ],
+  [
+    "Replace screenshot",
+    "Заменить скриншот"
+  ],
+  [
+    "Replace background",
+    "Заменить фон"
+  ],
+  [
+    "Fill page",
+    "Заполнить лист"
+  ],
+  [
+    "Figure",
+    "Иллюстрация"
+  ],
+  [
+    "Source",
+    "Источник"
+  ],
+  [
+    "Source from register",
+    "Источник из реестра"
+  ],
+  [
+    "Attach a source to a footnote, quote or evidence block.",
+    "Источник можно привязать к сноске, цитате или доказательству."
+  ],
+  [
+    "Quote source",
+    "Источник цитаты"
+  ],
+  [
+    "As in document",
+    "Как в документе"
+  ],
+  [
+    "Quality",
+    "Качество"
+  ],
+  [
+    "Portrait",
+    "Книжная"
+  ],
+  [
+    "Headers and footers",
+    "Колонтитулы"
+  ],
+  [
+    "Transfer destination",
+    "Куда перенести"
+  ],
+  [
+    "Italic (Ctrl+I)",
+    "Курсив (Ctrl+I)"
+  ],
+  [
+    "Zoom",
+    "Масштаб"
+  ],
+  [
+    "Scaling",
+    "Масштабирование"
+  ],
+  [
+    "Letter spacing",
+    "Межбуквенный интервал"
+  ],
+  [
+    "Navigation",
+    "Навигация"
+  ],
+  [
+    "Font family name",
+    "Название семейства"
+  ],
+  [
+    "Find report",
+    "Найти отчёт"
+  ],
+  [
+    "Scope",
+    "Область применения"
+  ],
+  [
+    "Refresh list",
+    "Обновить список"
+  ],
+  [
+    "Background sample",
+    "Образец фона"
+  ],
+  [
+    "Orientation",
+    "Ориентация"
+  ],
+  [
+    "Open OSR",
+    "Открыть OSR"
+  ],
+  [
+    "Open from selected page",
+    "Открыть с выбранной страницы"
+  ],
+  [
+    "Reports",
+    "Отчёты"
+  ],
+  [
+    "Reports not found.",
+    "Отчёты не найдены."
+  ],
+  [
+    "Clear search",
+    "Очистить поиск"
+  ],
+  [
+    "Text color palette",
+    "Палитра цвета текста"
+  ],
+  [
+    "Navigation panel",
+    "Панель навигации"
+  ],
+  [
+    "Page settings",
+    "Параметры листа"
+  ],
+  [
+    "Before export",
+    "Перед экспортом"
+  ],
+  [
+    "Go",
+    "Перейти"
+  ],
+  [
+    "Go to page",
+    "Перейти к странице"
+  ],
+  [
+    "Transfer and open",
+    "Перенести и открыть"
+  ],
+  [
+    "Transferring…",
+    "Перенос…"
+  ],
+  [
+    "Drag block",
+    "Перетащить блок"
+  ],
+  [
+    "Preparing PDF…",
+    "Подготовка PDF…"
+  ],
+  [
+    "Underline",
+    "Подчёркивание"
+  ],
+  [
+    "Underline (Ctrl+U)",
+    "Подчёркивание (Ctrl+U)"
+  ],
+  [
+    "Search reports",
+    "Поиск по отчётам"
+  ],
+  [
+    "Find in text",
+    "Поиск по тексту"
+  ],
+  [
+    "Find in text (Ctrl+F)",
+    "Поиск по тексту (Ctrl+F)"
+  ],
+  [
+    "Find font",
+    "Поиск шрифта"
+  ],
+  [
+    "Show boundaries",
+    "Показать границы"
+  ],
+  [
+    "Show panels",
+    "Показать панели"
+  ],
+  [
+    "Bold (Ctrl+B)",
+    "Полужирный (Ctrl+B)"
+  ],
+  [
+    "Margins",
+    "Поля"
+  ],
+  [
+    "Template variables",
+    "Поля подстановки"
+  ],
+  [
+    "Margins, mm",
+    "Поля, мм"
+  ],
+  [
+    "Previous match",
+    "Предыдущее совпадение"
+  ],
+  [
+    "Attach screenshot",
+    "Приложить скриншот"
+  ],
+  [
+    "Note",
+    "Примечание"
+  ],
+  [
+    "Dashed",
+    "Пунктирная"
+  ],
+  [
+    "Workspace",
+    "Рабочая область"
+  ],
+  [
+    "Property sections",
+    "Разделы свойств"
+  ],
+  [
+    "Size in points",
+    "Размер в пунктах"
+  ],
+  [
+    "Size, pt",
+    "Размер, пт"
+  ],
+  [
+    "Page break at cursor",
+    "Разрыв страницы в позиции курсора"
+  ],
+  [
+    "Custom",
+    "Свой"
+  ],
+  [
+    "Custom size from page settings",
+    "Свой размер из настроек листа"
+  ],
+  [
+    "Custom format",
+    "Свой формат"
+  ],
+  [
+    "Report properties",
+    "Свойства отчёта"
+  ],
+  [
+    "Page properties",
+    "Свойства страницы"
+  ],
+  [
+    "Source screenshot",
+    "Скриншот источника"
+  ],
+  [
+    "Hide",
+    "Скрыть"
+  ],
+  [
+    "Hide page boundaries",
+    "Скрыть границы страниц"
+  ],
+  [
+    "Next match",
+    "Следующее совпадение"
+  ],
+  [
+    "Clear",
+    "Снять"
+  ],
+  [
+    "Create new report",
+    "Создать новый отчет"
+  ],
+  [
+    "Create report",
+    "Создать отчёт"
+  ],
+  [
+    "Save PDF",
+    "Сохранить PDF"
+  ],
+  [
+    "Save PNG without metadata",
+    "Сохранить PNG без метаданных"
+  ],
+  [
+    "Save original",
+    "Сохранить оригинал"
+  ],
+  [
+    "Save now",
+    "Сохранить сейчас"
+  ],
+  [
+    "Solid",
+    "Сплошная"
+  ],
+  [
+    "Link (Ctrl+K)",
+    "Ссылка (Ctrl+K)"
+  ],
+  [
+    "Standard",
+    "Стандартное"
+  ],
+  [
+    "Document styles",
+    "Стили документа"
+  ],
+  [
+    "Text styles",
+    "Стили текста"
+  ],
+  [
+    "Paragraph style",
+    "Стиль абзаца"
+  ],
+  [
+    "Line style",
+    "Стиль линии"
+  ],
+  [
+    "Page 13",
+    "Стр. 13"
+  ],
+  [
+    "Page 13 of 28",
+    "Стр. 13 из 28"
+  ],
+  [
+    "Structure",
+    "Структура"
+  ],
+  [
+    "Footnote text",
+    "Текст сноски"
+  ],
+  [
+    "Current page",
+    "Текущая страница"
+  ],
+  [
+    "Current page (",
+    "Текущая страница ("
+  ],
+  [
+    "Current section",
+    "Текущий раздел"
+  ],
+  [
+    "Current draft",
+    "Текущий черновик"
+  ],
+  [
+    "Delete graphic mark",
+    "Удалить графический знак"
+  ],
+  [
+    "Remove bookmark",
+    "Удалить закладку"
+  ],
+  [
+    "Remove bookmark “{0}”",
+    "Удалить закладку «{0}»"
+  ],
+  [
+    "Delete figure",
+    "Удалить иллюстрацию"
+  ],
+  [
+    "Delete source",
+    "Удалить источник"
+  ],
+  [
+    "Delete logo",
+    "Удалить логотип"
+  ],
+  [
+    "Delete break",
+    "Удалить разрыв"
+  ],
+  [
+    "Delete screenshot",
+    "Удалить скриншот"
+  ],
+  [
+    "Delete footnote",
+    "Удалить сноску"
+  ],
+  [
+    "Remove link",
+    "Удалить ссылку"
+  ],
+  [
+    "Delete row",
+    "Удалить строку"
+  ],
+  [
+    "Remove background",
+    "Удалить фон"
+  ],
+  [
+    "Place the cursor in a block or select an element.",
+    "Установите курсор в блок или выберите элемент."
+  ],
+  [
+    "File",
+    "Файл"
+  ],
+  [
+    "Background and watermark",
+    "Фон и водяной знак"
+  ],
+  [
+    "Format",
+    "Формат"
+  ],
+  [
+    "Template",
+    "Шаблон"
+  ],
+  [
+    "Page templates",
+    "Шаблоны листа"
+  ],
+  [
+    "Paragraph",
+    "Абзац"
+  ],
+  [
+    "Automatic number",
+    "Автоматический номер"
+  ],
+  [
+    "Author or organisation",
+    "Автор или организация"
+  ],
+  [
+    "Address",
+    "Адрес"
+  ],
+  [
+    "Activity",
+    "Активность"
+  ],
+  [
+    "Analysis",
+    "Анализ"
+  ],
+  [
+    "Analytical block",
+    "Аналитический блок"
+  ],
+  [
+    "Analytical finding",
+    "Аналитический вывод"
+  ],
+  [
+    "Abstract",
+    "Аннотация"
+  ],
+  [
+    "Artifacts",
+    "Артефакты"
+  ],
+  [
+    "Untitled",
+    "Без названия"
+  ],
+  [
+    "Bibliography",
+    "Библиография"
+  ],
+  [
+    "Only saved reports can be bookmarked.",
+    "В закладки можно добавить сохранённый отчёт."
+  ],
+  [
+    "Add to favorites",
+    "В избранное"
+  ],
+  [
+    "The report has unsaved changes.",
+    "В отчёте есть несохранённые изменения."
+  ],
+  [
+    "The report file has an invalid font attachment.",
+    "В файле отчёта отсутствует корректное вложение шрифта."
+  ],
+  [
+    "Introduction",
+    "Введение"
+  ],
+  [
+    "Enter a source title.",
+    "Введите название источника."
+  ],
+  [
+    "Enter a report title before saving.",
+    "Введите название отчёта перед сохранением."
+  ],
+  [
+    "Enter a report title.",
+    "Введите название отчёта."
+  ],
+  [
+    "Enter a template name.",
+    "Введите название шаблона."
+  ],
+  [
+    "Enter a full HTTP, HTTPS or mailto address.",
+    "Введите полный адрес HTTP, HTTPS или mailto."
+  ],
+  [
+    "Website",
+    "Веб-сайт"
+  ],
+  [
+    "Vertical line",
+    "Вертикальная линия"
+  ],
+  [
+    "Top",
+    "Верхний"
+  ],
+  [
+    "Attachment not found.",
+    "Вложение не найдено."
+  ],
+  [
+    "Paste without formatting",
+    "Вставить без оформления"
+  ],
+  [
+    "Insert table",
+    "Вставить таблицу"
+  ],
+  [
+    "Second caption",
+    "Вторая подпись"
+  ],
+  [
+    "Choose a second image for comparison.",
+    "Выберите второе изображение для сравнения."
+  ],
+  [
+    "Choose an image.",
+    "Выберите изображение."
+  ],
+  [
+    "Choose a figure.",
+    "Выберите рисунок."
+  ],
+  [
+    "Choose a TTF or OTF file.",
+    "Выберите файл TTF или OTF."
+  ],
+  [
+    "Finding",
+    "Вывод"
+  ],
+  [
+    "Findings",
+    "Выводы"
+  ],
+  [
+    "Select adjacent cells.",
+    "Выделите несколько соседних ячеек."
+  ],
+  [
+    "Exit without saving",
+    "Выйти без сохранения"
+  ],
+  [
+    "Cut",
+    "Вырезать"
+  ],
+  [
+    "Height, px (0 = auto)",
+    "Высота, px (0 — авто)"
+  ],
+  [
+    "Height, mm",
+    "Высота, мм"
+  ],
+  [
+    "Hyperlink",
+    "Гиперссылка"
+  ],
+  [
+    "Hyperlinks",
+    "Гиперссылки"
+  ],
+  [
+    "Depth",
+    "Глубина"
+  ],
+  [
+    "Public register",
+    "Госреестр"
+  ],
+  [
+    "Accessed on",
+    "Дата обращения"
+  ],
+  [
+    "Publication date",
+    "Дата публикации"
+  ],
+  [
+    "Line length, %",
+    "Длина линии, %"
+  ],
+  [
+    "Length, %",
+    "Длина, %"
+  ],
+  [
+    "Length, px",
+    "Длина, px"
+  ],
+  [
+    "For PNG export, reduce the source image to 40 megapixels.",
+    "Для экспорта PNG уменьшите исходное изображение до 40 Мп."
+  ],
+  [
+    "Before paragraph, pt",
+    "До абзаца, пт"
+  ],
+  [
+    "Before, pt",
+    "До, пт"
+  ],
+  [
+    "Add report bookmark",
+    "Добавить отчёт в закладки"
+  ],
+  [
+    "Add column",
+    "Добавить столбец"
+  ],
+  [
+    "Add report headings",
+    "Добавьте заголовки отчёта"
+  ],
+  [
+    "Add sources to the register",
+    "Добавьте источники в реестр"
+  ],
+  [
+    "Add text, an address or a source.",
+    "Добавьте текст, адрес или источник."
+  ],
+  [
+    "Evidence",
+    "Доказательства"
+  ],
+  [
+    "Evidence block",
+    "Доказательство"
+  ],
+  [
+    "Document transferred to Reports.",
+    "Документ перенесен в Reports."
+  ],
+  [
+    "Position",
+    "Должность"
+  ],
+  [
+    "Person dossier",
+    "Досье на лицо"
+  ],
+  [
+    "Other",
+    "Другое"
+  ],
+  [
+    "Duplicate report",
+    "Дублировать отчёт"
+  ],
+  [
+    "Unsaved changes",
+    "Есть изменения"
+  ],
+  [
+    "Heading 1",
+    "Заголовок 1"
+  ],
+  [
+    "Heading 2",
+    "Заголовок 2"
+  ],
+  [
+    "Heading 3",
+    "Заголовок 3"
+  ],
+  [
+    "Heading 4",
+    "Заголовок 4"
+  ],
+  [
+    "PDF bookmarks",
+    "Закладки PDF"
+  ],
+  [
+    "Conclusion",
+    "Заключение"
+  ],
+  [
+    "Note",
+    "Заметка"
+  ],
+  [
+    "Analyst note",
+    "Заметка аналитика"
+  ],
+  [
+    "Identification",
+    "Идентификация"
+  ],
+  [
+    "Inline image",
+    "Изображение в строке"
+  ],
+  [
+    "Spacing, px",
+    "Интервал, px"
+  ],
+  [
+    "Company research",
+    "Исследование компании"
+  ],
+  [
+    "Research paper",
+    "Исследовательская работа"
+  ],
+  [
+    "Original attachment",
+    "Исходное вложение"
+  ],
+  [
+    "Key findings",
+    "Ключевые выводы"
+  ],
+  [
+    "Context",
+    "Контекст"
+  ],
+  [
+    "Attachment checksum mismatch.",
+    "Контрольная сумма вложения не совпадает."
+  ],
+  [
+    "Executive summary",
+    "Краткое резюме"
+  ],
+  [
+    "Sheet",
+    "Лист"
+  ],
+  [
+    "Line height",
+    "Межстрочный"
+  ],
+  [
+    "Materials",
+    "Материалы"
+  ],
+  [
+    "Metadata",
+    "Метаданные"
+  ],
+  [
+    "Observation",
+    "Наблюдение"
+  ],
+  [
+    "Observations",
+    "Наблюдения"
+  ],
+  [
+    "Report title",
+    "Название отчёта"
+  ],
+  [
+    "Style name",
+    "Название стиля"
+  ],
+  [
+    "Template name",
+    "Название шаблона"
+  ],
+  [
+    "Find",
+    "Найти"
+  ],
+  [
+    "For example, for official use only",
+    "Например, для служебного пользования"
+  ],
+  [
+    "For example, open sources",
+    "Например, открытые источники"
+  ],
+  [
+    "Start numbering from the second page",
+    "Начать нумерацию со второй"
+  ],
+  [
+    "Keep together across pages",
+    "Не разрывать между страницами"
+  ],
+  [
+    "Do not save",
+    "Не сохранять"
+  ],
+  [
+    "Could not open report",
+    "Не удалось открыть отчёт"
+  ],
+  [
+    "Could not prepare PNG.",
+    "Не удалось подготовить PNG."
+  ],
+  [
+    "Could not prepare block.",
+    "Не удалось подготовить блок."
+  ],
+  [
+    "Could not read font tables.",
+    "Не удалось прочитать таблицы шрифта."
+  ],
+  [
+    "Recent",
+    "Недавние"
+  ],
+  [
+    "Invalid source address.",
+    "Недопустимый адрес источника."
+  ],
+  [
+    "Invalid link address.",
+    "Недопустимый адрес ссылки."
+  ],
+  [
+    "Invalid command source.",
+    "Недопустимый источник команды."
+  ],
+  [
+    "Unsupported OSR file version.",
+    "Неподдерживаемая версия файла OSR."
+  ],
+  [
+    "Opacity, %",
+    "Непрозрачность, %"
+  ],
+  [
+    "The unbreakable block is taller than the printable area. Reduce its size or choose a larger page format.",
+    "Неразрывный блок выше печатной области. Уменьшите размер блока или выберите больший формат."
+  ],
+  [
+    "No findings entered.",
+    "Нет заполненных сведений."
+  ],
+  [
+    "No image",
+    "Нет изображения"
+  ],
+  [
+    "Bottom",
+    "Нижний"
+  ],
+  [
+    "New section",
+    "Новый раздел"
+  ],
+  [
+    "Number or date",
+    "Номер или дата"
+  ],
+  [
+    "Restart numbering in each section",
+    "Нумерация с начала раздела"
+  ],
+  [
+    "Crop to frame",
+    "Обрезать по рамке"
+  ],
+  [
+    "Discussion",
+    "Обсуждение"
+  ],
+  [
+    "Merge cells",
+    "Объединить ячейки"
+  ],
+  [
+    "Investigation subject",
+    "Объект расследования"
+  ],
+  [
+    "Table of contents",
+    "Оглавление"
+  ],
+  [
+    "Table of contents or sources",
+    "Оглавление или список источников"
+  ],
+  [
+    "Main text",
+    "Основной текст"
+  ],
+  [
+    "Main intelligence",
+    "Основные сведения"
+  ],
+  [
+    "Open the editor from the desktop application.",
+    "Откройте редактор через настольное приложение."
+  ],
+  [
+    "Addresses",
+    "Адреса"
+  ],
+  [
+    "Addresses and contacts",
+    "Адреса и контакты"
+  ],
+  [
+    "Websites / domains",
+    "Веб-сайты / домены"
+  ],
+  [
+    "Owners and beneficiaries",
+    "Владельцы и бенефициары"
+  ],
+  [
+    "People and management",
+    "Должностные лица"
+  ],
+  [
+    "Replace with",
+    "Заменить на"
+  ],
+  [
+    "Lock background",
+    "Зафиксировать фон"
+  ],
+  [
+    "Name / title",
+    "Имя / название"
+  ],
+  [
+    "Incident",
+    "Инцидент"
+  ],
+  [
+    "Contacts · Email / SMTP",
+    "Контакты · Email / SMTP"
+  ],
+  [
+    "Contacts · Registrations",
+    "Контакты · Регистрации"
+  ],
+  [
+    "Contacts · Phone numbers / HLR",
+    "Контакты · Телефоны / HLR"
+  ],
+  [
+    "Dotted line",
+    "Линия из точек"
+  ],
+  [
+    "Evidence item",
+    "Материал"
+  ],
+  [
+    "Methodology",
+    "Методология"
+  ],
+  [
+    "Scope and subject",
+    "Объект и рамки"
+  ],
+  [
+    "Incident description",
+    "Описание инцидента"
+  ],
+  [
+    "Main findings",
+    "Основные выводы"
+  ],
+  [
+    "Select pages in the Pages panel.",
+    "Отметьте страницы в панели «Страницы»."
+  ],
+  [
+    "Select pages in the thumbnail panel.",
+    "Отметьте страницы на панели миниатюр."
+  ],
+  [
+    "Indent, mm",
+    "Отступ, мм"
+  ],
+  [
+    "Local attachment is missing.",
+    "Отсутствует локальное вложение."
+  ],
+  [
+    "Report",
+    "Отчёт"
+  ],
+  [
+    "OSR report",
+    "Отчёт OSR"
+  ],
+  [
+    "OSR report saved",
+    "Отчёт OSR сохранён"
+  ],
+  [
+    "Bookmarked report is unavailable.",
+    "Отчёт из закладки недоступен."
+  ],
+  [
+    "Evidence report",
+    "Отчёт о доказательствах"
+  ],
+  [
+    "Format as quote",
+    "Оформить как цитату"
+  ],
+  [
+    "Formatting copied",
+    "Оформление скопировано"
+  ],
+  [
+    "Assessment",
+    "Оценка"
+  ],
+  [
+    "Business assessment",
+    "Оценка бизнеса"
+  ],
+  [
+    "Assessment and impact",
+    "Оценка и последствия"
+  ],
+  [
+    "Write error",
+    "Ошибка записи"
+  ],
+  [
+    "Project folder",
+    "Папка проекта"
+  ],
+  [
+    "First line, mm",
+    "Первая строка, мм"
+  ],
+  [
+    "Rename and move",
+    "Переименовать и переместить"
+  ],
+  [
+    "X position, %",
+    "По X, %"
+  ],
+  [
+    "Y position, %",
+    "По Y, %"
+  ],
+  [
+    "Rotation, °",
+    "Поворот, °"
+  ],
+  [
+    "Supported files: PNG, JPEG, WebP, GIF, SVG, TTF and OTF.",
+    "Поддерживаются файлы PNG, JPEG, WebP, GIF, SVG, TTF и OTF."
+  ],
+  [
+    "Subheading",
+    "Подзаголовок"
+  ],
+  [
+    "Subsection",
+    "Подраздел"
+  ],
+  [
+    "Footnote",
+    "Подстрочная сноска"
+  ],
+  [
+    "Find and replace",
+    "Поиск и замена"
+  ],
+  [
+    "Show navigation",
+    "Показать навигацию"
+  ],
+  [
+    "Custom font",
+    "Пользовательский шрифт"
+  ],
+  [
+    "Polya — report editor",
+    "Поля — редактор отчётов"
+  ],
+  [
+    "After paragraph, pt",
+    "После абзаца, пт"
+  ],
+  [
+    "After, pt",
+    "После, пт"
+  ],
+  [
+    "Sequence of events",
+    "Последовательность событий"
+  ],
+  [
+    "Subject",
+    "Предмет"
+  ],
+  [
+    "Subject and methods",
+    "Предмет и методы"
+  ],
+  [
+    "Appendix",
+    "Приложение"
+  ],
+  [
+    "Source note",
+    "Примечание об источнике"
+  ],
+  [
+    "Provenance",
+    "Происхождение"
+  ],
+  [
+    "Profiles",
+    "Профили"
+  ],
+  [
+    "Profile",
+    "Профиль"
+  ],
+  [
+    "Publications and activity",
+    "Публикации и активность"
+  ],
+  [
+    "Public database",
+    "Публичная база"
+  ],
+  [
+    "Blank report",
+    "Пустой отчёт"
+  ],
+  [
+    "Section",
+    "Раздел"
+  ],
+  [
+    "Divider",
+    "Разделитель"
+  ],
+  [
+    "Split cell",
+    "Разделить ячейку"
+  ],
+  [
+    "Attachments must be between 1 byte and 32 MB.",
+    "Размер вложения должен быть от 1 байта до 32 МБ."
+  ],
+  [
+    "The report file exceeds 512 MB.",
+    "Размер файла отчёта превышает 512 МБ."
+  ],
+  [
+    "Quote size, pt",
+    "Размер цитаты, пт"
+  ],
+  [
+    "The PDF markup exceeds the supported size.",
+    "Разметка PDF превышает допустимый размер."
+  ],
+  [
+    "Only HTTP, HTTPS and mailto links are allowed.",
+    "Разрешены ссылки HTTP, HTTPS и mailto."
+  ],
+  [
+    "Border, px",
+    "Рамка, px"
+  ],
+  [
+    "Bookmarked investigation is unavailable.",
+    "Расследование из закладки недоступно."
+  ],
+  [
+    "Incident investigation",
+    "Расследование инцидента"
+  ],
+  [
+    "Registration and ownership",
+    "Регистрация и собственность"
+  ],
+  [
+    "Evidence register",
+    "Реестр доказательств"
+  ],
+  [
+    "Results",
+    "Результаты"
+  ],
+  [
+    "Summary",
+    "Резюме"
+  ],
+  [
+    "Fig. 1.",
+    "Рис. 1."
+  ],
+  [
+    "Manual page break",
+    "Ручной разрыв страницы"
+  ],
+  [
+    "Collapse navigation",
+    "Свернуть навигацию"
+  ],
+  [
+    "Top",
+    "Сверху"
+  ],
+  [
+    "Light theme",
+    "Светлая тема"
+  ],
+  [
+    "Associated people and organisations",
+    "Связанные люди и организации"
+  ],
+  [
+    "Related organisations",
+    "Связанные организации"
+  ],
+  [
+    "Linked profiles",
+    "Связанные профили"
+  ],
+  [
+    "Connections and risks",
+    "Связи и риски"
+  ],
+  [
+    "Screenshot",
+    "Скриншот"
+  ],
+  [
+    "Corner radius, px",
+    "Скругление, px"
+  ],
+  [
+    "Hide on the first page",
+    "Скрыть на первой странице"
+  ],
+  [
+    "Left, mm",
+    "Слева, мм"
+  ],
+  [
+    "Copy formatting first.",
+    "Сначала скопируйте оформление."
+  ],
+  [
+    "Bottom",
+    "Снизу"
+  ],
+  [
+    "Footnote",
+    "Сноска"
+  ],
+  [
+    "Footnotes",
+    "Сноски"
+  ],
+  [
+    "Timeline event",
+    "Событие хронологии"
+  ],
+  [
+    "No matches.",
+    "Совпадений нет."
+  ],
+  [
+    "Save the draft if you want to return to it later.",
+    "Сохраните черновик, если хотите вернуться к нему позже."
+  ],
+  [
+    "Save changes to the report?",
+    "Сохранить изменения в отчёте?"
+  ],
+  [
+    "Save as OSR",
+    "Сохранить как OSR"
+  ],
+  [
+    "Save template",
+    "Сохранить шаблон"
+  ],
+  [
+    "Save report template",
+    "Сохранить шаблон отчёта"
+  ],
+  [
+    "Saving…",
+    "Сохраняется…"
+  ],
+  [
+    "Keep proportions",
+    "Сохранять пропорции"
+  ],
+  [
+    "Keep with next",
+    "Сохранять со следующим"
+  ],
+  [
+    "Social network",
+    "Социальная сеть"
+  ],
+  [
+    "Social media",
+    "Социальные сети"
+  ],
+  [
+    "Source list",
+    "Список источников"
+  ],
+  [
+    "Right, mm",
+    "Справа, мм"
+  ],
+  [
+    "Image comparison",
+    "Сравнение изображений"
+  ],
+  [
+    "Figure reference",
+    "Ссылка на рисунок"
+  ],
+  [
+    "Styles",
+    "Стили"
+  ],
+  [
+    "Document style",
+    "Стиль документа"
+  ],
+  [
+    "Columns",
+    "Столбцы"
+  ],
+  [
+    "Rows",
+    "Строки"
+  ],
+  [
+    "Subtitle",
+    "Субтитр"
+  ],
+  [
+    "Table",
+    "Таблица"
+  ],
+  [
+    "Watermark text",
+    "Текст водяного знака"
+  ],
+  [
+    "Report text",
+    "Текст отчёта"
+  ],
+  [
+    "The report text model exceeds 32 MB.",
+    "Текстовая модель отчёта превышает 32 МБ."
+  ],
+  [
+    "Line width, px",
+    "Толщина линии, px"
+  ],
+  [
+    "Width, px",
+    "Толщина, px"
+  ],
+  [
+    "Dark theme",
+    "Тёмная тема"
+  ],
+  [
+    "Remove from favorites",
+    "Убрать из избранного"
+  ],
+  [
+    "Remove report bookmark",
+    "Убрать отчёт из закладок"
+  ],
+  [
+    "Delete report",
+    "Удалить отчёт"
+  ],
+  [
+    "Delete report?",
+    "Удалить отчёт?"
+  ],
+  [
+    "Delete column",
+    "Удалить столбец"
+  ],
+  [
+    "Delete table",
+    "Удалить таблицу"
+  ],
+  [
+    "Enter a page range such as 1–3, 5.",
+    "Укажите диапазон в виде 1–3, 5."
+  ],
+  [
+    "Enter a name and font.",
+    "Укажите название и шрифт."
+  ],
+  [
+    "Specify one page.",
+    "Укажите одну страницу."
+  ],
+  [
+    "People and organisations involved",
+    "Участники"
+  ],
+  [
+    "This file does not contain a supported report.",
+    "Файл не содержит поддерживаемый отчёт."
+  ],
+  [
+    "This file exceeds 32 MB.",
+    "Файл превышает 32 МБ."
+  ],
+  [
+    "This file contains a damaged attachment.",
+    "Файл содержит повреждённое вложение."
+  ],
+  [
+    "Financial information",
+    "Финансовые сведения"
+  ],
+  [
+    "The background must be a PNG, JPEG or WebP image.",
+    "Фон должен быть PNG, JPEG или WebP."
+  ],
+  [
+    "Cell background",
+    "Фон ячейки"
+  ],
+  [
+    "Backgrounds and watermarks",
+    "Фоны и водяные знаки"
+  ],
+  [
+    "Chronology",
+    "Хронология"
+  ],
+  [
+    "Chronology of events",
+    "Хронология событий"
+  ],
+  [
+    "Color",
+    "Цвет"
+  ],
+  [
+    "Line color",
+    "Цвет линии"
+  ],
+  [
+    "Page color",
+    "Цвет листа"
+  ],
+  [
+    "Footnote color",
+    "Цвет сносок"
+  ],
+  [
+    "Quote color",
+    "Цвет цитаты"
+  ],
+  [
+    "Quote",
+    "Цитата"
+  ],
+  [
+    "Digital footprint",
+    "Цифровой след"
+  ],
+  [
+    "Draft",
+    "Черновик"
+  ],
+  [
+    "Template saved",
+    "Шаблон сохранён"
+  ],
+  [
+    "Width, %",
+    "Ширина, %"
+  ],
+  [
+    "Object width, px",
+    "Ширина, px"
+  ],
+  [
+    "Width, mm",
+    "Ширина, мм"
+  ],
+  [
+    "Quote font",
+    "Шрифт цитаты"
+  ],
+  [
+    "Click to edit the footnote. Ctrl+click to jump to the text.",
+    "Щелчок — редактировать сноску. Ctrl+щелчок — перейти к тексту."
+  ],
+  [
+    "Select page {0}",
+    "Выбрать страницу {0}"
+  ],
+  [
+    "Select report page {0}",
+    "Выбрать страницу отчёта {0}"
+  ],
+  [
+    "Cursor on page {0}",
+    "Курсор на странице {0}"
+  ],
+  [
+    "Apply {0}",
+    "Применить {0}"
+  ],
+  [
+    "Delete template {0}",
+    "Удалить шаблон {0}"
+  ],
+  [
+    "Text color {0}",
+    "Цвет текста {0}"
+  ],
+  [
+    "» will be deleted from the local library. Saved OSR and PDF files will remain on disk.",
+    "» будет удалён из локальной библиотеки. Сохранённые файлы OSR и PDF останутся на диске."
+  ],
+  [
+    "Opening Systematisation…",
+    "Открываем систематизацию…"
+  ],
+  [
+    "Opening page editor…",
+    "Открываем редактор страниц…"
+  ],
+  [
+    "Opening text…",
+    "Открываем текст…"
+  ],
+  [
+    "Opening writing editor…",
+    "Открываем текстовый редактор…"
+  ],
+  [
+    "Preparing…",
+    "Подготовка…"
+  ],
+  [
+    "· continued",
+    "· продолж."
+  ],
+  [
+    "Add images to report",
+    "Добавить изображения в отчет"
+  ],
+  [
+    "Add your Gemini API key in Settings first.",
+    "Сначала добавьте API-ключ Gemini в настройках."
+  ],
+  [
+    "An account with this username already exists.",
+    "Учетная запись с таким именем уже существует."
+  ],
+  [
+    "Assessed reliability",
+    "Оценка достоверности"
+  ],
+  [
+    "Attach files to the board",
+    "Прикрепить файлы к доске"
+  ],
+  [
+    "Attachment reference",
+    "Ссылка на вложение"
+  ],
+  [
+    "Body size",
+    "Размер основного текста"
+  ],
+  [
+    "Build a documented profile with sources, files and graphs.",
+    "Соберите досье с источниками, файлами и графами."
+  ],
+  [
+    "Cerera graph",
+    "Граф Cerera"
+  ],
+  [
+    "Cerera investigation",
+    "Расследование Cerera"
+  ],
+  [
+    "Click the sheet to type",
+    "Нажмите на лист, чтобы ввести текст"
+  ],
+  [
+    "Close anyway",
+    "Все равно закрыть"
+  ],
+  [
+    "Code block",
+    "Блок кода"
+  ],
+  [
+    "Command copied.",
+    "Команда скопирована."
+  ],
+  [
+    "Command snippet",
+    "Фрагмент команды"
+  ],
+  [
+    "Contradicting observations",
+    "Опровергающие наблюдения"
+  ],
+  [
+    "Create the document first.",
+    "Сначала создайте документ."
+  ],
+  [
+    "Crypto Wallet",
+    "Криптокошелек"
+  ],
+  [
+    "Custom Entity",
+    "Пользовательский объект"
+  ],
+  [
+    "Date collected",
+    "Дата сбора"
+  ],
+  [
+    "Desktop Application",
+    "Настольное приложение"
+  ],
+  [
+    "Encrypted Cerera backup",
+    "Зашифрованная копия Cerera"
+  ],
+  [
+    "Evidence assessment",
+    "Оценка материалов"
+  ],
+  [
+    "Graph snapshot",
+    "Снимок графа"
+  ],
+  [
+    "Heading size",
+    "Размер заголовков"
+  ],
+  [
+    "Image files",
+    "Изображения"
+  ],
+  [
+    "Image fit",
+    "Масштабирование изображения"
+  ],
+  [
+    "Import PDF into report",
+    "Импортировать PDF в отчет"
+  ],
+  [
+    "Incomplete result",
+    "Неполный результат"
+  ],
+  [
+    "Invalid result",
+    "Некорректный результат"
+  ],
+  [
+    "Investigation report",
+    "Отчет о расследовании"
+  ],
+  [
+    "Investigator Note",
+    "Заметка исследователя"
+  ],
+  [
+    "Keep Cerera open",
+    "Оставить Cerera открытой"
+  ],
+  [
+    "Keep useful tools, websites and command snippets together.",
+    "Храните полезные инструменты, сайты и команды в одном месте."
+  ],
+  [
+    "Known identifiers",
+    "Известные идентификаторы"
+  ],
+  [
+    "Linked entry",
+    "Связанная запись"
+  ],
+  [
+    "Local File",
+    "Локальный файл"
+  ],
+  [
+    "Minimal Dark",
+    "Минималистичный темный"
+  ],
+  [
+    "Monochrome Editorial",
+    "Монохромный редакционный"
+  ],
+  [
+    "Next steps",
+    "Дальнейшие шаги"
+  ],
+  [
+    "OSINT investigation",
+    "OSINT-расследование"
+  ],
+  [
+    "Opening PDF…",
+    "Открываем PDF…"
+  ],
+  [
+    "Organization dossier",
+    "Досье организации"
+  ],
+  [
+    "Organize findings and publish a local report.",
+    "Структурируйте сведения и создайте локальный отчет."
+  ],
+  [
+    "Original publication date",
+    "Дата исходной публикации"
+  ],
+  [
+    "Ownership and activity",
+    "Собственность и деятельность"
+  ],
+  [
+    "PDF saved",
+    "PDF сохранён"
+  ],
+  [
+    "PNG saved without original metadata",
+    "PNG без исходных метаданных сохранён"
+  ],
+  [
+    "Page margins",
+    "Поля страницы"
+  ],
+  [
+    "People, organizations, identifiers and their connections.",
+    "Люди, организации, идентификаторы и связи между ними."
+  ],
+  [
+    "Phone Number",
+    "Номер телефона"
+  ],
+  [
+    "Professional White",
+    "Деловой светлый"
+  ],
+  [
+    "Protection unavailable",
+    "Защита недоступна"
+  ],
+  [
+    "Public Record",
+    "Публичная запись"
+  ],
+  [
+    "Record duplicated.",
+    "Запись продублирована."
+  ],
+  [
+    "Record moved to Trash.",
+    "Запись перемещена в корзину."
+  ],
+  [
+    "Record restored.",
+    "Запись восстановлена."
+  ],
+  [
+    "Record where evidence came from and verify local files.",
+    "Укажите происхождение материалов и проверьте локальные файлы."
+  ],
+  [
+    "Referenced entry",
+    "Связанная запись"
+  ],
+  [
+    "Registration details",
+    "Регистрационные сведения"
+  ],
+  [
+    "Report photo",
+    "Фото отчета"
+  ],
+  [
+    "Research notes",
+    "Исследовательские заметки"
+  ],
+  [
+    "Resize image",
+    "Изменить размер изображения"
+  ],
+  [
+    "Restore workspace from backup",
+    "Восстановить пространство из копии"
+  ],
+  [
+    "Save reusable structures for cases and documents.",
+    "Сохраняйте структуры для расследований и документов."
+  ],
+  [
+    "Scope and questions",
+    "Рамки и вопросы"
+  ],
+  [
+    "Social Account",
+    "Аккаунт социальной сети"
+  ],
+  [
+    "Social Media Post",
+    "Публикация в социальной сети"
+  ],
+  [
+    "Source notes",
+    "Заметки об источнике"
+  ],
+  [
+    "Source type",
+    "Тип источника"
+  ],
+  [
+    "Sources to collect",
+    "Источники для сбора"
+  ],
+  [
+    "Subject overview",
+    "Сведения об объекте"
+  ],
+  [
+    "Supporting observations",
+    "Подтверждающие наблюдения"
+  ],
+  [
+    "Template added to your library.",
+    "Шаблон добавлен в библиотеку."
+  ],
+  [
+    "Template for",
+    "Шаблон для"
+  ],
+  [
+    "Templates use reusable text blocks. Add case references in the copied document.",
+    "Шаблоны содержат текстовые блоки. Добавляйте ссылки на материалы в копии документа."
+  ],
+  [
+    "Text width",
+    "Ширина текста"
+  ],
+  [
+    "Tool type",
+    "Тип инструмента"
+  ],
+  [
+    "Track what supports and contradicts each line of inquiry.",
+    "Отслеживайте подтверждения и опровержения каждой версии."
+  ],
+  [
+    "Underline text",
+    "Подчеркнутый текст"
+  ],
+  [
+    "Website investigation",
+    "Исследование сайта"
+  ],
+  [
+    "What is the working explanation?",
+    "Какова рабочая версия?"
+  ],
+  [
+    "What should be checked next?",
+    "Что проверить дальше?"
+  ],
+  [
+    "A graph supports up to 1,000 nodes and 4,000 connections.",
+    "Граф поддерживает до 1 000 узлов и 4 000 связей."
+  ],
+  [
+    "A grouped node must refer to a frame or group in this graph.",
+    "Узел должен ссылаться на рамку или группу этого графа."
+  ],
+  [
+    "A node can link up to 40 sources.",
+    "Узел может быть связан не более чем с 40 источниками."
+  ],
+  [
+    "A pen stroke must contain between 2 and 1,600 points.",
+    "Штрих пера должен содержать от 2 до 1 600 точек."
+  ],
+  [
+    "A record cannot link to itself.",
+    "Запись не может ссылаться на себя."
+  ],
+  [
+    "A report table must contain 1 to 1,000 rows.",
+    "Таблица отчета должна содержать от 1 до 1 000 строк."
+  ],
+  [
+    "A report table must contain 1 to 30 columns.",
+    "Таблица отчета должна содержать от 1 до 30 столбцов."
+  ],
+  [
+    "An attachment did not match its recorded SHA-256.",
+    "Контрольная сумма SHA-256 вложения не совпадает с сохраненной."
+  ],
+  [
+    "Attach longer text as a file or paste it in smaller sections.",
+    "Прикрепите длинный текст файлом или вставляйте его частями."
+  ],
+  [
+    "Attachment not found in this investigation.",
+    "Вложение не найдено в этом расследовании."
+  ],
+  [
+    "Cerera could not access local storage. Check available disk space and try again.",
+    "Cerera не удалось получить доступ к хранилищу. Проверьте свободное место и повторите попытку."
+  ],
+  [
+    "Cerera could not confirm that all changes are saved.",
+    "Cerera не удалось подтвердить сохранение всех изменений."
+  ],
+  [
+    "Cerera could not initialize local storage. Check permissions and available disk space.",
+    "Cerera не удалось открыть хранилище. Проверьте права доступа и свободное место."
+  ],
+  [
+    "Choose PNG, JPEG, GIF or WebP images.",
+    "Выберите изображения PNG, JPEG, GIF или WebP."
+  ],
+  [
+    "Choose a Cerera archive of 160 MB or less.",
+    "Выберите архив Cerera размером до 160 МБ."
+  ],
+  [
+    "Choose a PDF file of up to 25 MB.",
+    "Выберите PDF размером до 25 МБ."
+  ],
+  [
+    "Choose a Systematisation document to transfer.",
+    "Выберите документ систематизации для переноса."
+  ],
+  [
+    "Choose a batch of files totaling 60 MB or less.",
+    "Общий размер выбранных файлов не должен превышать 60 МБ."
+  ],
+  [
+    "Choose a document to export.",
+    "Выберите документ для экспорта."
+  ],
+  [
+    "Choose a smaller PDF for this report.",
+    "Выберите PDF меньшего размера для этого отчета."
+  ],
+  [
+    "Choose a supported export format.",
+    "Выберите поддерживаемый формат экспорта."
+  ],
+  [
+    "Choose a supported report object.",
+    "Выберите поддерживаемый объект отчета."
+  ],
+  [
+    "Choose a valid Systematisation template (up to 600,000 characters).",
+    "Выберите шаблон систематизации с данными до 600 000 символов."
+  ],
+  [
+    "Choose a valid backup action.",
+    "Выберите допустимое действие с копией."
+  ],
+  [
+    "Choose a valid board color.",
+    "Выберите допустимый цвет доски."
+  ],
+  [
+    "Choose a valid board shape.",
+    "Выберите допустимую фигуру доски."
+  ],
+  [
+    "Choose a valid document block.",
+    "Выберите допустимый блок документа."
+  ],
+  [
+    "Choose a valid document format.",
+    "Выберите допустимый формат документа."
+  ],
+  [
+    "Choose a valid record action.",
+    "Выберите допустимое действие с записью."
+  ],
+  [
+    "Choose a valid section for this investigation.",
+    "Выберите допустимый раздел расследования."
+  ],
+  [
+    "Choose a valid source for the reference block.",
+    "Выберите источник для блока ссылки."
+  ],
+  [
+    "Choose a valid status.",
+    "Выберите допустимый статус."
+  ],
+  [
+    "Choose a valid theme.",
+    "Выберите допустимую тему."
+  ],
+  [
+    "Choose a writing report to append this document.",
+    "Выберите текстовый отчет для добавления документа."
+  ],
+  [
+    "Choose an entity from this investigation.",
+    "Выберите объект из этого расследования."
+  ],
+  [
+    "Choose an image file for the report.",
+    "Выберите изображение для отчета."
+  ],
+  [
+    "Choose an image file for this block.",
+    "Выберите изображение для блока."
+  ],
+  [
+    "Choose non-empty files of 25 MB or less.",
+    "Выберите непустые файлы размером до 25 МБ."
+  ],
+  [
+    "Choose sources from this investigation.",
+    "Выберите источники из этого расследования."
+  ],
+  [
+    "Choose up to 8 files at a time.",
+    "Выберите не более 8 файлов за раз."
+  ],
+  [
+    "Choose whether to bookmark this report.",
+    "Укажите, нужно ли добавить отчет в закладки."
+  ],
+  [
+    "Copy objects from this board before pasting.",
+    "Сначала скопируйте объекты с этой доски."
+  ],
+  [
+    "Could not generate the PNG image.",
+    "Не удалось создать изображение PNG."
+  ],
+  [
+    "Could not generate the SVG image.",
+    "Не удалось создать изображение SVG."
+  ],
+  [
+    "Could not prepare the PNG image.",
+    "Не удалось подготовить изображение PNG."
+  ],
+  [
+    "Could not reach Gemini. Check your internet connection.",
+    "Не удалось подключиться к Gemini. Проверьте интернет-соединение."
+  ],
+  [
+    "Could not read an imported PDF page.",
+    "Не удалось прочитать импортированную страницу PDF."
+  ],
+  [
+    "Could not read the image.",
+    "Не удалось прочитать изображение."
+  ],
+  [
+    "Could not save a rendered PDF page.",
+    "Не удалось сохранить отрисованную страницу PDF."
+  ],
+  [
+    "Enter a graph name.",
+    "Введите название графа."
+  ],
+  [
+    "Enter a title between 1 and 100 characters.",
+    "Введите название длиной от 1 до 100 символов."
+  ],
+  [
+    "Enter a valid Google AI Studio API key.",
+    "Введите действительный API-ключ Google AI Studio."
+  ],
+  [
+    "Enter a valid HTTP or HTTPS address without embedded credentials.",
+    "Введите адрес HTTP или HTTPS без встроенных учетных данных."
+  ],
+  [
+    "Enter a valid HTTP or HTTPS link without embedded credentials.",
+    "Введите ссылку HTTP или HTTPS без встроенных учетных данных."
+  ],
+  [
+    "Enter a valid HTTP or HTTPS link.",
+    "Введите корректную ссылку HTTP или HTTPS."
+  ],
+  [
+    "Enter a valid source date.",
+    "Введите корректную дату источника."
+  ],
+  [
+    "Enter up to 4,000 characters in each report field.",
+    "Введите не более 4 000 символов в каждое поле отчета."
+  ],
+  [
+    "Gemini did not return a complete correction. Try a shorter selection.",
+    "Gemini вернул неполное исправление. Выделите более короткий фрагмент."
+  ],
+  [
+    "Gemini quota exceeded. Check your Google AI account or try again later.",
+    "Квота Gemini исчерпана. Проверьте аккаунт Google AI или повторите позже."
+  ],
+  [
+    "Gemini timed out. Try again.",
+    "Время ожидания Gemini истекло. Повторите попытку."
+  ],
+  [
+    "Google rejected this API key or its permissions. Update the key in Settings.",
+    "Google отклонил API-ключ или его разрешения. Обновите ключ в настройках."
+  ],
+  [
+    "Graph not found in this investigation.",
+    "Граф не найден в этом расследовании."
+  ],
+  [
+    "Incorrect username or password.",
+    "Неверное имя пользователя или пароль."
+  ],
+  [
+    "Invalid Systematisation data.",
+    "Некорректные данные систематизации."
+  ],
+  [
+    "Invalid attachment identifier.",
+    "Некорректный идентификатор вложения."
+  ],
+  [
+    "Invalid board clipboard selection.",
+    "Некорректное содержимое буфера доски."
+  ],
+  [
+    "Invalid graph connection.",
+    "Некорректная связь графа."
+  ],
+  [
+    "Invalid graph coordinates or size.",
+    "Некорректные координаты или размер графа."
+  ],
+  [
+    "Invalid graph identifier.",
+    "Некорректный идентификатор графа."
+  ],
+  [
+    "Invalid map position.",
+    "Некорректная позиция на карте."
+  ],
+  [
+    "Invalid map positions.",
+    "Некорректные позиции на карте."
+  ],
+  [
+    "Invalid or duplicate graph node.",
+    "Некорректный или повторяющийся узел графа."
+  ],
+  [
+    "Invalid report section.",
+    "Некорректный раздел отчета."
+  ],
+  [
+    "Invalid report table row.",
+    "Некорректная строка таблицы отчета."
+  ],
+  [
+    "Invalid text color ranges.",
+    "Некорректные диапазоны цвета текста."
+  ],
+  [
+    "Invalid text formatting.",
+    "Некорректное форматирование текста."
+  ],
+  [
+    "Invalid text lock.",
+    "Некорректная блокировка текста."
+  ],
+  [
+    "Invalid workspace record identifier.",
+    "Некорректный идентификатор записи."
+  ],
+  [
+    "Investigation not found in this workspace.",
+    "Расследование не найдено в этом пространстве."
+  ],
+  [
+    "Keep at least one page in the report.",
+    "В отчете должна оставаться хотя бы одна страница."
+  ],
+  [
+    "Link each record only once.",
+    "Связывайте каждую запись только один раз."
+  ],
+  [
+    "Link not found on this board.",
+    "Ссылка не найдена на доске."
+  ],
+  [
+    "List observations that challenge it.",
+    "Перечислите опровергающие наблюдения."
+  ],
+  [
+    "List observations that support it.",
+    "Перечислите подтверждающие наблюдения."
+  ],
+  [
+    "Move the selected nodes closer together before grouping.",
+    "Перед группировкой переместите выбранные узлы ближе друг к другу."
+  ],
+  [
+    "No web link is available for this record.",
+    "У записи нет веб-ссылки."
+  ],
+  [
+    "Paste up to 12,000 characters in one text block.",
+    "Вставьте не более 12 000 символов в один текстовый блок."
+  ],
+  [
+    "Record not found in this workspace.",
+    "Запись не найдена в этом пространстве."
+  ],
+  [
+    "Request denied.",
+    "Запрос отклонен."
+  ],
+  [
+    "Restore this investigation first.",
+    "Сначала восстановите расследование."
+  ],
+  [
+    "Restore this investigation to open it.",
+    "Восстановите расследование, чтобы открыть его."
+  ],
+  [
+    "Restore this investigation to open its graphs.",
+    "Восстановите расследование, чтобы открыть графы."
+  ],
+  [
+    "Save the current graph before creating a new one.",
+    "Сохраните текущий граф перед созданием нового."
+  ],
+  [
+    "Save the current graph before organizing it.",
+    "Сохраните текущий граф перед упорядочиванием."
+  ],
+  [
+    "Save your changes before opening another record.",
+    "Сохраните изменения перед открытием другой записи."
+  ],
+  [
+    "Save your changes before renaming the folder.",
+    "Сохраните изменения перед переименованием папки."
+  ],
+  [
+    "Select up to 4,000 characters to correct.",
+    "Выделите не более 4 000 символов для исправления."
+  ],
+  [
+    "Sign in to access your workspace.",
+    "Войдите для доступа к пространству."
+  ],
+  [
+    "Sign out before creating another account.",
+    "Выйдите перед созданием другой учетной записи."
+  ],
+  [
+    "Sign out before switching accounts.",
+    "Выйдите перед сменой учетной записи."
+  ],
+  [
+    "Signed in. Windows could not remember this session.",
+    "Вход выполнен. Windows не удалось запомнить сеанс."
+  ],
+  [
+    "Something went wrong.",
+    "Произошла ошибка."
+  ],
+  [
+    "Text color ranges must not overlap.",
+    "Диапазоны цветов текста не должны пересекаться."
+  ],
+  [
+    "The PDF pages are too large for a single import. Try a smaller PDF.",
+    "Страницы PDF слишком велики для одного импорта. Выберите меньший PDF."
+  ],
+  [
+    "The active profile changed.",
+    "Активный профиль изменился."
+  ],
+  [
+    "The archive contains a reference to a missing item.",
+    "Архив содержит ссылку на отсутствующий элемент."
+  ],
+  [
+    "The archive contains an invalid activity entry.",
+    "Архив содержит некорректную запись действий."
+  ],
+  [
+    "The archive contains an invalid attachment.",
+    "Архив содержит некорректное вложение."
+  ],
+  [
+    "The archive contains an invalid collection.",
+    "Архив содержит некорректную коллекцию."
+  ],
+  [
+    "The archive contains duplicate identifiers.",
+    "Архив содержит повторяющиеся идентификаторы."
+  ],
+  [
+    "The archive has an invalid graph name.",
+    "Архив содержит некорректное название графа."
+  ],
+  [
+    "The archive has an invalid record type.",
+    "Архив содержит некорректный тип записи."
+  ],
+  [
+    "The archive has invalid investigation details.",
+    "Архив содержит некорректные сведения о расследовании."
+  ],
+  [
+    "The attached file has no name.",
+    "У вложенного файла нет названия."
+  ],
+  [
+    "The attachment type does not match this board object.",
+    "Тип вложения не соответствует объекту доски."
+  ],
+  [
+    "The backup password is incorrect or the file is damaged.",
+    "Неверный пароль копии или файл поврежден."
+  ],
+  [
+    "The correction would make this text box too long.",
+    "После исправления текстовое поле станет слишком длинным."
+  ],
+  [
+    "The image is too large to export.",
+    "Изображение слишком велико для экспорта."
+  ],
+  [
+    "The interface could not load. Build the app with npm run build before starting it.",
+    "Не удалось загрузить интерфейс. Выполните npm run build перед запуском."
+  ],
+  [
+    "The report contains a duplicate page or object.",
+    "Отчет содержит повторяющуюся страницу или объект."
+  ],
+  [
+    "The text changed while this correction was open.",
+    "Текст изменился, пока было открыто исправление."
+  ],
+  [
+    "The workspace file is missing from this device.",
+    "Файл пространства отсутствует на устройстве."
+  ],
+  [
+    "There is not enough room for these files on this board.",
+    "На доске недостаточно места для этих файлов."
+  ],
+  [
+    "This Cerera archive format or version is unsupported.",
+    "Этот формат или версия архива Cerera не поддерживается."
+  ],
+  [
+    "This archive exceeds the 160 MB size limit. Export smaller cases separately.",
+    "Архив превышает 160 МБ. Экспортируйте расследования отдельно."
+  ],
+  [
+    "This board has reached its object limit.",
+    "Достигнут предел числа объектов на доске."
+  ],
+  [
+    "This board has too much image data for image export. Export the board as JSON to keep all attachments.",
+    "На доске слишком много изображений. Экспортируйте JSON, чтобы сохранить все вложения."
+  ],
+  [
+    "This clipboard image exceeds 25 MB.",
+    "Изображение из буфера превышает 25 МБ."
+  ],
+  [
+    "This clipboard image is too large.",
+    "Изображение из буфера слишком велико."
+  ],
+  [
+    "This database requires a newer version of Cerera.",
+    "Для этой базы данных требуется более новая версия Cerera."
+  ],
+  [
+    "This document contains a duplicate block.",
+    "Документ содержит повторяющийся блок."
+  ],
+  [
+    "This document has too much embedded image data. Use smaller images or export Markdown.",
+    "В документе слишком много изображений. Уменьшите их размер или экспортируйте Markdown."
+  ],
+  [
+    "This file is not a supported Cerera backup.",
+    "Этот файл не является поддерживаемой копией Cerera."
+  ],
+  [
+    "This file is not a supported PDF.",
+    "Этот файл не является поддерживаемым PDF."
+  ],
+  [
+    "This file is not a valid Cerera archive.",
+    "Этот файл не является корректным архивом Cerera."
+  ],
+  [
+    "This graph changed. Reload it before saving another version.",
+    "Граф изменился. Загрузите его заново перед сохранением."
+  ],
+  [
+    "This graph has reached its node or connection limit.",
+    "Достигнут предел числа узлов или связей графа."
+  ],
+  [
+    "This investigation is no longer available.",
+    "Расследование больше недоступно."
+  ],
+  [
+    "This page has reached its object limit.",
+    "Достигнут предел числа объектов на странице."
+  ],
+  [
+    "This record changed. Reopen it before saving.",
+    "Запись изменена. Откройте ее заново перед сохранением."
+  ],
+  [
+    "This record contains too many items.",
+    "В записи слишком много элементов."
+  ],
+  [
+    "This report contains too much image data. Use smaller images or export Markdown.",
+    "В отчете слишком много изображений. Уменьшите их размер или экспортируйте Markdown."
+  ],
+  [
+    "This report exceeds 600,000 characters.",
+    "Отчет превышает 600 000 символов."
+  ],
+  [
+    "This report has an invalid writing document.",
+    "Некорректный текстовый документ отчета."
+  ],
+  [
+    "This report no longer has room for these pages.",
+    "В отчете недостаточно места для этих страниц."
+  ],
+  [
+    "This report page layout exceeds the supported limits.",
+    "Макет страниц отчета превышает допустимые ограничения."
+  ],
+  [
+    "This selection is too large to copy.",
+    "Выделение слишком велико для копирования."
+  ],
+  [
+    "This structured report is no longer available.",
+    "Структурированный отчет больше недоступен."
+  ],
+  [
+    "This text has invalid formatting.",
+    "У текста некорректное форматирование."
+  ],
+  [
+    "This writing document contains an unsupported block.",
+    "Текстовый документ содержит неподдерживаемый блок."
+  ],
+  [
+    "This writing document exceeds the supported limits.",
+    "Текстовый документ превышает допустимые ограничения."
+  ],
+  [
+    "This writing document has invalid or excessively long text.",
+    "Текст документа некорректен или слишком длинный."
+  ],
+  [
+    "Unknown account",
+    "Неизвестная учетная запись"
+  ],
+  [
+    "Unknown investigation action.",
+    "Неизвестное действие с расследованием."
+  ],
+  [
+    "Unlock this PDF before importing it.",
+    "Снимите защиту PDF перед импортом."
+  ],
+  [
+    "Use 3–32 letters, numbers, underscores, periods or hyphens for your username.",
+    "Имя пользователя: от 3 до 32 букв, цифр, подчеркиваний, точек или дефисов."
+  ],
+  [
+    "Use a backup password of 10–128 characters.",
+    "Пароль копии должен содержать от 10 до 128 символов."
+  ],
+  [
+    "Use a folder name of up to 80 characters.",
+    "Название папки должно содержать не более 80 символов."
+  ],
+  [
+    "Use a valid HTTP or HTTPS address.",
+    "Укажите корректный адрес HTTP или HTTPS."
+  ],
+  [
+    "Use an HTTP or HTTPS address.",
+    "Укажите адрес HTTP или HTTPS."
+  ],
+  [
+    "Use an HTTP or HTTPS link without embedded credentials.",
+    "Укажите ссылку HTTP или HTTPS без встроенных учетных данных."
+  ],
+  [
+    "Use an HTTP or HTTPS link.",
+    "Укажите ссылку HTTP или HTTPS."
+  ],
+  [
+    "Use between 10 and 128 characters for your password.",
+    "Пароль должен содержать от 10 до 128 символов."
+  ],
+  [
+    "Use up to 150 rows per report table.",
+    "Таблица отчета может содержать не более 150 строк."
+  ],
+  [
+    "Use up to 4,000 characters for the description.",
+    "Описание должно содержать не более 4 000 символов."
+  ],
+  [
+    "Personal dossier",
+    "Личное досье"
+  ],
+  [
+    "Company / organisation",
+    "Компания / организация"
+  ],
+  [
+    "Identity, addresses, contacts and digital footprint.",
+    "Личность, адреса, контакты и цифровой след."
+  ],
+  [
+    "Registration, ownership, people and business activity.",
+    "Регистрация, владельцы, люди и деятельность компании."
+  ],
+  [
+    "What happened, who was involved and supporting evidence.",
+    "События, участники и подтверждающие материалы."
+  ],
+  [
+    "A documented timeline of events and connections.",
+    "Подтвержденная хронология событий и связей."
+  ],
+  [
+    "Profiles, publications, connections and observations.",
+    "Профили, публикации, связи и наблюдения."
+  ],
+  [
+    "Address, coordinates, associated people and observations.",
+    "Адрес, координаты, связанные люди и наблюдения."
+  ],
+  [
+    "Company overview",
+    "Сведения о компании"
+  ],
+  [
+    "Incident overview",
+    "Сведения об инциденте"
+  ],
+  [
+    "Profile overview",
+    "Сведения о профиле"
+  ],
+  [
+    "Location overview",
+    "Сведения о месте"
+  ],
+  [
+    "Phone numbers / HLR",
+    "Телефоны / HLR"
+  ],
+  [
+    "Name / username",
+    "Имя / никнейм"
+  ],
+  [
+    "Default",
+    "По умолчанию"
+  ],
+  [
+    "Rounded",
+    "Скругленная"
+  ],
+  [
+    "Slate",
+    "Серый"
+  ],
+  [
+    "Compact",
+    "Компактный"
+  ],
+  [
+    "Large",
+    "Крупный"
+  ],
+  [
+    "Narrow",
+    "Узкий"
+  ],
+  [
+    "Wide",
+    "Широкий"
+  ],
+  [
+    "Normal",
+    "Обычный"
+  ],
+  [
+    "Relaxed",
+    "Увеличенный"
+  ],
+  [
+    "Tight",
+    "Уменьшенный"
+  ],
+  [
+    "Unverified",
+    "Не проверена"
+  ],
+  [
+    "Investigating",
+    "Проверяется"
+  ],
+  [
+    "Supported",
+    "Подтверждается"
+  ],
+  [
+    "Contradicted",
+    "Опровергается"
+  ],
+  [
+    "Confirmed",
+    "Подтверждена"
+  ],
+  [
+    "Rejected",
+    "Отклонена"
+  ],
+  [
+    "Unassessed",
+    "Не оценено"
+  ],
+  [
+    "Low",
+    "Низкая"
+  ],
+  [
+    "Medium",
+    "Средняя"
+  ],
+  [
+    "Person",
+    "Человек"
+  ],
+  [
+    "Organization",
+    "Организация"
+  ],
+  [
+    "Organisation",
+    "Организация"
+  ],
+  [
+    "Domain",
+    "Домен"
+  ],
+  [
+    "IP Address",
+    "IP-адрес"
+  ],
+  [
+    "Transaction",
+    "Транзакция"
+  ],
+  [
+    "Event",
+    "Событие"
+  ],
+  [
+    "CLI Tool",
+    "Консольный инструмент"
+  ],
+  [
+    "GitHub Repository",
+    "Репозиторий GitHub"
+  ],
+  [
+    "API",
+    "API"
+  ],
+  [
+    "title",
+    "название"
+  ],
+  [
+    "description",
+    "описание"
+  ],
+  [
+    "entity",
+    "объект"
+  ],
+  [
+    "source",
+    "источник"
+  ],
+  [
+    "dossier",
+    "досье"
+  ],
+  [
+    "report",
+    "отчет"
+  ],
+  [
+    "hypothesis",
+    "гипотеза"
+  ],
+  [
+    "hypotheses",
+    "гипотезы"
+  ],
+  [
+    "tool",
+    "инструмент"
+  ],
+  [
+    "template",
+    "шаблон"
+  ],
+  [
+    "report template",
+    "шаблон отчета"
+  ],
+  [
+    "e.g. Mapping or documentation",
+    "Например, карты или документация"
+  ],
+  [
+    "Restore {0}",
+    "Восстановить {0}"
+  ],
+  [
+    "Delete {0}",
+    "Удалить {0}"
+  ],
+  [
+    "Personal dossier report",
+    "Отчет по личному досье"
+  ],
+  [
+    "Enter a valid {0} (up to {1} characters).",
+    "Введите корректное значение: {0} (не более {1} символов)."
+  ],
+  [
+    "The report could not be opened. {0}",
+    "Отчёт не удалось открыть. {0}"
+  ],
+  [
+    "New document",
+    "Новый документ"
+  ],
+  [
+    "PDF document",
+    "Документ PDF"
+  ],
+  [
+    "Font {0} added",
+    "Добавлен шрифт {0}"
+  ],
+  [
+    "Attachment {0} is missing.",
+    "Вложение {0} отсутствует."
+  ],
+  [
+    "The file is missing attachment {0}.",
+    "В файле отсутствует вложение {0}."
+  ],
+  [
+    "Could not prepare images for printing ({0}).",
+    "Не удалось подготовить изображения к печати ({0})."
+  ],
+  [
+    "Gemini returned error {0}. Check model access or try again later.",
+    "Gemini вернул ошибку {0}. Проверьте доступ к модели или повторите позже."
+  ],
+  [
+    "Report text must have at most {0} characters per box.",
+    "Текст в каждом поле отчета должен содержать не более {0} символов."
+  ],
+  [
+    "This report has room for {0} more pages.",
+    "В этом отчете осталось место для страниц: {0}."
+  ],
+  [
+    "Available pages: 1–{0}.",
+    "Доступные страницы: 1–{0}."
+  ],
+  [
+    "Fig.",
+    "Рис."
+  ],
+  [
+    "Add node",
+    "Добавить узел"
+  ],
+  [
+    "Add group",
+    "Добавить группу"
+  ],
+  [
+    "Edit node",
+    "Изменить узел"
+  ],
+  [
+    "Edit group",
+    "Изменить группу"
+  ],
+  [
+    "Edit frame",
+    "Изменить рамку"
+  ],
+  [
+    "node",
+    "узел"
+  ],
+  [
+    "frame",
+    "рамка"
+  ],
+  [
+    "group",
+    "группа"
+  ],
+  [
+    "Files",
+    "Файлы"
+  ],
+  [
+    "Style",
+    "Стиль"
+  ],
+  [
+    "Typeface",
+    "Гарнитура"
+  ],
+  [
+    "Attachment",
+    "Вложение"
+  ],
+  [
+    "Archive",
+    "Архив"
+  ],
+  [
+    "Reasoning",
+    "Обоснование"
+  ],
+  [
+    "Category",
+    "Категория"
+  ],
+  [
+    "Notes",
+    "Заметки"
+  ],
+  [
+    "Identifiers",
+    "Идентификаторы"
+  ],
+  [
+    "Timeline",
+    "Хронология"
+  ],
+  [
+    "Overview",
+    "Обзор"
+  ],
+  [
+    "Conclusions",
+    "Заключения"
+  ],
+  [
+    "Recommendations",
+    "Рекомендации"
+  ],
+  [
+    "Deliverables",
+    "Результаты работы"
+  ],
+  [
+    "Key",
+    "Ключ"
+  ],
+  [
+    "High",
+    "Высокая"
+  ],
+  [
+    "Source Serif 4 Variable",
+    "Source Serif 4 Variable"
+  ],
+  [
+    "Full name",
+    "ФИО"
+  ],
+  [
+    "Date of birth",
+    "Дата рождения"
+  ],
+  [
+    "Aliases / other names",
+    "Псевдонимы / другие имена"
+  ],
+  [
+    "Nationality",
+    "Гражданство"
+  ],
+  [
+    "Occupation",
+    "Род деятельности"
+  ],
+  [
+    "Identifiers / documents",
+    "Идентификаторы / документы"
+  ],
+  [
+    "Summary",
+    "Краткие сведения"
+  ],
+  [
+    "Legal name",
+    "Юридическое название"
+  ],
+  [
+    "Trading name",
+    "Алиасы / Торговые названия"
+  ],
+  [
+    "Registration / tax number",
+    "Регистрационные номера (ОГРН и т.д.)"
+  ],
+  [
+    "Jurisdiction",
+    "Юрисдикция"
+  ],
+  [
+    "Incorporation date",
+    "Дата регистрации"
+  ],
+  [
+    "Legal status",
+    "Правовой статус"
+  ],
+  [
+    "Website",
+    "Веб-сайты / домены"
+  ],
+  [
+    "Business activity",
+    "Деятельность"
+  ],
+  [
+    "Type",
+    "Тип"
+  ],
+  [
+    "Address",
+    "Адреса"
+  ],
+  [
+    "Phone",
+    "Телефоны"
+  ],
+  [
+    "Email",
+    "Email контакты"
+  ],
+  [
+    "Source / notes",
+    "Источники / примечания"
+  ],
+  [
+    "Role / position",
+    "Должность"
+  ],
+  [
+    "Identifier",
+    "Идентификатор"
+  ],
+  [
+    "Contact details",
+    "Контакт"
+  ],
+  [
+    "Person / organisation",
+    "Физическое / юридическое лицо"
+  ],
+  [
+    "Identifier / jurisdiction",
+    "Идентификатор / юрисдикция"
+  ],
+  [
+    "Ownership share",
+    "Доля"
+  ],
+  [
+    "Period",
+    "Период"
+  ],
+  [
+    "Registration number",
+    "Регистрационный номер"
+  ],
+  [
+    "Relationship",
+    "Связь"
+  ],
+  [
+    "Metric",
+    "Показатель"
+  ],
+  [
+    "Value / currency",
+    "Значение / валюта"
+  ],
+  [
+    "Key findings",
+    "Основные выводы"
+  ],
+  [
+    "Risks / open questions",
+    "Риски / открытые вопросы"
+  ],
+  [
+    "Sources and references",
+    "Источники и ссылки"
+  ],
+  [
+    "Open questions",
+    "Открытые вопросы"
+  ],
+  [
+    "Type / period",
+    "Тип / период"
+  ],
+  [
+    "Country / city",
+    "Страна / город"
+  ],
+  [
+    "Street",
+    "Улица"
+  ],
+  [
+    "House / building",
+    "Дом / корпус"
+  ],
+  [
+    "Apartment / unit",
+    "Квартира / помещение"
+  ],
+  [
+    "Phone number",
+    "Номер телефона"
+  ],
+  [
+    "Operator / country",
+    "Оператор / страна"
+  ],
+  [
+    "HLR results",
+    "Результаты HLR"
+  ],
+  [
+    "Checked on",
+    "Дата проверки"
+  ],
+  [
+    "Email address",
+    "Email адрес"
+  ],
+  [
+    "SMTP results",
+    "Результаты SMTP"
+  ],
+  [
+    "Email / phone / username",
+    "Email / телефон / имя пользователя"
+  ],
+  [
+    "Service / website",
+    "Сервис / сайт"
+  ],
+  [
+    "Account / URL",
+    "Аккаунт / ссылка"
+  ],
+  [
+    "Registration findings",
+    "Данные о регистрации"
+  ],
+  [
+    "Source / date",
+    "Источник / дата"
+  ],
+  [
+    "Platform",
+    "Платформа"
+  ],
+  [
+    "Profile URL",
+    "Ссылка на профиль"
+  ],
+  [
+    "Findings / source",
+    "Результаты / источник"
+  ],
+  [
+    "Incident name",
+    "Название инцидента"
+  ],
+  [
+    "Date",
+    "Дата"
+  ],
+  [
+    "Time / timezone",
+    "Время / часовой пояс"
+  ],
+  [
+    "Location",
+    "Место"
+  ],
+  [
+    "Name",
+    "Имя / название"
+  ],
+  [
+    "Role",
+    "Роль"
+  ],
+  [
+    "Identifier / contact",
+    "Идентификатор / контакт"
+  ],
+  [
+    "Date / time / timezone",
+    "Дата / время / часовой пояс"
+  ],
+  [
+    "Source / evidence",
+    "Источник / доказательство"
+  ],
+  [
+    "Evidence",
+    "Материал"
+  ],
+  [
+    "URL / reference",
+    "Ссылка / идентификатор"
+  ],
+  [
+    "Collected on",
+    "Дата сбора"
+  ],
+  [
+    "Reliability / notes",
+    "Достоверность / примечания"
+  ],
+  [
+    "Impact",
+    "Последствия"
+  ],
+  [
+    "Open questions / next steps",
+    "Открытые вопросы / дальнейшие шаги"
+  ],
+  [
+    "Subject",
+    "Объект"
+  ],
+  [
+    "Period from",
+    "Начало периода"
+  ],
+  [
+    "Period to",
+    "Конец периода"
+  ],
+  [
+    "Timezone",
+    "Часовой пояс"
+  ],
+  [
+    "Context and scope",
+    "Контекст и рамки"
+  ],
+  [
+    "Date / time",
+    "Дата / время"
+  ],
+  [
+    "People / organisations",
+    "Люди / организации"
+  ],
+  [
+    "Source / reliability",
+    "Источник / достоверность"
+  ],
+  [
+    "Patterns and connections",
+    "Закономерности и связи"
+  ],
+  [
+    "Gaps / conflicting information",
+    "Пробелы / противоречия"
+  ],
+  [
+    "Subject / account name",
+    "Объект / название аккаунта"
+  ],
+  [
+    "Username / account ID",
+    "Имя пользователя / ID аккаунта"
+  ],
+  [
+    "Bio and observations",
+    "Описание и наблюдения"
+  ],
+  [
+    "Connection / source",
+    "Связь / источник"
+  ],
+  [
+    "Content / finding",
+    "Содержание / результат"
+  ],
+  [
+    "Publication URL",
+    "Ссылка на публикацию"
+  ],
+  [
+    "Context / evidence",
+    "Контекст / доказательства"
+  ],
+  [
+    "Location name",
+    "Название места"
+  ],
+  [
+    "Country / region",
+    "Страна / регион"
+  ],
+  [
+    "City",
+    "Город"
+  ],
+  [
+    "Street / house / apartment",
+    "Улица / дом / квартира"
+  ],
+  [
+    "Coordinates",
+    "Координаты"
+  ],
+  [
+    "Location type",
+    "Тип места"
+  ],
+  [
+    "Connection to location",
+    "Связь с местом"
+  ],
+  [
+    "Map / image / URL",
+    "Карта / изображение / ссылка"
+  ],
+  [
+    "Connection on the left of {0}",
+    "Связь слева от {0}"
+  ],
+  [
+    "Connection on the right of {0}",
+    "Связь справа от {0}"
+  ],
+  [
+    "Line start",
+    "Начало линии"
+  ],
+  [
+    "Line end",
+    "Конец линии"
+  ],
+  [
+    "Line start side",
+    "Сторона начала линии"
+  ],
+  [
+    "Line end side",
+    "Сторона конца линии"
+  ],
+  [
+    "Left side",
+    "Слева"
+  ],
+  [
+    "Right side",
+    "Справа"
+  ],
+  [
+    "Hypothesis",
+    "Гипотеза"
+  ],
+  [
+    "Create a hypothesis",
+    "Создать гипотезу"
+  ],
+  [
+    "Not confirmed",
+    "Не подтверждена"
+  ],
+  [
+    "Under review",
+    "На проверке"
+  ],
+  [
+    "Refuted",
+    "Опровергнута"
+  ],
+  [
+    "Confidence",
+    "Уверенность"
+  ],
+  [
+    "Why this idea came up",
+    "Почему возникла эта мысль"
+  ],
+  [
+    "Sources and links",
+    "Источники и ссылки"
+  ],
+  [
+    "Add links, citations or notes about your sources…",
+    "Добавьте ссылки, цитаты или заметки об источниках…"
+  ],
+  [
+    "Supporting evidence: {0} · Contradictions: {1}",
+    "Подтверждений: {0} · Противоречий: {1}"
+  ],
+  [
+    "Confidence: {0}",
+    "Уверенность: {0}"
+  ],
+  [
+    "Filter status",
+    "Фильтр по статусу"
+  ],
+  [
+    "All statuses",
+    "Все статусы"
+  ],
+  [
+    "Save the hypothesis to preview, export or add it to a report.",
+    "Сохраните гипотезу для предпросмотра, скачивания PDF и переноса в отчёт."
+  ],
+  [
+    "Gemini assistant",
+    "Помощник Gemini"
+  ],
+  [
+    "Ask questions, review findings and improve your Cerera workspace.",
+    "Задавайте вопросы, проверяйте выводы и улучшайте материалы Cerera."
+  ],
+  [
+    "New chat",
+    "Новый чат"
+  ],
+  [
+    "Gemini can read saved investigations, records, graphs, attachments and reports, including the Polya report editor. Relevant materials and your messages are sent to Google when you send a request.",
+    "Gemini может читать сохранённые расследования, записи, графы, вложения и отчёты, включая редактор Polya. При отправке запроса ваши сообщения и нужные для ответа материалы передаются Google."
+  ],
+  [
+    "Current investigation: {0}",
+    "Текущее расследование: {0}"
+  ],
+  [
+    "All investigations and the library",
+    "Все расследования и библиотека"
+  ],
+  [
+    "Allow Gemini to make changes",
+    "Разрешить Gemini вносить изменения"
+  ],
+  [
+    "How can I help with Cerera?",
+    "Чем помочь в Cerera?"
+  ],
+  [
+    "Find inconsistencies, correct a report, organize records or suggest the next research steps.",
+    "Найти несоответствия, исправить отчёт, упорядочить записи или предложить следующие шаги исследования."
+  ],
+  [
+    "Review my investigations and suggest next steps",
+    "Изучи мои расследования и предложи следующие шаги"
+  ],
+  [
+    "Find inconsistencies in the current investigation",
+    "Найди несоответствия в текущем расследовании"
+  ],
+  [
+    "Check my reports and suggest improvements",
+    "Проверь мои отчёты и предложи улучшения"
+  ],
+  [
+    "You",
+    "Вы"
+  ],
+  [
+    "Completed changes: {0}",
+    "Выполненные изменения: {0}"
+  ],
+  [
+    "Stopping Gemini…",
+    "Останавливаем Gemini…"
+  ],
+  [
+    "Gemini is reading materials and working on your request…",
+    "Gemini изучает материалы и выполняет ваш запрос…"
+  ],
+  [
+    "Message to Gemini",
+    "Сообщение Gemini"
+  ],
+  [
+    "Describe what to check or change…",
+    "Опишите, что проверить или изменить…"
+  ],
+  [
+    "Gemini can apply the changes you request. Completed changes appear in the chat.",
+    "Gemini может применять запрошенные вами изменения. Результаты отображаются в чате."
+  ],
+  [
+    "Advice mode: Gemini can read materials and give suggestions.",
+    "Режим советов: Gemini читает материалы и предлагает улучшения."
+  ],
+  [
+    "Stop",
+    "Остановить"
+  ],
+  [
+    "Chat, workspace analysis and changes to records and reports.",
+    "Чат, анализ материалов, редактирование записей и отчётов."
+  ],
+  [
+    "Investigation action completed",
+    "Действие с расследованием выполнено"
+  ],
+  [
+    "Record action completed",
+    "Действие с записью выполнено"
+  ],
+  [
+    "Graph updated",
+    "Граф обновлён"
+  ],
+  [
+    "Attachment organized",
+    "Вложение упорядочено"
+  ],
+  [
+    "Report bookmark updated",
+    "Закладка отчёта обновлена"
+  ],
+  [
+    "Transferred to report",
+    "Перенесено в отчёт"
+  ],
+  [
+    "Editor report updated",
+    "Отчёт редактора обновлён"
+  ],
+  [
+    "Editor report copied",
+    "Копия отчёта редактора создана"
+  ],
+  [
+    "Workspace updated",
+    "Материалы обновлены"
+  ],
+  [
+    "Gemini request stopped or timed out.",
+    "Запрос Gemini остановлен или превышено время ожидания."
+  ],
+  [
+    "Gemini did not return a complete answer. Try a shorter request.",
+    "Gemini не вернул полный ответ. Попробуйте сократить запрос."
+  ],
+  [
+    "Invalid Gemini tool arguments.",
+    "Gemini передал некорректные параметры операции."
+  ],
+  [
+    "Unknown Gemini operation.",
+    "Неизвестная операция Gemini."
+  ],
+  [
+    "Gemini is in advice mode. Changes are disabled.",
+    "Gemini работает в режиме советов. Изменения отключены."
+  ],
+  [
+    "The investigation changed. Read it again before editing.",
+    "Расследование изменилось. Прочитайте актуальную версию перед редактированием."
+  ],
+  [
+    "This attachment is too large for Gemini. Choose a file up to 8 MB.",
+    "Вложение слишком велико для Gemini. Выберите файл размером до 8 МБ."
+  ],
+  [
+    "This attachment is not a supported text, image or PDF file.",
+    "Формат вложения не поддерживается. Доступны текст, изображения и PDF."
+  ],
+  [
+    "Choose a hypothesis or systematisation dossier.",
+    "Выберите гипотезу или досье систематизации."
+  ],
+  [
+    "The report editor library is unavailable.",
+    "Библиотека редактора отчётов недоступна."
+  ],
+  [
+    "The editor report was not found.",
+    "Отчёт редактора не найден."
+  ],
+  [
+    "The editor report changed. Read it again before editing.",
+    "Отчёт редактора изменился. Прочитайте актуальную версию перед редактированием."
+  ],
+  [
+    "Stop the Gemini request before clearing the chat.",
+    "Остановите запрос Gemini перед очисткой чата."
+  ],
+  [
+    "Wait for the current Gemini request to finish.",
+    "Дождитесь завершения текущего запроса Gemini."
+  ],
+  [
+    "Enter a Gemini message of up to 20,000 characters.",
+    "Введите сообщение Gemini длиной до 20 000 символов."
+  ],
+  [
+    "Gemini reached the operation limit. Continue with another message.",
+    "Gemini достиг лимита операций. Продолжите новым сообщением."
+  ],
+  [
+    "Gemini could not complete this request.",
+    "Gemini не удалось завершить запрос."
+  ],
+  [
+    "The report was changed in another window or by Gemini. Reopen it before saving.",
+    "Отчёт изменён в другом окне или Gemini. Откройте его заново перед сохранением."
+  ],
+  [
+    "Save a copy and reload",
+    "Сохранить копию и обновить"
+  ],
+  [
+    "Paste the complete Gemini API key without spaces or line breaks.",
+    "Вставьте полный API-ключ Gemini без пробелов и переносов строк."
+  ],
+  [
+    "Signed in. The system could not securely remember this session.",
+    "Вход выполнен. Система не смогла безопасно запомнить этот сеанс."
+  ],
+  [
+    "New subcase",
+    "Новый субкейс"
+  ],
+  [
+    "Create subcase",
+    "Создать субкейс"
+  ],
+  [
+    "Parent case: {0}",
+    "Родительский кейс: {0}"
+  ],
+  [
+    "Subcases",
+    "Субкейсы"
+  ],
+  [
+    "Separate lines of investigation inside this case.",
+    "Отдельные направления расследования внутри этого кейса."
+  ],
+  [
+    "Subcase map",
+    "Карта субкейсов"
+  ],
+  [
+    "Create a subcase to add a separate bubble to this case.",
+    "Создайте субкейс — он появится здесь отдельным шариком."
+  ],
+  [
+    "Back to case: {0}",
+    "Вернуться к кейсу: {0}"
+  ],
+  [
+    "Subcases will be hidden until this case is restored.",
+    "Субкейсы будут скрыты до восстановления этого кейса."
+  ],
+  [
+    "Restore this investigation and its parent case first.",
+    "Сначала восстановите этот кейс и его родительский кейс."
+  ],
+  [
+    "Invalid case hierarchy.",
+    "Некорректная иерархия кейсов."
+  ],
+  [
+    "Invalid parent case.",
+    "Некорректный родительский кейс."
+  ],
+  [
+    "Create card type",
+    "Создать свой вид карточки"
+  ],
+  [
+    "Edit card type",
+    "Изменить вид карточки"
+  ],
+  [
+    "Delete card type",
+    "Удалить вид карточки"
+  ],
+  [
+    "Card type name",
+    "Название вида карточки"
+  ],
+  [
+    "Card type description",
+    "Описание вида карточки"
+  ],
+  [
+    "Card icon",
+    "Значок карточки"
+  ],
+  [
+    "Custom card type",
+    "Свой вид карточки"
+  ],
+  [
+    "Built-in card type",
+    "Стандартный вид карточки"
+  ],
+  [
+    "{0} card types",
+    "Видов карточек: {0}"
+  ],
+  [
+    "Create a custom copy",
+    "Создать свой вид на основе этого"
+  ],
+  [
+    "Copy card type {0}",
+    "Копировать вид карточки «{0}»"
+  ],
+  [
+    "Edit card type {0}",
+    "Изменить вид карточки «{0}»"
+  ],
+  [
+    "Delete card type {0}",
+    "Удалить вид карточки «{0}»"
+  ],
+  [
+    "Delete card type {0}? Existing reports will keep their structure and findings.",
+    "Удалить вид карточки «{0}»? Существующие документы сохранят свою структуру и данные."
+  ],
+  [
+    "Your own name, sections, fields and tables.",
+    "Своё название, разделы, поля и таблицы."
+  ],
+  [
+    "Create your own structure. This card type will be available in every investigation in your profile.",
+    "Создайте свою структуру. Этот вид карточки будет доступен во всех кейсах вашего профиля."
+  ],
+  [
+    "Changes apply to new reports. Existing reports keep their saved structure and findings.",
+    "Изменения применяются к новым документам. Существующие сохраняют свою структуру и данные."
+  ],
+  [
+    "For example: Vehicle or Bank account",
+    "Например: Транспорт или Банковский счёт"
+  ],
+  [
+    "Section {0}",
+    "Раздел {0}"
+  ],
+  [
+    "Section name",
+    "Название раздела"
+  ],
+  [
+    "Section layout",
+    "Содержимое раздела"
+  ],
+  [
+    "Fields",
+    "Поля"
+  ],
+  [
+    "Table with repeatable rows",
+    "Таблица с добавлением строк"
+  ],
+  [
+    "Column name",
+    "Название столбца"
+  ],
+  [
+    "Field name",
+    "Название поля"
+  ],
+  [
+    "Field type",
+    "Тип поля"
+  ],
+  [
+    "Short text",
+    "Короткий текст"
+  ],
+  [
+    "Long text",
+    "Длинный текст"
+  ],
+  [
+    "Add field",
+    "Добавить поле"
+  ],
+  [
+    "Add section",
+    "Добавить раздел"
+  ],
+  [
+    "Remove column",
+    "Удалить столбец"
+  ],
+  [
+    "Remove field",
+    "Удалить поле"
+  ],
+  [
+    "Remove section",
+    "Удалить раздел"
+  ],
+  [
+    "Remove section {0}",
+    "Удалить раздел {0}"
+  ],
+  [
+    "Move section up",
+    "Переместить раздел выше"
+  ],
+  [
+    "Move section down",
+    "Переместить раздел ниже"
+  ],
+  [
+    "Move section {0} up",
+    "Переместить раздел {0} выше"
+  ],
+  [
+    "Move section {0} down",
+    "Переместить раздел {0} ниже"
+  ],
+  [
+    "Remove field {0} from section {1}",
+    "Удалить поле {0} из раздела {1}"
+  ],
+  [
+    "Save card type",
+    "Сохранить вид карточки"
+  ],
+  [
+    "Card type saved.",
+    "Вид карточки сохранён."
+  ],
+  [
+    "Card type deleted.",
+    "Вид карточки удалён."
+  ],
+  [
+    "Invalid custom card type.",
+    "Некорректный пользовательский вид карточки."
+  ],
+  [
+    "Enter a card type name and names for every section and field.",
+    "Введите название вида карточки, каждого раздела и каждого поля."
+  ],
+  [
+    "Use 1–30 sections per card type.",
+    "Добавьте от 1 до 30 разделов в вид карточки."
+  ],
+  [
+    "Use 1–30 fields per section and up to 300 fields per card type.",
+    "Добавьте от 1 до 30 полей в раздел и не более 300 полей в вид карточки."
+  ],
+  [
+    "Invalid or duplicate card section.",
+    "Некорректный или повторяющийся раздел карточки."
+  ],
+  [
+    "Invalid or duplicate card field.",
+    "Некорректное или повторяющееся поле карточки."
+  ],
+  [
+    "Built-in card types cannot be replaced.",
+    "Нельзя заменять стандартные виды карточек."
+  ],
+  [
+    "The card type does not match its saved structure.",
+    "Вид карточки не соответствует сохранённой структуре."
+  ],
+  ["Case menu", "Меню кейсов"],
+  ["Choose how your cases are displayed.", "Выберите, как отображать ваши кейсы."],
+  ["Bubbles", "Шарики"],
+  ["List", "Список"],
+  ["Investigation", "Кейс"],
+  ["Last modified", "Изменено"],
+  ["Case details: {0}", "Сведения о кейсе: {0}"],
+  ["Create template", "Создать шаблон"],
+  ["Create dossier template", "Создать шаблон досье"],
+  ["My dossier templates", "Мои шаблоны досье"],
+  ["Use template", "Использовать шаблон"],
+  ["Edit template", "Редактировать шаблон"],
+  ["Edit template {0}", "Редактировать шаблон {0}"],
+  ["Add headings, text and tables. Your template will be available in Dossiers in every investigation.", "Добавьте заголовки, текст и таблицы. Шаблон будет доступен в разделе «Досье» во всех расследованиях."],
+  ["Create a template with your own headings, text and tables to reuse in new dossiers.", "Создайте шаблон со своими заголовками, текстом и таблицами для новых досье."]
+]

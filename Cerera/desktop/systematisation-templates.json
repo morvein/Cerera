@@ -1,0 +1,63 @@
+[
+  {
+    "id": "personal", "title": "Personal dossier", "description": "Identity, addresses, contacts and digital footprint.", "icon": "person",
+    "sections": [
+      {"id":"main","title":"Main intelligence","fields":[["name","Full name"],["birth","Date of birth","date"],["aliases","Aliases / other names"],["nationality","Nationality"],["occupation","Occupation"],["identifiers","Identifiers / documents"],["summary","Summary","textarea"]]},
+      {"id":"addresses","title":"Addresses","columns":[["type","Type / period"],["country","Country / city"],["street","Street"],["building","House / building"],["unit","Apartment / unit"],["source","Source / notes"]]},
+      {"id":"phones","title":"Contacts · Phone numbers / HLR","columns":[["number","Phone number"],["operator","Operator / country"],["hlr","HLR results"],["checked","Checked on"],["source","Source / notes"]]},
+      {"id":"emails","title":"Contacts · Email / SMTP","columns":[["email","Email address"],["smtp","SMTP results"],["checked","Checked on"],["source","Source / notes"]]},
+      {"id":"registrations","title":"Contacts · Registrations","columns":[["identifier","Email / phone / username"],["service","Service / website"],["account","Account / URL"],["status","Registration findings"],["source","Source / date"]]},
+      {"id":"social","title":"Social media","columns":[["platform","Platform"],["username","Username"],["url","Profile URL"],["notes","Findings / source"]]},
+      {"id":"assessment","title":"Assessment","fields":[["findings","Key findings","textarea"],["questions","Open questions","textarea"],["sources","Sources and references","textarea"]]}
+    ]
+  },
+  {
+    "id":"company","title":"Company / organisation","description":"Registration, ownership, people and business activity.","icon":"company",
+    "sections":[
+      {"id":"main","title":"Company overview","fields":[["name","Legal name"],["trading","Trading name"],["registration","Registration / tax number"],["jurisdiction","Jurisdiction"],["incorporated","Incorporation date","date"],["status","Legal status"],["website","Website"],["activity","Business activity","textarea"]]},
+      {"id":"addresses","title":"Addresses and contacts","columns":[["type","Type"],["address","Address"],["phone","Phone"],["email","Email"],["source","Source / notes"]]},
+      {"id":"people","title":"People and management","columns":[["name","Full name"],["birth","Date of birth"],["role","Role / position"],["identifier","Identifier"],["contact","Contact details"],["source","Source / notes"]]},
+      {"id":"owners","title":"Owners and beneficiaries","columns":[["name","Person / organisation"],["identifier","Identifier / jurisdiction"],["share","Ownership share"],["period","Period"],["source","Source / notes"]]},
+      {"id":"related","title":"Related organisations","columns":[["name","Organisation"],["registration","Registration number"],["relationship","Relationship"],["source","Source / notes"]]},
+      {"id":"financial","title":"Financial information","columns":[["period","Period"],["metric","Metric"],["value","Value / currency"],["source","Source / notes"]]},
+      {"id":"assessment","title":"Business assessment","fields":[["findings","Key findings","textarea"],["risks","Risks / open questions","textarea"],["sources","Sources and references","textarea"]]}
+    ]
+  },
+  {
+    "id":"incident","title":"Incident","description":"What happened, who was involved and supporting evidence.","icon":"incident",
+    "sections":[
+      {"id":"main","title":"Incident overview","fields":[["name","Incident name"],["date","Date","date"],["time","Time / timezone"],["location","Location"],["status","Status"],["summary","Summary","textarea"]]},
+      {"id":"people","title":"People and organisations involved","columns":[["name","Name"],["role","Role"],["identifier","Identifier / contact"],["source","Source / notes"]]},
+      {"id":"events","title":"Sequence of events","columns":[["time","Date / time / timezone"],["event","Event"],["location","Location"],["source","Source / evidence"]]},
+      {"id":"evidence","title":"Evidence register","columns":[["item","Evidence"],["url","URL / reference"],["collected","Collected on"],["assessment","Reliability / notes"]]},
+      {"id":"assessment","title":"Assessment and impact","fields":[["impact","Impact","textarea"],["findings","Findings","textarea"],["questions","Open questions / next steps","textarea"]]}
+    ]
+  },
+  {
+    "id":"chronology","title":"Chronology","description":"A documented timeline of events and connections.","icon":"chronology",
+    "sections":[
+      {"id":"main","title":"Scope","fields":[["name","Subject"],["start","Period from","date"],["end","Period to","date"],["timezone","Timezone"],["summary","Context and scope","textarea"]]},
+      {"id":"events","title":"Chronology of events","columns":[["time","Date / time"],["event","Event"],["people","People / organisations"],["location","Location"],["source","Source / reliability"]]},
+      {"id":"assessment","title":"Analysis","fields":[["patterns","Patterns and connections","textarea"],["gaps","Gaps / conflicting information","textarea"],["sources","Sources and references","textarea"]]}
+    ]
+  },
+  {
+    "id":"social","title":"Social media","description":"Profiles, publications, connections and observations.","icon":"social",
+    "sections":[
+      {"id":"main","title":"Profile overview","fields":[["name","Subject / account name"],["platform","Platform"],["username","Username / account ID"],["url","Profile URL"],["collected","Collected on","date"],["bio","Bio and observations","textarea"]]},
+      {"id":"profiles","title":"Linked profiles","columns":[["platform","Platform"],["username","Username"],["url","Profile URL"],["connection","Connection / source"]]},
+      {"id":"posts","title":"Publications and activity","columns":[["date","Date / time"],["content","Content / finding"],["url","Publication URL"],["notes","Context / evidence"]]},
+      {"id":"connections","title":"Connections","columns":[["name","Name / username"],["url","Profile URL"],["relationship","Relationship"],["source","Source / notes"]]},
+      {"id":"assessment","title":"Assessment","fields":[["findings","Key findings","textarea"],["questions","Open questions","textarea"],["sources","Sources and references","textarea"]]}
+    ]
+  },
+  {
+    "id":"location","title":"Location","description":"Address, coordinates, associated people and observations.","icon":"location",
+    "sections":[
+      {"id":"main","title":"Location overview","fields":[["name","Location name"],["country","Country / region"],["city","City"],["address","Street / house / apartment"],["coordinates","Coordinates"],["type","Location type"],["summary","Description","textarea"]]},
+      {"id":"associated","title":"Associated people and organisations","columns":[["name","Name"],["role","Connection to location"],["period","Period"],["source","Source / notes"]]},
+      {"id":"observations","title":"Observations","columns":[["date","Date / time"],["observation","Observation"],["reference","Map / image / URL"],["source","Source / reliability"]]},
+      {"id":"assessment","title":"Assessment","fields":[["findings","Key findings","textarea"],["questions","Open questions","textarea"],["sources","Sources and references","textarea"]]}
+    ]
+  }
+]

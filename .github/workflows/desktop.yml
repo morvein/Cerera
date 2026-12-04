@@ -1,0 +1,139 @@
+name: Cerera desktop builds
+
+on:
+  workflow_dispatch:
+  push:
+    paths: ['Cerera/**', 'ReportEditor/**', 'scripts/**', 'assets/**', '.github/workflows/desktop.yml']
+  pull_request:
+    paths: ['Cerera/**', 'ReportEditor/**', 'scripts/**', 'assets/**', '.github/workflows/desktop.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            platform: linux
+            arch: x64
+          - os: ubuntu-22.04-arm
+            platform: linux
+            arch: arm64
+          - os: macos-15-intel
+            platform: mac
+            arch: x64
+          - os: macos-15
+            platform: mac
+            arch: arm64
+          - os: windows-2022
+            platform: win
+            arch: x64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    env:
+      # Build artifacts only; this workflow never publishes a release.
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      # Only the configured ad-hoc identity is used; no signing secrets are present.
+      CSC_FOR_PULL_REQUEST: 'true'
+      CERERA_PROJECT_URL: ${{ github.server_url }}/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            Cerera/package-lock.json
+            ReportEditor/package-lock.json
+      - name: Linux desktop libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb dbus-x11 libgtk-3-0 libnss3 libasound2 libgbm1 libsecret-1-0 rpm
+      - run: npm ci
+        working-directory: ReportEditor
+      - run: npm ci
+        working-directory: Cerera
+      - name: Unit tests
+        shell: bash
+        run: |
+          (cd Cerera && npm test)
+          (cd ReportEditor && node --test tests/store.test.mjs)
+      - name: Build interfaces
+        shell: bash
+        run: |
+          (cd Cerera && npm run build)
+          (cd ReportEditor && npm run build)
+      - name: Desktop tests (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          cd Cerera && dbus-run-session -- xvfb-run -a node tests/security-smoke.cjs
+          dbus-run-session -- xvfb-run -a node tests/systematisation-desktop.cjs
+          cd ../ReportEditor && dbus-run-session -- xvfb-run -a node tests/launch.mjs
+      - name: Desktop tests (Windows and macOS)
+        if: runner.os != 'Linux'
+        shell: bash
+        run: |
+          (cd Cerera && node tests/security-smoke.cjs)
+          (cd Cerera && node tests/systematisation-desktop.cjs)
+          (cd ReportEditor && node tests/launch.mjs)
+      - name: Package all Cerera components
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          (cd Cerera && npm run package:${{ matrix.platform }})
+          (cd ReportEditor && npm run package:${{ matrix.platform }})
+      - name: Package Windows installer and portable build
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          (cd Cerera && npm run package:installer)
+          (cd Cerera && npm run package:win)
+      - name: Packaged launch (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          cd Cerera && dbus-run-session -- xvfb-run -a node tests/security-smoke.cjs --packaged
+          cd ../ReportEditor && dbus-run-session -- xvfb-run -a node tests/packaged-smoke.mjs
+      - name: Windows installation and removal
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          try {
+            ./Cerera/tests/installer-smoke.ps1 -Action Install
+            $env:CERERA_TEST_EXECUTABLE = Join-Path $PWD 'Cerera/.verify/installer-smoke/Установка с пробелами/Cerera/Cerera.exe'
+            node ./Cerera/tests/security-smoke.cjs
+            if ($LASTEXITCODE -ne 0) { throw 'Installed Cerera smoke test failed' }
+            Remove-Item Env:CERERA_TEST_EXECUTABLE
+          } finally {
+            if (Test-Path 'Cerera/.verify/installer-smoke/state.json') { ./Cerera/tests/installer-smoke.ps1 -Action Uninstall }
+          }
+      - name: Packaged launch (Windows and macOS)
+        if: runner.os != 'Linux'
+        shell: bash
+        run: |
+          (cd Cerera && node tests/security-smoke.cjs --packaged)
+          (cd ReportEditor && node tests/packaged-smoke.mjs)
+      - name: Upload distributables
+        uses: actions/upload-artifact@v4
+        with:
+          name: Cerera-${{ matrix.platform }}-${{ matrix.arch }}
+          if-no-files-found: error
+          path: |
+            Cerera/release/*.AppImage
+            Cerera/release/*.deb
+            Cerera/release/*.rpm
+            Cerera/release/*.tar.gz
+            Cerera/release/*.dmg
+            Cerera/release/*.zip
+            Cerera/release/*Setup*.exe
+            Cerera/release/build-*/Cerera-win32-x64/**
+            ReportEditor/release/*.AppImage
+            ReportEditor/release/*.deb
+            ReportEditor/release/*.rpm
+            ReportEditor/release/*.tar.gz
+            ReportEditor/release/*.dmg
+            ReportEditor/release/*.zip
+            ReportEditor/release/*Setup*.exe

@@ -1,0 +1,4 @@
+{
+  "fonts": ["Segoe UI", "Arial", "Calibri", "Georgia", "Times New Roman", "Verdana", "Tahoma", "Trebuchet MS", "Courier New", "Consolas"],
+  "defaults": { "fontFamily": "Segoe UI", "fontSize": 14, "bold": false, "italic": false, "underline": false, "align": "left", "lineHeight": 1.4, "color": "auto", "highlight": "none" }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+release/
+.npm-cache/
+.electron-cache/
+.verify/
+*.log
+
+# Copied from ReportEditor during build
+desktop/report-editor-store.mjs

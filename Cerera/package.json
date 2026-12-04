@@ -1,0 +1,121 @@
+{
+  "name": "cerera",
+  "productName": "Cerera",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "description": "A local investigation workspace for Windows, Linux and macOS.",
+  "type": "module",
+  "main": "desktop/main.mjs",
+  "engines": {
+    "node": ">=24.7.0"
+  },
+  "scripts": {
+    "dev": "npm run build && electron .",
+    "start": "electron .",
+    "build": "tsc --noEmit && vite build --base ./ && node scripts/copy-report-pdf-assets.mjs && node scripts/copy-report-editor-store.mjs",
+    "package:win": "npm run build && node scripts/package-windows.mjs",
+    "package:installer": "node ../scripts/package-installer.mjs",
+    "package:linux": "npm run build && node ../scripts/package-component.mjs linux",
+    "package:mac": "npm run build && node ../scripts/package-component.mjs darwin",
+    "package:dir": "npm run build && electron-builder --dir",
+    "test": "node --test tests/*.test.mjs",
+    "test:systematisation": "node tests/systematisation-desktop.cjs",
+    "benchmark:counts": "node scripts/benchmark-record-counts.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.0.0",
+    "@tiptap/core": "3.35.0",
+    "@tiptap/pm": "3.35.0",
+    "@tiptap/starter-kit": "3.35.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@xyflow/react": "^13.0.2",
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0",
+    "lucide-react": "^0.577.0",
+    "pdfjs-dist": "6.5.438",
+    "playwright": "1.65.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.3.0"
+  },
+  "overrides": {
+    "cross-spawn": "^7.1.0",
+    "minimatch@>=7 <11.0.8": "^11.0.10",
+    "tar": "^8.1.0"
+  },
+  "build": {
+    "appId": "local.cerera.workspace",
+    "artifactName": "Cerera-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "desktop/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "**/*.node"
+    ],
+    "npmRebuild": false,
+    "win": {
+      "target": "nsis",
+      "signExecutable": false,
+      "artifactName": "Cerera-Setup-${version}-${arch}.${ext}",
+      "extraFiles": [
+        {
+          "from": "../ReportEditor/release/win-unpacked",
+          "to": "ReportEditor",
+          "filter": [
+            "**/*"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Cerera",
+      "menuCategory": "Cerera",
+      "uninstallDisplayName": "Cerera",
+      "installerLanguages": [
+        "ru_RU",
+        "en_US"
+      ],
+      "runAfterFinish": true,
+      "include": "build/installer.nsh"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "tar.gz"
+      ],
+      "category": "Office",
+      "executableName": "cerera",
+      "maintainer": "Cerera contributors",
+      "icon": "build/icon.png"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity",
+      "minimumSystemVersion": "13.0.0",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "icon": "build/icon.icns"
+    }
+  },
+  "dependencies": {
+    "@node-rs/argon2": "2.2.2",
+    "markdown-it": "15.0.3"
+  }
+}

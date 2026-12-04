@@ -1,0 +1,117 @@
+import { version as appVersion } from '../package.json';
+import { getLanguage, t } from './i18n';
+import type { BoardClipboard, BoardFile, BoardFileData, BoardUpload, ExportFormat, GraphDocument, GraphSnapshot, GraphSummary } from './graph/model';
+import type { CaseRecordKind, DocumentFormat, RecordDraft, RecordKind, SearchResult, WorkspaceRecord } from './records/types';
+
+export { appVersion };
+
+export type Theme = 'light' | 'dark';
+export type CaseView = 'bubbles' | 'list';
+export type Preferences = { theme: Theme; caseView: CaseView; compact: boolean; reducedMotion: boolean; language:'en'|'ru' };
+export type Profile = { username: string; preferences: Preferences; notice?: string };
+export type CaseStatus = 'active' | 'completed' | 'archived';
+export type Organization = { folder?: string; favorite?: boolean };
+export type CaseItem = Organization & {
+  id: string;
+  parentId?: string | null;
+  title: string;
+  description: string;
+  status: CaseStatus;
+  createdAt: string;
+  updatedAt: string;
+  lastOpenedAt: string | null;
+  deletedAt: string | null;
+  x: number;
+  y: number;
+};
+export type CaseDraft = Pick<CaseItem, 'title' | 'description' | 'parentId'> & Organization;
+export type CaseEdit = CaseDraft & Pick<CaseItem, 'status'>;
+export type Point = Pick<CaseItem, 'x' | 'y'>;
+export type Activity = { action: 'created' | 'updated' | 'duplicated' | 'deleted' | 'restored' | 'graphCreated' | 'graphRenamed' | 'recordCreated' | 'recordUpdated' | 'recordDeleted' | 'recordRestored' | 'caseImported'; timestamp: string; title?: string };
+export type DashboardData = { item: CaseItem; activity: Activity[]; graphs: GraphSummary[]; counts: Record<CaseRecordKind, number> };
+type Credentials = { username: string; password: string };
+export type ReportBookmark = { caseId: string; id: string; title: string };
+export type ConfirmReportSave = () => Promise<'save' | 'discard' | 'cancel'>;
+export type GeminiAction = { operation: string; title: string; id: string | null; caseId: string | null };
+export type GeminiReply = { text: string; error?: string; actions: GeminiAction[] };
+export type GeminiMessage = { role: 'user' | 'model'; text: string; reply?: GeminiReply };
+
+interface CereraApi {
+  windowTheme(theme: Theme): Promise<void>;
+  windowLanguage(language:'en'|'ru'):Promise<void>;
+  resume(): Promise<Profile | null>;
+  register(input: Credentials & { confirmPassword: string; theme: Theme; language?:'en'|'ru' }): Promise<Profile>;
+  signIn(input: Credentials & { remember: boolean }): Promise<Profile>;
+  signOut(): Promise<void>;
+  preferences(input: Partial<Preferences>): Promise<Profile>;
+  changePassword(input: { currentPassword: string; newPassword: string }): Promise<void>;
+  geminiStatus(): Promise<boolean>;
+  saveGeminiKey(key: string | null): Promise<boolean>;
+  correctReportText(sample: string): Promise<string>;
+  geminiChat(input: { message: string; caseId: string | null; allowChanges: boolean }): Promise<GeminiReply>;
+  geminiCancel(): Promise<void>;
+  geminiReset(): Promise<void>;
+  geminiState(): Promise<{ messages: GeminiMessage[]; busy: boolean }>;
+  listCases(): Promise<CaseItem[]>;
+  moveCases(positions: (Point & { id: string })[]): Promise<CaseItem[]>;
+  createCase(input: CaseDraft): Promise<CaseItem>;
+  renameCaseFolder(from: string, to: string): Promise<CaseItem[]>;
+  changeCase(id: string, operation: 'edit', input: CaseEdit): Promise<CaseItem>;
+  changeCase(id: string, operation: 'move', input: Point): Promise<CaseItem>;
+  changeCase(id: string, operation: 'open' | 'duplicate' | 'delete' | 'restore'): Promise<CaseItem>;
+  caseDashboard(id: string): Promise<DashboardData>;
+  listGraphs(caseId: string): Promise<GraphSummary[]>;
+  createGraph(caseId: string, title: string): Promise<GraphDocument>;
+  getGraph(caseId: string, id: string): Promise<GraphDocument>;
+  saveGraph(caseId: string, id: string, input: { title: string; snapshot: GraphSnapshot; revision: number }): Promise<GraphSummary & { revision: number }>;
+  exportGraph(caseId: string, id: string, format: ExportFormat, data?: string): Promise<boolean>;
+  organizeGraph(caseId: string, id: string, input: Organization): Promise<GraphSummary>;
+  renameGraphFolder(caseId: string, from: string, to: string): Promise<GraphSummary[]>;
+  attachBoardFiles(caseId: string, files: BoardUpload[]): Promise<BoardFile[]>;
+  getBoardFile(caseId: string, id: string): Promise<BoardFileData>;
+  chooseBoardFiles(caseId: string): Promise<BoardFile[]>;
+  chooseReportPdf(caseId: string): Promise<{ name: string; data: Uint8Array } | null>;
+  chooseReportImages(caseId: string): Promise<BoardFile[]>;
+  attachReportImages(caseId: string, files: BoardUpload[]): Promise<BoardFile[]>;
+  storeReportPdfPages(caseId: string, files: BoardUpload[]): Promise<BoardFile[]>;
+  openReportLink(caseId: string, url: string): Promise<void>;
+  saveBoardFile(caseId: string, id: string): Promise<boolean>;
+  readBoardClipboard(): Promise<BoardClipboard>;
+  copyBoardSelection(token: string): Promise<void>;
+  openBoardLink(caseId: string, graphId: string, id: string): Promise<void>;
+  listEvidence(caseId: string): Promise<BoardFile[]>;
+  organizeEvidence(caseId: string, id: string, input: Organization): Promise<BoardFile>;
+  renameEvidenceFolder(caseId: string, from: string, to: string): Promise<BoardFile[]>;
+  verifyEvidence(caseId: string, id: string): Promise<{ sha256: string; verified: boolean }>;
+  listRecords(caseId: string | null, kind?: RecordKind): Promise<WorkspaceRecord[]>;
+  getRecord(caseId: string | null, id: string): Promise<WorkspaceRecord>;
+  listReportBookmarks(): Promise<ReportBookmark[]>;
+  setReportBookmark(caseId: string, id: string, enabled: boolean): Promise<ReportBookmark[]>;
+  saveRecord(caseId: string | null, kind: RecordKind, id: string | null, draft: RecordDraft): Promise<WorkspaceRecord>;
+  changeRecord(caseId: string | null, id: string, action: 'duplicate' | 'delete' | 'restore'): Promise<WorkspaceRecord>;
+  renameRecordFolder(caseId: string | null, kind: RecordKind, from: string, to: string): Promise<number>;
+  searchWorkspace(query: string, caseId?: string | null): Promise<SearchResult[]>;
+  saveCaseArchive(caseId: string): Promise<boolean>;
+  loadCaseArchive(): Promise<CaseItem | null>;
+  backupWorkspace(mode: 'save', password: string): Promise<boolean>;
+  backupWorkspace(mode: 'restore', password: string): Promise<{ cases: CaseItem[]; library: number } | null>;
+  workspacePath(): Promise<string>;
+  previewDocument(caseId: string | null, id: string, diagrams: Record<string, string>): Promise<string>;
+  exportDocument(caseId: string | null, id: string, format: DocumentFormat, diagrams: Record<string, string>): Promise<boolean>;
+  transferSystematisation(caseId: string, id: string, targetId: string | null): Promise<WorkspaceRecord>;
+  transferHypothesis(caseId: string, id: string, targetId: string | null): Promise<WorkspaceRecord>;
+  openRecordLink(caseId: string | null, id: string): Promise<void>;
+  copyWorkspaceText(value: string): Promise<void>;
+  confirmReportSave: ConfirmReportSave;
+  onPrepareClose(callback: (confirmReportSave: ConfirmReportSave) => Promise<boolean>): () => void;
+}
+
+declare global { interface Window { cerera: CereraApi } }
+
+export const api = window.cerera;
+export const errorText = (error: unknown) => t(error instanceof Error ? error.message : 'Something went wrong.');
+export const statusName: Record<CaseStatus, string> = { active: 'Active', completed: 'Completed', archived: 'Archived' };
+
+export const dateLabel = (value: string | null) => value ? new Intl.DateTimeFormat(getLanguage()==='ru'?'ru-RU':'en-GB', { year:'numeric',month:'short',day:'numeric' }).format(new Date(value)) : t('Never');
+export const timeLabel = (value: string) => new Intl.DateTimeFormat(getLanguage()==='ru'?'ru-RU':'en-GB', { year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit' }).format(new Date(value));
+export const caseMatches = (item: CaseItem, query: string) => `${item.title}\n${item.description}\n${item.folder ?? ''}`.toLowerCase().includes(query.trim().toLowerCase());

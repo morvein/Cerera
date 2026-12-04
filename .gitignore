@@ -1,0 +1,58 @@
+# Dependencies and generated bundles in every component
+node_modules/
+dist/
+release/
+.npm-cache/
+.electron-cache/
+.builder-cache/
+.verify/
+.verification/
+coverage/
+.cache/
+*.log
+*.tsbuildinfo
+
+# Local exports, release copies and design scratch files
+/Публикация/
+/Тихая отмель/
+/Руководство Cerera/
+/дизайн/
+
+# Local profiles, reports, backups and credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.cerera-case
+*.cerera-backup
+*.osr
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+.npmrc
+.aws/
+.codex/
+.agents/
+.idea/
+.vscode/
+Thumbs.db
+Desktop.ini
+.DS_Store
+._*
+
+# Temporary editor files and local backup copies
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~

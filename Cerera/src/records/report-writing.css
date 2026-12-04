@@ -1,0 +1,34 @@
+.writing-editor {border-top:1px solid var(--line);min-width:0}
+.writing-toolbar {position:relative;z-index:2;background:var(--panel)}
+.writing-toolbar select {width:128px;min-height:29px;font-size:12px;padding:3px 6px}
+.writing-style {position:relative;margin-right:5px}
+.writing-style-trigger {min-width:135px;justify-content:space-between}
+.writing-style-menu {position:absolute;top:calc(100% + 6px);left:0;min-width:210px;padding:5px;display:grid;z-index:5;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;box-shadow:0 8px 24px #1014262c}
+.writing-style-menu button {display:block;text-align:left;min-height:34px;padding:4px 10px;line-height:1.15;border:0;border-radius:4px;background:transparent;color:inherit;white-space:nowrap}
+.writing-style-menu button:hover,.writing-style-menu button[aria-checked=true] {background:var(--hover)}
+.writing-style-menu button[aria-checked=true] {box-shadow:inset 2px 0 var(--muted)}
+.writing-style-menu [data-level="1"] {font-size:30px}.writing-style-menu [data-level="2"] {font-size:23px}.writing-style-menu [data-level="3"] {font-size:20px;font-weight:650}
+.writing-style-menu [data-level="4"] {font-size:17px;font-weight:620}.writing-style-menu [data-level="5"] {font-size:15px;font-weight:650}.writing-style-menu [data-level="6"] {font-size:14px;font-weight:600}.writing-style-menu [data-level="0"] {font-size:13px}
+.writing-stage {height:clamp(440px,calc(100dvh - 310px),950px);padding:20px;overflow:auto;background:var(--subtle)}
+.writing-page {display:grid;margin:0 auto;width:min(100%,210mm);cursor:text}
+.writing-paper-layer,.writing-content {grid-area:1/1;position:relative;min-width:0}
+.writing-paper-layer {pointer-events:none}
+.writing-paper {position:absolute;inset-inline:0;background:#fff;box-shadow:0 3px 15px #10142629}
+.writing-content {align-self:start;padding:var(--writing-inset)}
+.writing-page .report-writing {display:flow-root;outline:none;white-space:pre-wrap}
+.writing-page .report-writing > :is(p:only-child,.writing-page-break + p:last-child):has(>br.ProseMirror-trailingBreak)::before {content:'Начните писать или выберите стиль заголовка…';float:left;height:0;color:#687585;pointer-events:none;font-weight:400}
+.writing-page .report-writing :is(h1,h2,h3,h4,h5,h6):has(>br.ProseMirror-trailingBreak:only-child)::before {content:var(--heading-hint);opacity:.5;pointer-events:none}
+.writing-page .report-writing h1 {--heading-hint:'Название'}.writing-page .report-writing h2 {--heading-hint:'Субтитр'}
+.writing-page .report-writing h3 {--heading-hint:'Заголовок'}.writing-page .report-writing h4 {--heading-hint:'Подзаголовок'}
+.writing-page .report-writing h5 {--heading-hint:'Раздел'}.writing-page .report-writing h6 {--heading-hint:'Подраздел'}
+.writing-page .writing-page-break {min-height:1px;margin:0;break-after:auto;pointer-events:none}
+.writing-page .report-writing figure {position:relative;cursor:default}.writing-page .report-writing figure img[hidden] {display:none}
+.writing-image-message {color:#576575;font:13px system-ui;min-height:44px;align-content:center}
+.writing-image.is-selected {outline:1px solid #2472c4;outline-offset:2px}
+.writing-image-grip {display:none;position:absolute;right:-5px;bottom:-5px;width:13px;height:13px;touch-action:none;padding:0;border:1.5px solid #2472c4;background:#fff;cursor:nwse-resize}
+.writing-image:hover .writing-image-grip,.writing-image.is-selected .writing-image-grip,.writing-image:focus-within .writing-image-grip {display:block}
+.writing-status {font-size:11px;border-top:1px solid var(--line);color:var(--muted);padding:6px 11px}
+.report-writing .selectedCell{background:#d7e5ef!important}.report-writing td:focus-within{outline:1px solid #94a5b1;outline-offset:-1px}
+@media(max-width:950px){.writing-stage{padding:13px}.writing-content{padding:min(var(--writing-inset),8%)} }
+:root:lang(en) .writing-page .report-writing > :is(p:only-child,.writing-page-break + p:last-child):has(>br.ProseMirror-trailingBreak)::before{content:'Start writing or choose a heading style…'}
+:root:lang(en) .writing-page .report-writing h1{--heading-hint:'Title'}:root:lang(en) .writing-page .report-writing h2{--heading-hint:'Subtitle'}:root:lang(en) .writing-page .report-writing h3{--heading-hint:'Heading'}:root:lang(en) .writing-page .report-writing h4{--heading-hint:'Subheading'}:root:lang(en) .writing-page .report-writing h5{--heading-hint:'Section'}:root:lang(en) .writing-page .report-writing h6{--heading-hint:'Subsection'}
