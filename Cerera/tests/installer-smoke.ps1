@@ -15,6 +15,20 @@ function Get-CereraInstallations {
   Get-ChildItem -LiteralPath $registry | Get-ItemProperty | Where-Object DisplayName -eq 'Cerera'
 }
 
+function Test-SameWindowsPath([string]$Actual, [string]$Expected) {
+  if ([string]::IsNullOrWhiteSpace($Actual) -or [string]::IsNullOrWhiteSpace($Expected)) { return $false }
+  # Shell links use filesystem casing, which can differ from the runner's workspace path.
+  return [StringComparer]::OrdinalIgnoreCase.Equals([IO.Path]::GetFullPath($Actual), [IO.Path]::GetFullPath($Expected))
+}
+
+function Assert-ShortcutTarget([string]$ShortcutPath, [string]$Expected) {
+  if (-not (Test-Path -LiteralPath $ShortcutPath -PathType Leaf)) { throw "Missing shortcut: $ShortcutPath" }
+  $shortcut = $shell.CreateShortcut($ShortcutPath)
+  if (-not (Test-SameWindowsPath $shortcut.TargetPath $Expected) -or -not [string]::IsNullOrWhiteSpace($shortcut.Arguments)) {
+    throw "Invalid shortcut '$ShortcutPath': expected '$Expected' with no arguments; actual '$($shortcut.TargetPath)' with arguments '$($shortcut.Arguments)'."
+  }
+}
+
 function Assert-TestPath {
   if (-not $installPath.StartsWith($testRoot + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'Unexpected installation path' }
 }
@@ -42,17 +56,17 @@ if ($Action -ne 'Uninstall') {
   $shell = New-Object -ComObject WScript.Shell
   $main = Join-Path $installPath 'Cerera.exe'
   $editor = Join-Path $installPath 'ReportEditor\Polya.exe'
-  if ($shell.CreateShortcut($desktopLink).TargetPath -cne $main) { throw 'Desktop shortcut must launch only Cerera.exe.' }
-  if ($shell.CreateShortcut((Join-Path $startMenu 'Cerera.lnk')).TargetPath -cne $main) { throw 'Invalid main Start Menu shortcut.' }
-  if ($shell.CreateShortcut((Join-Path $startMenu 'Редактор отчётов.lnk')).TargetPath -cne $editor) { throw 'Invalid report editor shortcut.' }
+  Assert-ShortcutTarget $desktopLink $main
+  Assert-ShortcutTarget (Join-Path $startMenu 'Cerera.lnk') $main
+  Assert-ShortcutTarget (Join-Path $startMenu 'Редактор отчётов.lnk') $editor
   $installed = @(Get-CereraInstallations)
   $expectedUninstaller = '"' + (Join-Path $installPath 'Uninstall Cerera.exe') + '"'
-  if ($installed.Count -ne 1 -or -not $installed[0].UninstallString.StartsWith($expectedUninstaller) -or $installed[0].DisplayIcon -cne ($main + ',0')) { throw 'Missing or incorrect Windows installation registration.' }
+  if ($installed.Count -ne 1 -or -not $installed[0].UninstallString.StartsWith($expectedUninstaller, [StringComparison]::OrdinalIgnoreCase) -or -not [StringComparer]::OrdinalIgnoreCase.Equals($installed[0].DisplayIcon, $main + ',0')) { throw 'Missing or incorrect Windows installation registration.' }
   Write-Output 'Installer passed: custom Unicode path, both components, desktop and Start Menu shortcuts, uninstall registration.'
   Write-Output ('Installed test application: ' + $installPath)
 } else {
   if (-not (Test-Path -LiteralPath $statePath)) { throw 'No installer test state found.' }
-  if ((Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json).installPath -cne $installPath) { throw 'Invalid installer test state.' }
+  if (-not (Test-SameWindowsPath (Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json).installPath $installPath)) { throw 'Invalid installer test state.' }
   try {
     $uninstaller = Join-Path $installPath 'Uninstall Cerera.exe'
     if (-not (Test-Path -LiteralPath $uninstaller)) { throw 'Test uninstaller is missing.' }
