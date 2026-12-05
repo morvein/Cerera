@@ -85,10 +85,26 @@ export function defaultDraft(kind: RecordKind): RecordDraft {
     blocks: usesBlocks(kind) ? [newBlock()] : [], layout: { ...defaultLayout }, ...(kind === 'report' ? { flow: emptyWriting() } : {}) };
 }
 
-export const builtInTemplates = [
+export type BuiltInTemplate = { id: string; title: string; target: 'dossier' | 'report' | 'hypothesis' | 'investigation'; sections: readonly string[]; description?: string; workflow?: string };
+
+const dossierSections = ['General information', 'Registry and government sources', 'Employment or commercial activity', 'Digital traces'] as const;
+export const builtInDossierTemplates: readonly BuiltInTemplate[] = [
+  { id: 'informational', title: 'Informational dossier', target: 'dossier', sections: dossierSections,
+    description: 'A surface summary of data about the subject, without analysis or verification of its objectivity. Useful for a beneficiary who already knows the subject and can make correlations and assess objectivity independently.',
+    workflow: 'Initial data → Source → Findings' },
+  { id: 'operational', title: 'Operational dossier', target: 'dossier', sections: dossierSections,
+    description: 'Verification of the objectivity of data about the subject. This classic OSINT dossier combines information gathering, analysis and confirmation of objectivity. Useful for any beneficiary seeking information about the subject.',
+    workflow: 'Initial data ↔ Sources ↔ Findings' },
+  { id: 'intelligence', title: 'Intelligence dossier', target: 'dossier', sections: dossierSections,
+    description: 'Verification of the objectivity of information about the subject through social engineering or HUMINT. Combines an operational dossier with verbal confirmation of the objectivity of the available data.',
+    workflow: 'Initial data → Sources + Verbal confirmation → Findings' },
+];
+
+export const builtInTemplates: readonly BuiltInTemplate[] = [
+  ...builtInDossierTemplates,
   { id: 'person', title: 'Person dossier', target: 'dossier', sections: ['Subject overview', 'Identifiers', 'Digital footprint', 'Connections', 'Timeline', 'Evidence', 'Assessment'] },
   { id: 'company', title: 'Organization dossier', target: 'dossier', sections: ['Overview', 'Registration details', 'Ownership and activity', 'Timeline', 'Sources', 'Open questions'] },
   { id: 'general', title: 'Investigation report', target: 'report', sections: ['Executive summary', 'Background', 'Methodology', 'Findings', 'Evidence', 'Timeline', 'Conclusions', 'Recommendations'] },
   { id: 'review', title: 'Evidence assessment', target: 'hypothesis', sections: ['Reasoning', 'Supporting observations', 'Contradicting observations', 'Next steps'] },
   { id: 'website', title: 'Website investigation', target: 'investigation', sections: ['Scope and questions', 'Known identifiers', 'Sources to collect', 'Deliverables'] },
-] as const;
+];

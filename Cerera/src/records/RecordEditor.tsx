@@ -168,8 +168,9 @@ export function RecordEditor(props: Props) {
     else if (builtIn && kind === 'hypothesis') {
       change({ fields: { ...draft.fields, reasoning: 'What is the working explanation?', supporting: 'List observations that support it.', contradicting: 'List observations that challenge it.', next: 'What should be checked next?' } });
     } else if (builtIn) {
-      const blocks = builtIn.sections.flatMap((title) => [heading(title), newBlock()]);
-      change({ blocks, ...(sheet ? { sheet: fromBlocks(blocks, draft.title, draft.description) } : {}), ...(flow ? { flow: writingFromBlocks(blocks, draft.title, draft.description) } : {}) });
+      const blocks = builtIn.sections.flatMap((title) => [heading(t(title)), newBlock()]);
+      const description = builtIn.description ? t(builtIn.description) : draft.description;
+      change({ blocks, description, ...(sheet ? { sheet: fromBlocks(blocks, draft.title, description) } : {}), ...(flow ? { flow: writingFromBlocks(blocks, draft.title, description) } : {}) });
     }
   }
 

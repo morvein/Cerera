@@ -8,7 +8,7 @@ import { FolderNameDialog, OrganizedList } from '../Organization';
 import type { BoardFile, GraphSummary } from '../graph/model';
 import type { RegisterGraphSave, SaveGraph } from '../graph/useGraphSave';
 import { ErrorMessage } from '../ui';
-import { builtInTemplates, defaultDraft, heading, hypothesisStatuses, hypothesisStatusLabels, newBlock, sections, type RecordDraft, type RecordKind, type WorkspaceRecord } from './types';
+import { builtInDossierTemplates, builtInTemplates, defaultDraft, heading, hypothesisStatuses, hypothesisStatusLabels, newBlock, sections, type BuiltInTemplate, type RecordDraft, type RecordKind, type WorkspaceRecord } from './types';
 import './records.css';
 
 const RecordEditor = lazy(() => import('./RecordEditor').then(module => ({ default: module.RecordEditor })));
@@ -105,6 +105,11 @@ export function RecordsWorkspace({ kind, caseId, target, theme, registerSave, fl
       blocks: template.blocks.map(block => ({ ...block, id: crypto.randomUUID() })), layout: { ...template.layout } } : undefined);
     select(null); setCreate(true);
   }); }
+  function useBuiltInDossier(template: BuiltInTemplate) { void run(async () => {
+    setCreationDraft({ ...defaultDraft('dossier'), description: t(template.description ?? ''),
+      blocks: template.sections.flatMap(title => [heading(t(title)), newBlock()]) });
+    select(null); setCreate(true);
+  }); }
   function close() { select(null); setCreate(false); }
   function editTemplate(item?: WorkspaceRecord) { void run(async () => {
     close(); setTemplateEditor({ key: item?.id ?? crypto.randomUUID(), item });
@@ -152,14 +157,24 @@ export function RecordsWorkspace({ kind, caseId, target, theme, registerSave, fl
         <button className="primary" disabled={loading || Boolean(error)} onClick={() => showCreate()}><Plus size={16} /> {kind === 'hypothesis' ? t("Create a hypothesis") : <>{t(" New ")}{t(section.singular)}</>}</button></div></div>
     {loading && <p role="status" className="list-empty">{t("Loading records…")}</p>}
     {error && <div className="load-error"><ErrorMessage message={error} /><button className="secondary small" onClick={() => setReload((value) => value + 1)}>{t("Retry")}</button></div>}
-    {kind === 'dossier' && !loading && !error && !trash && !current && !create && <section className="panel dossier-templates" aria-label={t('My dossier templates')}>
+    {kind === 'dossier' && !loading && !error && !trash && !current && !create && <>
+    <section className="panel dossier-templates built-in-dossier-templates" aria-label={t('Dossier templates')}>
+      <div className="panel-heading"><h2>{t('Dossier templates')}</h2></div>
+      <div className="record-cards">{builtInDossierTemplates.map(template => <div className="dossier-template-card" key={template.id}>
+        <strong>{t(template.title)}</strong><p>{t(template.description)}</p>
+        <p className="dossier-template-workflow">{t(template.workflow)}</p>
+        <ul>{template.sections.map(title => <li key={title}>{t(title)}</li>)}</ul>
+        <div className="record-action-row"><button className="secondary small" onClick={() => useBuiltInDossier(template)}>{t('Use template')}<ArrowUpRight size={14}/></button></div>
+      </div>)}</div>
+    </section>
+    <section className="panel dossier-templates" aria-label={t('My dossier templates')}>
       <div className="panel-heading"><h2>{t('My dossier templates')}</h2></div>
       {dossierTemplates.length ? <div className="record-cards">{dossierTemplates.map(template => <div className="dossier-template-card" key={template.id}>
         <strong>{template.title}</strong>{template.description && <p>{template.description}</p>}
         <div className="record-action-row"><button className="secondary small" onClick={() => showCreate(template)}>{t('Use template')}<ArrowUpRight size={14}/></button>
           <button className="icon-button" aria-label={t('Edit template {0}', template.title)} title={t('Edit template')} onClick={() => editTemplate(template)}><Pencil size={15}/></button></div>
       </div>)}</div> : <p className="dossier-templates-hint">{t('Create a template with your own headings, text and tables to reuse in new dossiers.')}</p>}
-    </section>}
+    </section></>}
     {!loading && !error && <div className={`records-body${current || create ? ' has-editor' : ''}`}>
       <section className="panel records-overview" aria-label={t("{0} list", t(section.name))}>
         <div className="records-filters">
@@ -179,8 +194,8 @@ export function RecordsWorkspace({ kind, caseId, target, theme, registerSave, fl
           {kind === 'template' && !trash && !query && !current && !create && <div className="template-starters"><h2>{t("Starter templates")}</h2><div className="record-cards">
             {builtInTemplates.map((template) => <button className="record-card" key={template.id} onClick={() => void run(async () => {
               const draft = defaultDraft('template');
-              onSaved(await api.saveRecord(null, 'template', null, { ...draft, title: template.title,
-                fields: { ...draft.fields, target: template.target }, blocks: template.sections.flatMap((name) => [heading(name), newBlock()]),
+              onSaved(await api.saveRecord(null, 'template', null, { ...draft, title: t(template.title), description: t(template.description ?? ''),
+                fields: { ...draft.fields, target: template.target }, blocks: template.sections.flatMap((name) => [heading(t(name)), newBlock()]),
                 ...(template.target === 'investigation' ? { description: template.sections.map((name) => `${name}\n`).join('\n') } : {}),
               })); notice('Template added to your library.');
             })}><span className="record-card-type">{t(template.target)}</span><strong>{t(template.title)}</strong><p>{template.sections.slice(0, 3).map(value=>t(value)).join(' · ')}</p><span className="record-card-meta">{t("Copy to library ")}<ArrowUpRight size={14} /></span></button>)}
