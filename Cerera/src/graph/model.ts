@@ -139,3 +139,12 @@ export function pasteContent(fragment: GraphContent, offset: XYPosition): GraphC
     edges: fragment.edges.map((edge) => ({ ...edge, id: crypto.randomUUID(), source: ids.get(edge.source)!, target: ids.get(edge.target)! })),
   };
 }
+
+export function pasteContentAt(fragment: GraphContent, point: XYPosition): GraphContent {
+  const roots = fragment.nodes.filter((node) => !node.parentId);
+  if (!roots.length) return { nodes: [], edges: [] };
+  return pasteContent(fragment, {
+    x: point.x - Math.min(...roots.map((node) => node.position.x)),
+    y: point.y - Math.min(...roots.map((node) => node.position.y)),
+  });
+}

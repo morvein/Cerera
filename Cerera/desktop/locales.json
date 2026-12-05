@@ -7023,5 +7023,6 @@
   ["Edit template", "Редактировать шаблон"],
   ["Edit template {0}", "Редактировать шаблон {0}"],
   ["Add headings, text and tables. Your template will be available in Dossiers in every investigation.", "Добавьте заголовки, текст и таблицы. Шаблон будет доступен в разделе «Досье» во всех расследованиях."],
-  ["Create a template with your own headings, text and tables to reuse in new dossiers.", "Создайте шаблон со своими заголовками, текстом и таблицами для новых досье."]
+  ["Create a template with your own headings, text and tables to reuse in new dossiers.", "Создайте шаблон со своими заголовками, текстом и таблицами для новых досье."],
+  ["Follow system", "Как в системе"]
 ]

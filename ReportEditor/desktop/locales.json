@@ -6654,5 +6654,6 @@
   [
     "Paste the complete Gemini API key without spaces or line breaks.",
     "Вставьте полный API-ключ Gemini без пробелов и переносов строк."
-  ]
+  ],
+  ["Follow system", "Как в системе"]
 ]

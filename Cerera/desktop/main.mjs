@@ -233,11 +233,9 @@ function registerHandlers() {
   const commands = {
     windowLanguage:(language)=>{if(language==='en'||language==='ru')uiLanguage=language;},
     windowTheme: (theme) => {
-      if (theme !== 'light' && theme !== 'dark') throw new InputError('Choose a valid theme.');
+      if (!['system', 'light', 'dark'].includes(theme)) throw new InputError('Choose a valid theme.');
       nativeTheme.themeSource = theme;
-      if (process.platform === 'win32' && window && !window.isDestroyed()) {
-        window.setTitleBarOverlay({ color: '#00000000', symbolColor: theme === 'dark' ? '#ededed' : '#292929', height: 52 });
-      }
+      updateWindowTheme();
     },
     resume: () => accounts.resume(),
     register: (input) => accounts.register(input),
@@ -359,6 +357,13 @@ function registerHandlers() {
   }
 }
 
+function updateWindowTheme() {
+  if (process.platform === 'win32' && window && !window.isDestroyed()) {
+    window.setTitleBarOverlay({ color: '#00000000', symbolColor: nativeTheme.shouldUseDarkColors ? '#ededed' : '#292929', height: 52 });
+  }
+}
+nativeTheme.on('updated', updateWindowTheme);
+
 function createWindow() {
   window = new BrowserWindow({
     width: 1380, height: 900, minWidth: 650, minHeight: 560,
@@ -366,7 +371,7 @@ function createWindow() {
     icon: fileURLToPath(new URL(process.platform === 'win32' ? './assets/icon.ico' : './assets/icon.png', import.meta.url)),
     ...(process.platform === 'win32' ? {
       titleBarStyle: 'hidden',
-      titleBarOverlay: { color: '#00000000', symbolColor: '#292929', height: 52 },
+      titleBarOverlay: { color: '#00000000', symbolColor: nativeTheme.shouldUseDarkColors ? '#ededed' : '#292929', height: 52 },
       backgroundMaterial: 'acrylic', backgroundColor: '#00000000',
     } : {}),
     webPreferences: {

@@ -4,7 +4,7 @@
   import { language, setLanguage, loadLanguage } from './i18n';
 
   import { onMount, tick } from 'svelte'
-  import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, Check, ChevronDown, CircleAlert, Copy, FileDown, FilePlus2, FileText, FolderOpen, GripVertical, LayoutPanelLeft, ListTree, Maximize, Moon, PanelLeft, Plus, Search, Settings2, Sun, X } from '@lucide/svelte'
+  import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, BookOpen, Check, ChevronDown, CircleAlert, Copy, FileDown, FilePlus2, FileText, FolderOpen, GripVertical, LayoutPanelLeft, ListTree, Maximize, PanelLeft, Plus, Search, Settings2, X } from '@lucide/svelte'
   import type { Editor, JSONContent } from '@tiptap/core'
   import { NodeSelection, TextSelection } from '@tiptap/pm/state'
   import { api } from './desktop'
@@ -44,7 +44,10 @@
   let right = $state(false)
   let tab = $state<Tab>('page')
   let scope = $state<Scope>('all')
-  let dark = $state(false)
+  const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
+  let systemDark = $state(systemTheme.matches)
+  let theme = $state<'system' | 'light' | 'dark'>('system')
+  let dark = $derived(theme === 'system' ? systemDark : theme === 'dark')
   let focus = $state(false)
   let draft = $state(false)
   let spellcheck = $state(true)
@@ -822,6 +825,8 @@
   }
 
   onMount(() => {
+    const changedTheme = () => { systemDark = systemTheme.matches }
+    systemTheme.addEventListener('change', changedTheme)
     void loadLanguage();
     const loaded = () => { paginator.invalidate(); scheduleLayout(35) }
     const leaveWindow = (event: DragEvent) => { if (!event.relatedTarget) guide = null }
@@ -834,8 +839,8 @@
     host.addEventListener('load',loaded,true)
     run(async () => {
       if (!api) throw new Error('Откройте редактор через настольное приложение.')
-      const [preferences, starred, storedTemplates, starredStyles, colors] = await Promise.all([api.preference<{dark:boolean;spellcheck:boolean}>('ui'), api.preference<string[]>('favorites'), api.templates(),api.preference<string[]>('favoriteStyles'),api.preference<string[]>('recentColors')])
-      dark = preferences?.dark ?? false; spellcheck = preferences?.spellcheck ?? true; favorites = starred ?? []; templates = storedTemplates
+      const [preferences, starred, storedTemplates, starredStyles, colors] = await Promise.all([api.preference<{theme?:'system'|'light'|'dark';dark?:boolean;spellcheck:boolean}>('ui'), api.preference<string[]>('favorites'), api.templates(),api.preference<string[]>('favoriteStyles'),api.preference<string[]>('recentColors')])
+      theme = preferences?.theme ?? 'system'; spellcheck = preferences?.spellcheck ?? true; favorites = starred ?? []; templates = storedTemplates
       favoriteStyles = starredStyles ?? []; recentColors = colors ?? []
       api.languages(spellcheck)
       await refreshCatalog()
@@ -859,7 +864,7 @@
       api.onOpened(next => run(async () => { await switchReport(next); await refreshCatalog() }))
       api.onCommand(action)
     }
-    return () => { window.removeEventListener('keydown',keydown,true); window.removeEventListener('dragover',trackGuide); window.removeEventListener('dragleave',leaveWindow); window.removeEventListener('dragend',endDrag); window.removeEventListener('drop',endDrag); document.fonts.removeEventListener('loadingdone',loaded); host.removeEventListener('load',loaded,true); editor?.destroy(); clearTimeout(layoutTime); clearTimeout(saveTime); clearTimeout(cursorTime); clearTimeout(searchTime); clearTimeout(toastTime) }
+    return () => { systemTheme.removeEventListener('change',changedTheme); window.removeEventListener('keydown',keydown,true); window.removeEventListener('dragover',trackGuide); window.removeEventListener('dragleave',leaveWindow); window.removeEventListener('dragend',endDrag); window.removeEventListener('drop',endDrag); document.fonts.removeEventListener('loadingdone',loaded); host.removeEventListener('load',loaded,true); editor?.destroy(); clearTimeout(layoutTime); clearTimeout(saveTime); clearTimeout(cursorTime); clearTimeout(searchTime); clearTimeout(toastTime) }
   })
 
   $effect(() => {
@@ -885,7 +890,9 @@
     <div class="title-path"><span>{$t("Отчёты")}</span><span class="slash-divider">/</span><button title={$t("Свойства отчёта")} onclick={() => action('rename')}>{report.title}</button></div>
     <div class="top-actions">
       <select class="language-select" aria-label={$t("Language / Язык")} value={$language} onchange={event=>void setLanguage(event.currentTarget.value as 'en'|'ru')}><option value="en">{$t("English")}</option><option value="ru">{$t("Русский")}</option></select>
-      <button class="icon theme-button" aria-label={dark ? $t("Светлая тема") : $t("Тёмная тема")} title={dark ? $t("Светлая тема") : $t("Тёмная тема")} onclick={() => {dark = !dark; run(() => api.preference('ui',{dark,spellcheck}))}}>{#if dark}<Sun size={17}/>{:else}<Moon size={17}/>{/if}</button>
+      <select class="tool-select theme-choice" aria-label={$t("Тема")} title={$t("Тема")} bind:value={theme} onchange={() => run(() => api.preference('ui',{theme,spellcheck}))}>
+        <option value="system">{$t("Follow system")}</option><option value="light">{$t("Светлая тема")}</option><option value="dark">{$t("Тёмная тема")}</option>
+      </select>
       <button class="icon" aria-label={$t("Свойства страницы")} title={$t("Свойства страницы")} class:pressed={right && tab === 'page'} onclick={() => showPanel('page')}><Settings2 size={18}/></button>
       <button class="primary export-button" onclick={() => action('export')}><FileDown size={15}/>{$t(" Экспорт PDF")}</button>
     </div>
@@ -976,7 +983,7 @@
     <div class="status-left"><button class="quiet" title={$t("Перейти к странице")} onclick={() => action('goto')}>{$t("Страница ")}{current + 1}{$t(" из ")}{Math.max(1,layout.pages.length)}</button><span class="status-separator"></span><span title={$t("Курсор на странице {0}", caretPage + 1)}>{counts.words.toLocaleString($language === 'ru' ? 'ru-RU' : 'en-GB')}{$t(" слов")}</span><span class="character-count">{counts.chars.toLocaleString($language === 'ru' ? 'ru-RU' : 'en-GB')}{$t(" зн.")}</span></div>
     <div class="status-right"><button class="quiet save-status" class:failed={status === 'failed'} title={$t("Сохранить сейчас")} onclick={() => run(() => saveNow(true))}>{#if status === 'failed'}<CircleAlert size={13}/>{:else if status === 'saved'}<Check size={13}/>{:else}<span class="status-dot"></span>{/if}{$t(statusLabels[status])}</button><span class="status-separator"></span>
       {#if status === 'failed'}<button class="quiet" onclick={() => run(recoverReport)}>{$t("Сохранить копию и обновить")}</button>{/if}
-      <details class="drop upward"><summary class="quiet" title={$t("Вид документа")} aria-label={$t("Вид документа")}><Maximize size={14}/></summary><div class="drop-menu"><button onclick={event => { focus = !focus; event.currentTarget.closest('details')!.open = false }}>{focus ? $t("Показать панели") : $t("Режим фокуса")}</button><button onclick={event => { draft = !draft; event.currentTarget.closest('details')!.open = false }}>{draft ? $t("Показать границы") : $t("Скрыть границы страниц")}</button><button onclick={event => { spellcheck = !spellcheck; editor?.view.dom.setAttribute('spellcheck',String(spellcheck)); api.languages(spellcheck); run(() => api.preference('ui',{dark,spellcheck})); event.currentTarget.closest('details')!.open = false }}>{spellcheck ? $t("Выключить орфографию") : $t("Включить орфографию")}</button></div></details>
+      <details class="drop upward"><summary class="quiet" title={$t("Вид документа")} aria-label={$t("Вид документа")}><Maximize size={14}/></summary><div class="drop-menu"><button onclick={event => { focus = !focus; event.currentTarget.closest('details')!.open = false }}>{focus ? $t("Показать панели") : $t("Режим фокуса")}</button><button onclick={event => { draft = !draft; event.currentTarget.closest('details')!.open = false }}>{draft ? $t("Показать границы") : $t("Скрыть границы страниц")}</button><button onclick={event => { spellcheck = !spellcheck; editor?.view.dom.setAttribute('spellcheck',String(spellcheck)); api.languages(spellcheck); run(() => api.preference('ui',{theme,spellcheck})); event.currentTarget.closest('details')!.open = false }}>{spellcheck ? $t("Выключить орфографию") : $t("Включить орфографию")}</button></div></details>
       <select class="zoom-select" aria-label={$t("Масштаб")} value={zoomChoice} onchange={event => zoomChoice = event.currentTarget.value}>{#each ['50','75','100','125','150'] as value}<option {value}>{value}%</option>{/each}<option value="fit-width">{$t("По ширине")}</option><option value="fit-page">{$t("Весь лист")}</option></select>
     </div>
   </footer>

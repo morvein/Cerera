@@ -603,7 +603,7 @@ test('accounts isolate case IDs and persist encrypted records and preferences', 
   assert.deepEqual(accounts.requireSession().cases.list(), []);
   assert.throws(() => accounts.requireSession().cases.get(privateCase.id), /not found/);
   assert.throws(() => accounts.requireSession().cases.change(privateCase.id, 'delete'), /not found/);
-  assert.equal(accounts.profile().preferences.theme, 'light');
+  assert.equal(accounts.profile().preferences.theme, 'system');
   assert.equal(accounts.profile().preferences.caseView, 'bubbles');
   accounts.signOut();
   await assert.rejects(accounts.signIn({ username: 'AnalystA', password: 'wrong password' }), /Incorrect/);
@@ -611,7 +611,7 @@ test('accounts isolate case IDs and persist encrypted records and preferences', 
   accounts = env.reopen();
   await accounts.signIn(credentials('analysta'));
   assert.equal(accounts.requireSession().cases.get(privateCase.id).description, body);
-  assert.deepEqual(accounts.profile().preferences, { theme: 'dark', caseView: 'list', compact: true, reducedMotion: false, language:'en' });
+  assert.deepEqual(accounts.profile().preferences, { theme: 'dark', themeVersion: 1, caseView: 'list', compact: true, reducedMotion: false, language:'en' });
   const { db, cases } = accounts.requireSession();
   const legacy = { ...accounts.profile().preferences };
   delete legacy.caseView;
@@ -813,4 +813,37 @@ test('board files survive reopening and case duplication with encrypted case-sco
   accounts.signOut();
   await accounts.register(registration('OtherAttachmentAnalyst'));
   assert.throws(() => accounts.requireSession().graphs.assets.get(item.id, file.id), /Investigation not found/);
+});
+
+
+test('system theme and canvas text defaults survive restarts without leaking between profiles', async (context) => {
+  const env = environment(context);
+  let accounts = env.reopen();
+  await accounts.register(registration('CanvasDefaults'));
+  assert.equal(accounts.profile().preferences.theme, 'system');
+  accounts.preferences({ theme: 'dark' });
+  accounts.preferences({ theme: 'system', canvasTextStyle: { fontFamily: 'Georgia', fontSize: 32, bold: true, align: 'center', lineHeight: 2 } });
+  const expected = accounts.profile().preferences.canvasTextStyle;
+  assert.throws(() => accounts.preferences({ canvasTextStyle: { fontSize: 1000 } }), /Invalid/);
+  assert.throws(() => accounts.preferences({ canvasTextStyle: { fontFamily: '<script>' } }), /Invalid/);
+  accounts = env.reopen();
+  await accounts.signIn(credentials('CanvasDefaults'));
+  assert.equal(accounts.profile().preferences.theme, 'system');
+  assert.deepEqual(accounts.profile().preferences.canvasTextStyle, expected);
+  accounts.signOut();
+  await accounts.register(registration('OtherCanvasDefaults'));
+  assert.equal(accounts.profile().preferences.canvasTextStyle, undefined);
+});
+
+test('legacy appearance starts following the OS once and later manual choices persist', async (context) => {
+  const accounts = environment(context).reopen();
+  await accounts.register(registration('LegacyAppearance'));
+  const { db, cases } = accounts.requireSession();
+  db.prepare("UPDATE settings SET payload = ? WHERE id = 'appearance'").run(cases.encode('settings:appearance', { theme: 'light', compact: true }));
+  assert.equal(accounts.profile().preferences.theme, 'system');
+  assert.equal(accounts.profile().preferences.compact, true);
+  accounts.preferences({ theme: 'light' });
+  assert.equal(accounts.profile().preferences.theme, 'light');
+  accounts.preferences({ compact: false });
+  assert.equal(accounts.profile().preferences.theme, 'light');
 });

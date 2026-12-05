@@ -3,12 +3,12 @@ import { t, useLanguage } from "./i18n";
 import { LanguageSelect, getLanguage } from './i18n';
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, Eye, EyeOff, LockKeyhole } from 'lucide-react';
-import { api, errorText, type Profile, type Theme } from './api';
+import { api, errorText, type Profile, type Theme, type ThemePreference } from './api';
 import { ErrorMessage, ThemeButton } from './ui';
 import { Wordmark } from './Wordmark';
 
-export function Auth({ theme, onTheme, onProfile, initialError }: {
-  theme: Theme; onTheme: () => void; onProfile: (profile: Profile) => void; initialError: string;
+export function Auth({ theme, themePreference, onTheme, onProfile, initialError }: {
+  theme: Theme; themePreference: ThemePreference; onTheme: () => void; onProfile: (profile: Profile) => void; initialError: string;
 }) {
   useLanguage();
   const [creating, setCreating] = useState(false);
@@ -25,7 +25,7 @@ export function Auth({ theme, onTheme, onProfile, initialError }: {
     setError('');
     try {
       const profile = creating
-        ? await api.register({ username, password, confirmPassword: String(data.get('confirmation')), theme, language:getLanguage() })
+        ? await api.register({ username, password, confirmPassword: String(data.get('confirmation')), theme: themePreference, language:getLanguage() })
         : await api.signIn({ username, password, remember: data.get('remember') === 'on' });
       onProfile(profile);
     } catch (failure) {

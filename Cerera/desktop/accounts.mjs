@@ -4,10 +4,10 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { passwordKey, seal, unseal } from './crypto.mjs';
 import { openRegistry, openVault, transaction } from './database.mjs';
 import { InputError, Investigations } from './investigations.mjs';
-import { Graphs } from './graphs.mjs';
+import { Graphs, normalizeTextStyle } from './graphs.mjs';
 
 const keepFor = 30 * 24 * 60 * 60 * 1000;
-const defaults = { theme: 'light', caseView: 'bubbles', compact: false, reducedMotion: false, language:'en' };
+const defaults = { theme: 'system', themeVersion: 1, caseView: 'bubbles', compact: false, reducedMotion: false, language:'en' };
 const dummySalt = randomBytes(16);
 const accountContext = (id) => `cerera:v1:account:${id}`;
 
@@ -89,7 +89,7 @@ export class Accounts {
     const key = randomBytes(32);
     try {
       this.activate(account, key, true);
-      const profile = this.preferences({ theme: input.theme === 'dark' ? 'dark' : 'light', language:input.language==='ru'?'ru':'en' });
+      const profile = this.preferences({ theme: ['light', 'dark'].includes(input.theme) ? input.theme : 'system', language:input.language==='ru'?'ru':'en' });
       transaction(this.registry, () => {
         this.registry.prepare('INSERT INTO accounts VALUES (?, ?, ?, ?, ?, ?)')
           .run(account.id, username, usernameKey, salt, seal(derived, accountContext(account.id), key), new Date().toISOString());
@@ -175,7 +175,11 @@ export class Accounts {
   profile() {
     const { account, db, cases } = this.requireSession();
     const row = db.prepare("SELECT payload FROM settings WHERE id = 'appearance'").get();
-    const preferences = row ? { ...defaults, ...cases.decode('settings:appearance', row.payload) } : { ...defaults };
+    const stored = row ? cases.decode('settings:appearance', row.payload) : {};
+    const preferences = { ...defaults, ...stored };
+    // Existing profiles used a forced light/dark default. Start them in OS mode once.
+    if (stored.themeVersion !== defaults.themeVersion) preferences.theme = 'system';
+    preferences.themeVersion = defaults.themeVersion;
     return { username: account.username, preferences };
   }
 
@@ -183,7 +187,8 @@ export class Accounts {
     const { db, cases } = this.requireSession();
     const profile = this.profile();
     const preferences = { ...profile.preferences };
-    if (input?.theme === 'light' || input?.theme === 'dark') preferences.theme = input.theme;
+    if (['light', 'dark', 'system'].includes(input?.theme)) preferences.theme = input.theme;
+    if (input?.canvasTextStyle !== undefined) preferences.canvasTextStyle = normalizeTextStyle(input.canvasTextStyle);
     if (input?.caseView === 'bubbles' || input?.caseView === 'list') preferences.caseView = input.caseView;
     if (typeof input?.compact === 'boolean') preferences.compact = input.compact;
     if (typeof input?.reducedMotion === 'boolean') preferences.reducedMotion = input.reducedMotion;

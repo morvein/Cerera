@@ -4,7 +4,8 @@ import { setLanguage, LanguageSelect } from './i18n';
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Archive, Bookmark, FileText, HardDrive, X } from 'lucide-react';
-import { api, appVersion, errorText, type CaseEdit, type CaseItem, type DashboardData, type Point, type Preferences, type Profile, type ReportBookmark, type Theme } from './api';
+import { api, appVersion, errorText, type CaseEdit, type CaseItem, type DashboardData, type Point, type Preferences, type Profile, type ReportBookmark, type Theme, type ThemePreference } from './api';
+import { useSystemTheme } from './theme';
 import { Auth } from './Auth';
 import { Wordmark } from './Wordmark';
 import { CaseEditor, DeleteCaseDialog } from './CaseDialogs';
@@ -34,8 +35,13 @@ function App() {
   const [loading, setLoading] = useState(Boolean(api));
   const [profile, setProfile] = useState<Profile | null>(null);
   const [bootError, setBootError] = useState('');
-  const [loginTheme, setLoginTheme] = useState<Theme>(() => localStorage.getItem('cerera-login-theme') === 'dark' ? 'dark' : 'light');
-  const theme = profile?.preferences.theme ?? loginTheme;
+  const [loginTheme, setLoginTheme] = useState<ThemePreference>(() => {
+    const stored = localStorage.getItem('cerera-login-theme-v2');
+    return stored === 'dark' || stored === 'light' ? stored : 'system';
+  });
+  const systemTheme = useSystemTheme();
+  const themePreference = profile?.preferences.theme ?? loginTheme;
+  const theme = themePreference === 'system' ? systemTheme : themePreference;
   useEffect(()=>{if(profile)setLanguage(profile.preferences.language??'en');},[profile?.username,profile?.preferences.language]);
   useEffect(()=>{document.documentElement.lang=language;if(api)void api.windowLanguage(language).catch(()=>{});},[language]);
 
@@ -45,23 +51,23 @@ function App() {
   }, []);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    if (api) void api.windowTheme(theme).catch(() => {});
-  }, [theme]);
+    if (api) void api.windowTheme(themePreference).catch(() => {});
+  }, [theme, themePreference]);
   useEffect(() => {
     document.documentElement.dataset.motion = profile?.preferences.reducedMotion ? 'reduced' : 'normal';
   }, [profile]);
 
   if (!api) return <main className="launch-state"><Wordmark /><p>{t("Start Cerera from the desktop application.")}</p></main>;
   if (loading) return <main className="launch-state"><Wordmark /><p role="status">{t("Opening local workspace…")}</p></main>;
-  if (profile) return <Workspace profile={profile} onProfile={setProfile} onSignOut={() => { setBootError(''); setProfile(null); }} />;
-  return <Auth theme={loginTheme} initialError={bootError} onProfile={setProfile} onTheme={() => {
-    const next = loginTheme === 'light' ? 'dark' : 'light';
+  if (profile) return <Workspace profile={profile} theme={theme} onProfile={setProfile} onSignOut={() => { setBootError(''); setProfile(null); }} />;
+  return <Auth theme={theme} themePreference={loginTheme} initialError={bootError} onProfile={setProfile} onTheme={() => {
+    const next = theme === 'light' ? 'dark' : 'light';
     setLoginTheme(next);
-    localStorage.setItem('cerera-login-theme', next);
+    localStorage.setItem('cerera-login-theme-v2', next);
   }} />;
 }
 
-function Workspace({ profile, onProfile, onSignOut }: { profile: Profile; onProfile: (profile: Profile) => void; onSignOut: () => void }) {
+function Workspace({ profile, theme, onProfile, onSignOut }: { profile: Profile; theme: Theme; onProfile: (profile: Profile) => void; onSignOut: () => void }) {
   useLanguage();
   const [route, setRoute] = useState<Route>('investigations');
   const [items, setItems] = useState<CaseItem[]>([]);
@@ -88,7 +94,7 @@ function Workspace({ profile, onProfile, onSignOut }: { profile: Profile; onProf
     });
   }, [items]);
   const selected = cases.find((item) => item.id === selectedId) ?? null;
-  const { theme, compact } = profile.preferences;
+  const { compact } = profile.preferences;
   const [boardFocus, setBoardFocus] = useState(false);
   const focusedBoard = boardFocus && route === 'graphs' && Boolean(dashboard);
   const graphSave = useRef<SaveGraph | null>(null);
@@ -318,6 +324,7 @@ function Workspace({ profile, onProfile, onSignOut }: { profile: Profile; onProf
           onEdit={(item) => setModal({ kind: 'edit', item })} onGraphs={() => go('graphs')} onSection={go} onExport={exportInvestigation} subcases={dashboard ? renderCases(dashboard.item) : undefined} />}
         {route === 'graphs' && <Suspense fallback={<p role="status">{t("Opening graph editor…")}</p>}>
           {dashboard ? <GraphWorkspace key={dashboard.item.id} item={dashboard.item} theme={theme} registerSave={registerSave} flush={flushGraph} notify={notify}
+            canvasTextStyle={profile.preferences.canvasTextStyle} onTextStyle={canvasTextStyle => preferences({ canvasTextStyle })}
             focused={focusedBoard} target={target?.id ?? null} onFocusMode={() => setBoardFocus((value) => !value)} onOpenRecord={openRecord} />
             : <GraphLanding cases={cases} onCases={() => go('investigations')} onOpen={(item) => void openCase(item, 'graphs').catch(report)} />}
         </Suspense>}

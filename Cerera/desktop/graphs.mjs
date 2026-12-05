@@ -36,7 +36,7 @@ function graphId(value) {
   return value;
 }
 
-function normalizeTextStyle(value) {
+export function normalizeTextStyle(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new InputError('Invalid text formatting.');
   const style = { ...textConfiguration.defaults, ...value };
   if (!textConfiguration.fonts.includes(style.fontFamily) || !['left', 'center', 'right'].includes(style.align)

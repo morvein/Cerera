@@ -1,13 +1,14 @@
 import { version as appVersion } from '../package.json';
 import { getLanguage, t } from './i18n';
-import type { BoardClipboard, BoardFile, BoardFileData, BoardUpload, ExportFormat, GraphDocument, GraphSnapshot, GraphSummary } from './graph/model';
+import type { BoardClipboard, BoardFile, BoardFileData, BoardTextStyle, BoardUpload, ExportFormat, GraphDocument, GraphSnapshot, GraphSummary } from './graph/model';
 import type { CaseRecordKind, DocumentFormat, RecordDraft, RecordKind, SearchResult, WorkspaceRecord } from './records/types';
 
 export { appVersion };
 
 export type Theme = 'light' | 'dark';
+export type ThemePreference = Theme | 'system';
 export type CaseView = 'bubbles' | 'list';
-export type Preferences = { theme: Theme; caseView: CaseView; compact: boolean; reducedMotion: boolean; language:'en'|'ru' };
+export type Preferences = { theme: ThemePreference; canvasTextStyle?: BoardTextStyle; caseView: CaseView; compact: boolean; reducedMotion: boolean; language:'en'|'ru' };
 export type Profile = { username: string; preferences: Preferences; notice?: string };
 export type CaseStatus = 'active' | 'completed' | 'archived';
 export type Organization = { folder?: string; favorite?: boolean };
@@ -37,10 +38,10 @@ export type GeminiReply = { text: string; error?: string; actions: GeminiAction[
 export type GeminiMessage = { role: 'user' | 'model'; text: string; reply?: GeminiReply };
 
 interface CereraApi {
-  windowTheme(theme: Theme): Promise<void>;
+  windowTheme(theme: ThemePreference): Promise<void>;
   windowLanguage(language:'en'|'ru'):Promise<void>;
   resume(): Promise<Profile | null>;
-  register(input: Credentials & { confirmPassword: string; theme: Theme; language?:'en'|'ru' }): Promise<Profile>;
+  register(input: Credentials & { confirmPassword: string; theme: ThemePreference; language?:'en'|'ru' }): Promise<Profile>;
   signIn(input: Credentials & { remember: boolean }): Promise<Profile>;
   signOut(): Promise<void>;
   preferences(input: Partial<Preferences>): Promise<Profile>;

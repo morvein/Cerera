@@ -22,8 +22,8 @@ import { graphPng, graphSvg } from './exportImage';
 import { exportImages, fileDescription, parseBoardLink, uploads } from './media';
 import { MediaActions } from './MediaNode';
 import {
-  absolutePoint, canConnect, canvasEdges, canvasNodes, graphContent, isBoardPiece, isContainer, isMedia, nodeSize, pasteContent, selectedContent,
-  type BoardFile, type BoardShape, type BoardTone, type CanvasEdge, type CanvasNode, type ConnectionSide, type ExportFormat, type GraphContent, type GraphDocument, type GraphEdge, type GraphNode,
+  absolutePoint, canConnect, canvasEdges, canvasNodes, graphContent, isBoardPiece, isContainer, isMedia, nodeSize, pasteContent, pasteContentAt, selectedContent,
+  type BoardFile, type BoardShape, type BoardTextStyle, type BoardTone, type CanvasEdge, type CanvasNode, type ConnectionSide, type ExportFormat, type GraphContent, type GraphDocument, type GraphEdge, type GraphNode,
 } from './model';
 import { useGraphSave, type RegisterGraphSave } from './useGraphSave';
 import { TextToolbar } from './TextToolbar';
@@ -38,12 +38,13 @@ type LinkDraft = { point: XYPosition; node?: GraphNode };
 const textInputSelector = 'input, textarea, select, [contenteditable="true"], dialog';
 type Props = {
   caseId: string; graph: GraphDocument; theme: Theme; registerSave: RegisterGraphSave;
+  canvasTextStyle?: BoardTextStyle; onTextStyle: (style: BoardTextStyle) => void;
   onSaved: Parameters<typeof useGraphSave>[2]; onNotice: (message: string, error?: boolean) => void;
   caseTitle: string; boardControls: ReactNode; focused: boolean; onFocusMode: () => void;
   records: WorkspaceRecord[]; onOpenRecord: (item: WorkspaceRecord) => void;
 };
 
-export function GraphEditor({ caseId, caseTitle, graph, theme, registerSave, onSaved, onNotice, boardControls, focused, onFocusMode, records, onOpenRecord }: Props) {
+export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, onTextStyle, registerSave, onSaved, onNotice, boardControls, focused, onFocusMode, records, onOpenRecord }: Props) {
   useLanguage();
   const flow = useReactFlow<CanvasNode, CanvasEdge>();
   const pane = useRef<HTMLDivElement>(null);
@@ -55,6 +56,7 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, registerSave, onS
   const [zoom, setZoom] = useState(viewport.current.zoom);
   const [title, setTitle] = useState(graph.title);
   const [tool, setTool] = useState<BoardTool>('select');
+  const newTextStyle = useRef<BoardTextStyle>({ ...defaultTextStyle, fontSize: 20, ...canvasTextStyle });
   const [tone, setTone] = useState<BoardTone>('sand');
   const [shape, setShape] = useState<BoardShape>('rectangle');
   const [minimap, showMinimap] = useState(true);
@@ -92,7 +94,6 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, registerSave, onS
   const pointer = useRef<XYPosition | null>(null);
   const history = useRef({ undo: [] as GraphContent[], redo: [] as GraphContent[] });
   const clipboard = useRef<{ token: string; content: GraphContent } | null>(null);
-  const pasteCount = useRef(0);
   const registerWithText = useCallback<RegisterGraphSave>((save) => registerSave(async () => {
     finishInline.current();
     await pendingImport.current;
@@ -237,7 +238,7 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, registerSave, onS
   function placeText(point: XYPosition, parent?: CanvasNode) {
     if (content.current.nodes.length >= 1000) { onNotice('This board has reached its object limit.', true); return; }
     const node: GraphNode = { id: crypto.randomUUID(), kind: 'label', ...location({ x: point.x - 2, y: point.y - 16 }, parent), label: '', description: '', entityType: '',
-      width: 220, height: 34, textStyle: { ...defaultTextStyle, fontSize: 20 } };
+      width: 220, height: Math.max(34, newTextStyle.current.fontSize * newTextStyle.current.lineHeight + 4), textStyle: { ...newTextStyle.current } };
     setMenu(null);
     setTool('select');
     showInline(node);
@@ -271,6 +272,10 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, registerSave, onS
   }
 
   function editText(id: string, changes: Partial<GraphNode>) {
+    if (changes.textStyle) {
+      newTextStyle.current = { ...changes.textStyle };
+      onTextStyle(newTextStyle.current);
+    }
     const prior = inlineText.current?.id === id ? inlineText.current : content.current.nodes.find(node => node.id === id);
     if (prior?.textRanges && changes.label !== undefined && changes.textRanges === undefined) {
       changes = { ...changes, textRanges: rebaseTextRanges(prior.label, changes.label, prior.textRanges) };
@@ -379,9 +384,9 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, registerSave, onS
     setMenu(null);
   }
 
-  function insert(fragment: GraphContent, offset = 30) {
+  function insert(fragment: GraphContent, point?: XYPosition) {
     if (!fragment.nodes.length) return;
-    const pasted = pasteContent(fragment, { x: offset, y: offset });
+    const pasted = point ? pasteContentAt(fragment, point) : pasteContent(fragment, { x: 30, y: 30 });
     apply({ nodes: [...content.current.nodes, ...pasted.nodes], edges: [...content.current.edges, ...pasted.edges] }, new Set(pasted.nodes.map((node) => node.id)), new Set());
     setMenu(null);
   }
@@ -446,7 +451,7 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, registerSave, onS
     if (value.length > 12000) { onNotice('Paste up to 12,000 characters in one text block.', true); return; }
     const lines = value.split(/\r?\n/).reduce((count, line) => count + Math.max(1, Math.ceil(line.length / 28)), 0);
     appendObjects([{ id: crypto.randomUUID(), kind: 'label', position: point, label: value, description: '', entityType: '',
-      width: 320, height: Math.max(34, lines * 28 + 4), textStyle: { ...defaultTextStyle, fontSize: 20 } }]);
+      width: 320, height: Math.max(34, lines * newTextStyle.current.fontSize * newTextStyle.current.lineHeight + 4), textStyle: { ...newTextStyle.current } }]);
   }
 
   function copyToClipboard() {
@@ -454,7 +459,6 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, registerSave, onS
     if (!picked.nodes.length) return;
     const token = crypto.randomUUID();
     clipboard.current = { token, content: picked };
-    pasteCount.current = 0;
     void api.copyBoardSelection(token).catch((error) => onNotice(errorText(error), true));
   }
 
@@ -462,7 +466,7 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, registerSave, onS
     runInsertion(async () => {
       const value = await api.readBoardClipboard();
       if (value.kind === 'selection') {
-        if (clipboard.current?.token === value.token) insert(clipboard.current.content, 30 * ++pasteCount.current);
+        if (clipboard.current?.token === value.token) insert(clipboard.current.content, point);
         else onNotice('Copy objects from this board before pasting.', true);
       } else if (value.kind === 'image') {
         appendFiles(await api.attachBoardFiles(caseId, [{ name: 'Pasted image.png', data: value.data }]), point);

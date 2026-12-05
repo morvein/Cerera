@@ -2,7 +2,7 @@
 import { t, useLanguage } from "./i18n";
 import { LanguageSelect } from './i18n';
 import { useEffect, useState, type FormEvent } from 'react';
-import { CircleDot, Download, KeyRound, List, LogOut, Moon, Sun, Upload } from 'lucide-react';
+import { CircleDot, Download, KeyRound, List, LogOut, Monitor, Moon, Sun, Upload } from 'lucide-react';
 import { api, appVersion, errorText, type Preferences, type Profile } from './api';
 import { Dialog, ErrorMessage } from './ui';
 import { GeminiDialog } from './records/GeminiDialog';
@@ -23,6 +23,7 @@ export function Settings({ profile, onPreferences, onSignOut, notify, onRestore 
       <section className="panel"><div className="panel-heading"><h2>{t("Appearance")}</h2></div><div className="settings-body">
         <div className="settings-row"><span><strong>{t('Language')}</strong><small>{t('Interface language')}</small></span><LanguageSelect onChange={language=>onPreferences({language})}/></div>
         <div className="settings-row"><span><strong>{t("Theme")}</strong><small>{t("Applies across the workspace.")}</small></span><div className="segments" aria-label={t("Theme")}>
+          <button aria-pressed={preferences.theme === 'system'} onClick={() => onPreferences({ theme: 'system' })}><Monitor size={14} /> {t("Follow system")}</button>
           <button aria-pressed={preferences.theme === 'light'} onClick={() => onPreferences({ theme: 'light' })}><Sun size={14} /> {t(" Light")}</button>
           <button aria-pressed={preferences.theme === 'dark'} onClick={() => onPreferences({ theme: 'dark' })}><Moon size={14} /> {t(" Dark")}</button>
         </div></div>
