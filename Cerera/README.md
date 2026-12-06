@@ -85,11 +85,17 @@ Click a map node to select it, move it with the mouse or arrow keys, and double-
 
 ## Phase 4. Intelligence Graph
 
+Use **Create diagram** in the graph toolbar to enter a process with one step per line (2–24 steps). Preview the arrangement around the canvas, from left to right or from top to bottom, then choose **Add to canvas**. Captions wrap to their measured width, rows share a centre line, and smooth arrows connect the appropriate sides. Each caption and connection remains editable; insertion can be undone in one step. Existing objects are kept above the new diagram. **Grid pattern** switches between dots, a square grid and no grid, and is saved with the board. SVG/PNG exports and report snapshots preserve it. Connections can attach to the top, bottom, left or right of an object.
+
 Open a case and choose **Open graphs → New graph**. Existing graphs for the case are also available on the board. The left toolbar provides sticky notes, shapes, text, entity cards, connections, a pen and frames. Press `T`, click the canvas and start typing. `Enter` adds a line, `Ctrl+Enter` or clicking outside finishes editing, and `Esc` cancels the edit. Sticky notes and shapes can be recolored, resized and edited by double-clicking. `Ctrl+Enter` finishes their editing.
 
 Drag an object's right port to another object's left port, or choose **Connect nodes** and click the source and target. An object can have multiple incoming and outgoing connections. Objects placed inside a frame move with it.
 
 Connections default to thin orthogonal arrows with rounded bends. Click a line to choose a straight or smooth curve, set its direction, add a label or use a dashed style. Right-click a node to open its menu.
+
+In the connection menu, **Line width, px** selects the thickness (0.5–12 px). **Arrowhead → No arrow** removes both arrowheads while keeping the connection. Thickness and arrowhead settings survive editing, copying, reopening and SVG/PNG export; selecting or hovering a connection preserves its chosen thickness.
+
+Changing a connection's line style, thickness, arrowhead or dash pattern also remembers that appearance for new connections and process diagrams, across graphs and app restarts in the current profile. Labels and attachment sides stay specific to each connection. **Apply style to all connections** updates existing connections on the current board in one undoable action.
 
 - Drag empty space to select an area. `Ctrl` + click adds an object to the selection. The selection toolbar can change colors, group or align objects, and create a copy.
 - `Space` + drag pans the camera. Use the minimap to navigate, **Board outline** to jump to a frame and **Focus board** to expand the board to the whole window. Grid snapping is saved with the board.

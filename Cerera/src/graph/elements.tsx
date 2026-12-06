@@ -8,7 +8,7 @@ import { ConnectionHandles } from './ConnectionHandles';
 import type { Theme } from '../api';
 import { boardColor } from './boardStyle';
 import { MediaNode } from './MediaNode';
-import { nodeName, nodeSize, type CanvasEdge, type CanvasNode, type GraphNode } from './model';
+import { defaultConnectionWidth, nodeName, nodeSize, type CanvasEdge, type CanvasNode, type GraphNode } from './model';
 import { textCss, textStyle } from './textStyle';
 import { textRuns } from '../../desktop/board-text-ranges.mjs';
 import type { ColorSelection, TextColorController } from './CanvasTextEditor';
@@ -111,7 +111,7 @@ export const graphNodeTypes = { evidence: Evidence, container: Container, boardP
 export function GraphArrow() {
   useLanguage();
   return <svg className="graph-definitions" width="0" height="0" aria-hidden="true">
-    <defs><marker id="cerera-graph-arrow" markerWidth={arrow.width} markerHeight={arrow.height} refX={arrow.tip} refY={arrow.middle} orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+    <defs><marker id="cerera-graph-arrow" viewBox={`0 0 ${arrow.width} ${arrow.height}`} markerWidth={arrow.width / defaultConnectionWidth} markerHeight={arrow.height / defaultConnectionWidth} refX={arrow.tip} refY={arrow.middle} orient="auto-start-reverse" markerUnits="strokeWidth">
       <path d={arrow.shape} className="graph-arrow-tip" />
     </marker></defs>
   </svg>;
@@ -124,7 +124,8 @@ const Connection = memo(function Connection({ data, source, sourceX, sourceY, ta
   const sourceNode = flow.getNode(source);
   const sourceLeft = sourceNode ? sourceX - (sourceNode.width ?? nodeSize(sourceNode.data).width) : undefined;
   const [path, labelX, labelY] = connectionPath(data.style, { x: sourceX, y: sourceY }, { x: targetX, y: targetY }, sourceLeft, sourcePosition, targetPosition);
-  return <BaseEdge path={path} className={`graph-edge-path${selected ? ' is-selected' : ''}`} interactionWidth={20}
+  return <BaseEdge path={path} className={`graph-edge-path${selected ? ' is-selected' : ''}`} interactionWidth={Math.max(20, (data.strokeWidth ?? defaultConnectionWidth) + 10)}
+    style={{ strokeWidth: data.strokeWidth ?? defaultConnectionWidth }}
     {...lineMarkers(data.direction, 'cerera-graph-arrow')} strokeDasharray={data.dashed ? '5 4' : undefined}
     label={data.label || undefined} labelX={labelX} labelY={labelY} labelShowBg labelBgPadding={[6, 3]} labelBgBorderRadius={4}
     labelStyle={{ fill: 'var(--text)', fontSize: 11 }} labelBgStyle={{ fill: 'var(--graph-bg)', stroke: 'var(--line)' }} />;

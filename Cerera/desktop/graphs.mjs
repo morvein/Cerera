@@ -15,6 +15,13 @@ const tones = new Set(['slate', 'sand', 'mint', 'lilac', 'clay']);
 const styles = new Set(['orthogonal', 'straight', 'curved']);
 const directions = new Set(['forward', 'reverse', 'both', 'none']);
 
+export function normalizeConnectionAppearance(input) {
+  if (!styles.has(input?.style) || !directions.has(input?.direction) || typeof input?.dashed !== 'boolean') {
+    throw new InputError('Invalid graph connection.');
+  }
+  return { style: input.style, direction: input.direction, dashed: input.dashed, strokeWidth: number(input.strokeWidth, .5, 12) };
+}
+
 function text(value, max, field, required = false, preserve = false) {
   if (typeof value !== 'string' || value.length > max || (required && !value.trim())) {
     throw new InputError(`Enter a valid ${field} (up to ${max} characters).`);
@@ -129,15 +136,18 @@ export function normalizeGraphSnapshot(snapshot) {
     }
     edgeIds.add(id);
     const result = { id, source, target, style, direction, dashed, label: text(edge.label, 80, 'connection label') };
+    if (edge.strokeWidth !== undefined) result.strokeWidth = number(edge.strokeWidth, .5, 12);
     for (const key of ['sourceSide', 'targetSide']) {
       if (edge[key] === undefined) continue;
-      if (!['left', 'right'].includes(edge[key])) throw new InputError('Choose a valid connection side.');
+      if (!['left', 'right', 'top', 'bottom'].includes(edge[key])) throw new InputError('Choose a valid connection side.');
       result[key] = edge[key];
     }
     return result;
   });
+  if (snapshot.grid !== undefined && !['dots', 'lines', 'none'].includes(snapshot.grid)) throw new InputError('Choose a valid grid pattern.');
   return {
     nodes: safeNodes, edges: safeEdges,
+    ...(snapshot.grid !== undefined ? { grid: snapshot.grid } : {}),
     viewport: { ...point(viewport), zoom: number(viewport?.zoom, 0.1, 4) }, snap: snapshot.snap === true,
   };
 }

@@ -325,6 +325,7 @@ function Workspace({ profile, theme, onProfile, onSignOut }: { profile: Profile;
         {route === 'graphs' && <Suspense fallback={<p role="status">{t("Opening graph editor…")}</p>}>
           {dashboard ? <GraphWorkspace key={dashboard.item.id} item={dashboard.item} theme={theme} registerSave={registerSave} flush={flushGraph} notify={notify}
             canvasTextStyle={profile.preferences.canvasTextStyle} onTextStyle={canvasTextStyle => preferences({ canvasTextStyle })}
+            canvasConnectionStyle={profile.preferences.canvasConnectionStyle} onConnectionStyle={canvasConnectionStyle => preferences({ canvasConnectionStyle })}
             focused={focusedBoard} target={target?.id ?? null} onFocusMode={() => setBoardFocus((value) => !value)} onOpenRecord={openRecord} />
             : <GraphLanding cases={cases} onCases={() => go('investigations')} onOpen={(item) => void openCase(item, 'graphs').catch(report)} />}
         </Suspense>}

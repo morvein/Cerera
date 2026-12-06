@@ -37,7 +37,11 @@ export type GraphNode = {
 };
 export type EdgeStyle = 'orthogonal' | 'straight' | 'curved';
 export type EdgeDirection = 'forward' | 'reverse' | 'both' | 'none';
-export type ConnectionSide = 'left' | 'right';
+export type ConnectionSide = 'left' | 'right' | 'top' | 'bottom';
+export type BoardGrid = 'dots' | 'lines' | 'none';
+export function connectionSide(value: string | null | undefined, fallback: ConnectionSide): ConnectionSide {
+  return value === 'left' || value === 'right' || value === 'top' || value === 'bottom' ? value : fallback;
+}
 export type GraphEdge = {
   id: string;
   source: string;
@@ -48,9 +52,17 @@ export type GraphEdge = {
   label: string;
   sourceSide?: ConnectionSide;
   targetSide?: ConnectionSide;
+  strokeWidth?: number;
 };
+export const defaultConnectionWidth = 1.25;
+export const connectionWidths = [.5, 1, 1.25, 1.5, 2, 3, 4, 6, 8, 12];
+export type ConnectionAppearance = Pick<GraphEdge, 'style' | 'direction' | 'dashed'> & { strokeWidth: number };
+export const defaultConnectionStyle: ConnectionAppearance = { style: 'orthogonal', direction: 'forward', dashed: false, strokeWidth: defaultConnectionWidth };
+export function connectionAppearance(edge: GraphEdge): ConnectionAppearance {
+  return { style: edge.style, direction: edge.direction, dashed: edge.dashed, strokeWidth: edge.strokeWidth ?? defaultConnectionWidth };
+}
 export type GraphContent = { nodes: GraphNode[]; edges: GraphEdge[] };
-export type GraphSnapshot = GraphContent & { viewport: Viewport; snap?: boolean };
+export type GraphSnapshot = GraphContent & { viewport: Viewport; snap?: boolean; grid?: BoardGrid };
 export type GraphSummary = { id: string; title: string; updatedAt: string; nodeCount: number; connectionCount: number; folder?: string; favorite?: boolean };
 export type GraphDocument = GraphSummary & { revision: number; snapshot: GraphSnapshot };
 export type ExportFormat = 'png' | 'svg' | 'json';

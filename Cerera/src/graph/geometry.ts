@@ -1,5 +1,11 @@
 import { getBezierPath, getSmoothStepPath, getStraightPath, Position, type XYPosition } from '@xyflow/react';
-import type { EdgeDirection, EdgeStyle } from './model';
+import type { ConnectionSide, EdgeDirection, EdgeStyle } from './model';
+
+export const sidePosition: Record<ConnectionSide, Position> = { left: Position.Left, right: Position.Right, top: Position.Top, bottom: Position.Bottom };
+export function connectionAnchor(box: { x: number; y: number; width: number; height: number }, side: ConnectionSide) {
+  return { x: box.x + (side === 'left' ? 0 : side === 'right' ? box.width : box.width / 2),
+    y: box.y + (side === 'top' ? 0 : side === 'bottom' ? box.height : box.height / 2) };
+}
 
 // These routes contain absolute M/L/Q/C commands. Measure their rounded bends as
 // well as straight segments so the label stays halfway along the visible line.
@@ -50,6 +56,13 @@ function connectionRoute(style: EdgeStyle, source: XYPosition, target: XYPositio
   if (style === 'curved') {
     // The library's Bézier collapses to a vertical line for same-side handles in one column.
     if (sameSide) {
+      if (sourcePosition === Position.Top || sourcePosition === Position.Bottom) {
+        const top = sourcePosition === Position.Top;
+        const depth = Math.max(40, Math.min(160, Math.abs(target.x - source.x) * .45));
+        const controlY = (top ? Math.min(source.y, target.y) : Math.max(source.y, target.y)) + (top ? -1 : 1) * depth * 4 / 3;
+        const lift = Math.max(0, 40 - Math.abs(target.x - source.x));
+        return `M${source.x},${source.y} C${source.x - lift},${controlY} ${target.x - lift},${controlY} ${target.x},${target.y}`;
+      }
       const left = sourcePosition === Position.Left;
       const depth = Math.max(40, Math.min(160, Math.abs(target.y - source.y) * .45));
       const controlX = (left ? Math.min(source.x, target.x) : Math.max(source.x, target.x)) + (left ? -1 : 1) * depth * 4 / 3;

@@ -74,7 +74,7 @@
 .graph-definitions { position: absolute; }
 .graph-arrow-tip { fill: var(--graph-line); }
 .graph-pane .graph-edge-path { stroke: var(--graph-line); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
-.graph-pane .react-flow__edge:hover .graph-edge-path, .graph-pane .graph-edge-path.is-selected { stroke: var(--graph-selected); stroke-width: 1.65; }
+.graph-pane .react-flow__edge:hover .graph-edge-path, .graph-pane .graph-edge-path.is-selected { stroke: var(--graph-selected); }
 .graph-pane .react-flow__edge-textwrapper { pointer-events: none; }
 .graph-pane .react-flow__node { color: var(--text); }
 .graph-pane .react-flow__pane.selection { cursor: default; }
@@ -116,6 +116,11 @@
 .graph-pane .board-free-text .react-flow__handle { opacity: 0; width: 8px; height: 8px; border: 2px solid var(--graph-bg); background: #5286ff; }
 .graph-pane .board-free-text:is(:hover, .is-selected) .react-flow__handle, .graph-pane.tool-connect .board-free-text .react-flow__handle { opacity: 1; }
 .graph-pane .board-free-text.is-typing .react-flow__handle { pointer-events: none; }
+.graph-pane :is(.graph-node, .board-piece, .board-media, .board-free-text) .react-flow__handle-top { top: 0; }
+.graph-pane :is(.graph-node, .board-piece, .board-media, .board-free-text) .react-flow__handle-bottom { bottom: 0; }
+.process-diagram-preview { min-width: 0; }
+.process-diagram-preview > svg { display: block; width: 100%; height: auto; max-height: 240px; }
+.process-diagram-form > .muted { font-size: 12px; }
 .graph-pane .board-text-resize.react-flow__resize-control { width: 9px; height: 9px; border: 1px solid #999; border-radius: 50%; background: #fff; }
 .graph-pane .board-text-boundary.react-flow__resize-control { border-color: #5286ff; }
 .graph-pane .react-flow__edge.selected .react-flow__edgeupdater { fill: var(--board-dock); stroke: #5286ff; stroke-width: 1.5; cursor: grab; }
@@ -239,6 +244,7 @@
 .graph-edge-menu input:not([type='checkbox']), .graph-edge-menu select { width: 100%; min-width: 0; border: 1px solid var(--line); background: var(--subtle); color: var(--text); border-radius: 5px; padding: 5px 6px; font-size: 12px; }
 .graph-popover-footer { display: flex; justify-content: space-between; align-items: center; }
 .graph-edge-menu .check-label { display: flex; align-items: center; gap: 6px; }
+.graph-connection-defaults { font-size: 11px; color: var(--muted); }
 .graph-form-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
 @media (max-width: 820px) {

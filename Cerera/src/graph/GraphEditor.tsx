@@ -2,7 +2,7 @@
 import { t, useLanguage } from "../i18n";
 import { useCallback, useEffect, useRef, useState, type ClipboardEvent, type DragEvent, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react';
 import {
-  Background, ConnectionLineType, ConnectionMode, MiniMap, ReactFlow, SelectionMode, ViewportPortal, useReactFlow,
+  Background, BackgroundVariant, ConnectionLineType, ConnectionMode, MiniMap, ReactFlow, SelectionMode, ViewportPortal, useReactFlow,
   type EdgeChangeset, type NodeChangeset, type Viewport, type XYPosition,
 } from '@xyflow/react';
 import {
@@ -16,14 +16,15 @@ import { alignDraggedNodes, type AlignmentGuide } from './alignment';
 import { BoardTools, ToneChoices, tools, type BoardTool } from './BoardTools';
 import { boardColor, boardShapes } from './boardStyle';
 import { ConnectionMenu } from './ConnectionMenu';
+import { ProcessDiagramDialog } from './ProcessDiagramDialog';
 import { BoardLinkDialog, GraphNameDialog, NodeDialog } from './dialogs';
 import { BoardElements, GraphArrow, graphEdgeTypes, graphNodeTypes } from './elements';
 import { graphPng, graphSvg } from './exportImage';
 import { exportImages, fileDescription, parseBoardLink, uploads } from './media';
 import { MediaActions } from './MediaNode';
 import {
-  absolutePoint, canConnect, canvasEdges, canvasNodes, graphContent, isBoardPiece, isContainer, isMedia, nodeSize, pasteContent, pasteContentAt, selectedContent,
-  type BoardFile, type BoardShape, type BoardTextStyle, type BoardTone, type CanvasEdge, type CanvasNode, type ConnectionSide, type ExportFormat, type GraphContent, type GraphDocument, type GraphEdge, type GraphNode,
+  absolutePoint, canConnect, canvasEdges, canvasNodes, connectionAppearance, connectionSide, defaultConnectionStyle, graphContent, isBoardPiece, isContainer, isMedia, nodeSize, pasteContent, pasteContentAt, selectedContent,
+  type BoardFile, type BoardGrid, type BoardShape, type BoardTextStyle, type BoardTone, type CanvasEdge, type CanvasNode, type ConnectionAppearance, type ConnectionSide, type ExportFormat, type GraphContent, type GraphDocument, type GraphEdge, type GraphNode,
 } from './model';
 import { useGraphSave, type RegisterGraphSave } from './useGraphSave';
 import { TextToolbar } from './TextToolbar';
@@ -36,15 +37,18 @@ type Menu = MenuTarget & { point: XYPosition };
 type Draft = { node: GraphNode; editing: boolean };
 type LinkDraft = { point: XYPosition; node?: GraphNode };
 const textInputSelector = 'input, textarea, select, [contenteditable="true"], dialog';
+// XYFlow 13 treats numeric padding as pixels; reserve room for canvas tools.
+const boardFitPadding = { top: 64, right: 64, bottom: 140, left: 100 };
 type Props = {
   caseId: string; graph: GraphDocument; theme: Theme; registerSave: RegisterGraphSave;
   canvasTextStyle?: BoardTextStyle; onTextStyle: (style: BoardTextStyle) => void;
+  canvasConnectionStyle?: ConnectionAppearance; onConnectionStyle: (style: ConnectionAppearance) => void;
   onSaved: Parameters<typeof useGraphSave>[2]; onNotice: (message: string, error?: boolean) => void;
   caseTitle: string; boardControls: ReactNode; focused: boolean; onFocusMode: () => void;
   records: WorkspaceRecord[]; onOpenRecord: (item: WorkspaceRecord) => void;
 };
 
-export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, onTextStyle, registerSave, onSaved, onNotice, boardControls, focused, onFocusMode, records, onOpenRecord }: Props) {
+export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, onTextStyle, canvasConnectionStyle, onConnectionStyle, registerSave, onSaved, onNotice, boardControls, focused, onFocusMode, records, onOpenRecord }: Props) {
   useLanguage();
   const flow = useReactFlow<CanvasNode, CanvasEdge>();
   const pane = useRef<HTMLDivElement>(null);
@@ -57,11 +61,14 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, 
   const [title, setTitle] = useState(graph.title);
   const [tool, setTool] = useState<BoardTool>('select');
   const newTextStyle = useRef<BoardTextStyle>({ ...defaultTextStyle, fontSize: 20, ...canvasTextStyle });
+  const newConnectionStyle = useRef(canvasConnectionStyle);
   const [tone, setTone] = useState<BoardTone>('sand');
   const [shape, setShape] = useState<BoardShape>('rectangle');
   const [minimap, showMinimap] = useState(true);
   const [outline, showOutline] = useState(false);
   const [snap, setSnap] = useState(graph.snapshot.snap === true);
+  const [grid, setGrid] = useState<BoardGrid>(graph.snapshot.grid ?? 'dots');
+  const [diagramOpen, setDiagramOpen] = useState(false);
   const [guides, setGuides] = useState<AlignmentGuide[]>([]);
   const ignoreAlignment = useRef(false);
   const [editing, setEditing] = useState<string | null>(null);
@@ -122,7 +129,7 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, 
       history.current.redo = [];
     }
     content.current = next;
-    enqueue(title, { ...next, viewport: viewport.current, snap });
+    enqueue(title, { ...next, viewport: viewport.current, snap, grid });
   }
 
   function apply(next: GraphContent, select = selectedNodes(), edges = selectedEdges(), remember = true) {
@@ -193,7 +200,7 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, 
     if (previous.x === next.x && previous.y === next.y && previous.zoom === next.zoom) return;
     viewport.current = next;
     setZoom(next.zoom);
-    enqueue(title, { ...content.current, viewport: next, snap });
+    enqueue(title, { ...content.current, viewport: next, snap, grid });
   }
 
   function chooseTool(next: BoardTool) {
@@ -206,7 +213,7 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, 
 
   function toggleSnap() {
     setSnap(!snap);
-    enqueue(title, { ...content.current, viewport: viewport.current, snap: !snap });
+    enqueue(title, { ...content.current, viewport: viewport.current, snap: !snap, grid });
   }
 
   function location(point: XYPosition, parent?: CanvasNode) {
@@ -338,9 +345,15 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, 
 
   function addConnection(start: string, end: string, sourceSide: ConnectionSide = 'right', targetSide: ConnectionSide = 'left') {
     if (start === end || content.current.edges.some((edge) => edge.source === start && edge.target === end)) return;
-    const edge: GraphEdge = { id: crypto.randomUUID(), source: start, target: end, sourceSide, targetSide, style: 'orthogonal', direction: 'forward', dashed: false, label: '' };
+    const edge: GraphEdge = { id: crypto.randomUUID(), source: start, target: end, sourceSide, targetSide, ...(newConnectionStyle.current ?? defaultConnectionStyle), label: '' };
     apply({ ...content.current, edges: [...content.current.edges, edge] }, new Set(), new Set([edge.id]));
     setSource(null);
+  }
+
+  function rememberConnectionStyle(edge: GraphEdge) {
+    const appearance = connectionAppearance(edge);
+    newConnectionStyle.current = appearance;
+    onConnectionStyle(appearance);
   }
 
   function deleteSelection(ids: Set<string>, edgeIds = new Set<string>()) {
@@ -389,6 +402,23 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, 
     const pasted = point ? pasteContentAt(fragment, point) : pasteContent(fragment, { x: 30, y: 30 });
     apply({ nodes: [...content.current.nodes, ...pasted.nodes], edges: [...content.current.edges, ...pasted.edges] }, new Set(pasted.nodes.map((node) => node.id)), new Set());
     setMenu(null);
+  }
+
+  function addDiagram(fragment: GraphContent) {
+    if (content.current.nodes.length + fragment.nodes.length > 1000 || content.current.edges.length + fragment.edges.length > 4000) {
+      onNotice('This graph has reached its node or connection limit.', true);
+      return;
+    }
+    const point = insertionPoint(false);
+    const byId = new Map(content.current.nodes.map(node => [node.id, node]));
+    if (byId.size) point.y = Math.max(point.y, ...content.current.nodes.map(node => absolutePoint(node, byId).y + nodeSize(node).height + 100));
+    const pasted = pasteContentAt(fragment, point);
+    apply({ nodes: [...content.current.nodes, ...pasted.nodes], edges: [...content.current.edges, ...pasted.edges] }, new Set(), new Set());
+    setGrid('lines');
+    enqueue(title, { ...content.current, viewport: viewport.current, snap, grid: 'lines' });
+    setDiagramOpen(false);
+    setTool('select');
+    requestAnimationFrame(() => void flow.fitView({ nodes: pasted.nodes.map(node => ({ id: node.id })), padding: boardFitPadding, maxZoom: 1.2 }));
   }
 
   function insertionPoint(usePointer = true) {
@@ -540,7 +570,7 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, 
       finishEditing();
       if (!await flush()) return;
       const snapshot = content.current;
-      const image = format === 'json' ? undefined : graphSvg(snapshot, theme, await exportImages(caseId, snapshot.nodes));
+      const image = format === 'json' ? undefined : graphSvg(snapshot, theme, await exportImages(caseId, snapshot.nodes), grid);
       const data = format === 'png' && image ? await graphPng(image) : image?.svg;
       if (await api.exportGraph(caseId, graph.id, format, data)) onNotice(`Graph exported as ${format.toUpperCase()}.`);
     } catch (failure) { onNotice(errorText(failure), true); }
@@ -569,6 +599,11 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, 
       <div className="graph-document-actions">
         <span className={`graph-save graph-save-${state.status}`} role="status" title={state.status === 'error' ? t(state.message) : undefined}>{state.status === 'saving' ? t("Saving…") : state.status === 'saved' ? t("Saved") : t("Save error")}</span>
         {state.status === 'error' && <button className="secondary small" onClick={() => void flush()}>{t("Retry save")}</button>}
+        <button className="secondary small" onClick={() => { finishEditing(); setMenu(null); setDiagramOpen(true); }}><Workflow size={15} />{t('Create diagram')}</button>
+        <select className="graph-select" aria-label={t('Grid pattern')} value={grid} onChange={event => {
+          const next = event.target.value as BoardGrid;
+          setGrid(next); enqueue(title, { ...content.current, viewport: viewport.current, snap, grid: next });
+        }}><option value="dots">{t('Dots')}</option><option value="lines">{t('Square grid')}</option><option value="none">{t('No grid')}</option></select>
         <select className="graph-select" aria-label={t("Export graph")} value="" disabled={exporting} onChange={(event) => void exportImage(event.target.value as ExportFormat)}>
           <option value="" disabled>{exporting ? t("Exporting…") : t("Export…")}</option><option value="png">{t("PNG image")}</option><option value="svg">{t("SVG vector")}</option><option value="json">{t("JSON document")}</option>
         </select>
@@ -599,7 +634,7 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, 
         onNodeDragStop={() => { setGuides([]); persistPositions(live.current.nodes); }}
         onSelectionDragStop={() => { setGuides([]); persistPositions(live.current.nodes); }}
         connectionMode={ConnectionMode.Loose}
-        onConnect={({ source: first, target, sourceHandle, targetHandle }) => addConnection(first, target, sourceHandle === 'left' ? 'left' : 'right', targetHandle === 'right' ? 'right' : 'left')}
+        onConnect={({ source: first, target, sourceHandle, targetHandle }) => addConnection(first, target, connectionSide(sourceHandle, 'right'), connectionSide(targetHandle, 'left'))}
         isValidConnection={({ source: first, target }) => first !== target}
         edgesReconnectable={tool === 'select' && !editing} reconnectRadius={9}
         onReconnectStart={() => setMenu(null)}
@@ -607,7 +642,7 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, 
           const { source: first, target, sourceHandle, targetHandle } = connection;
           if (!first || !target || first === target || content.current.edges.some(item => item.id !== edge.id && item.source === first && item.target === target)) return;
           apply({ ...content.current, edges: content.current.edges.map(item => item.id === edge.id ? { ...item, source: first, target,
-            sourceSide: sourceHandle === 'left' ? 'left' : 'right', targetSide: targetHandle === 'right' ? 'right' : 'left' } : item) }, new Set(), new Set([edge.id]));
+            sourceSide: connectionSide(sourceHandle, 'right'), targetSide: connectionSide(targetHandle, 'left') } : item) }, new Set(), new Set([edge.id]));
         } : undefined}
         connectionLineType={ConnectionLineType.SmoothStep} connectionLineStyle={{ stroke: 'var(--graph-line)', strokeWidth: 1.25 }}
         minZoom={0.15} maxZoom={3} deleteKeyCode={null} panActivationKeyCode="Space" multiSelectionKeyCode={['Control', 'Meta']}
@@ -627,7 +662,7 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, 
         onEdgeContextMenu={(event, edge) => contextMenu(event, { kind: 'edge', id: edge.id })}
         onNodeContextMenu={(event, node) => contextMenu(event, { kind: 'node', id: node.id })}
         onPaneContextMenu={(event) => contextMenu(event, { kind: 'pane', position: flow.screenToFlowPosition({ x: event.clientX, y: event.clientY }) })}>
-        <Background gap={24} size={.8} color="var(--graph-grid)" bgColor="var(--graph-bg)" />
+        {grid !== 'none' && <Background variant={grid === 'lines' ? BackgroundVariant.Lines : BackgroundVariant.Dots} gap={grid === 'lines' ? 20 : 24} size={.8} lineWidth={.5} color="var(--graph-grid)" bgColor="var(--graph-bg)" />}
         {guides.length > 0 && <ViewportPortal><svg className="alignment-guides" aria-hidden="true">
           {guides.map(guide => <line key={guide.axis} data-axis={guide.axis}
             x1={guide.axis === 'x' ? guide.at : guide.from} y1={guide.axis === 'y' ? guide.at : guide.from}
@@ -647,7 +682,8 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, 
       {view.nodes.length === 0 && tool === 'select' && <div className="graph-empty"><span className="board-empty-icon"><StickyNote size={25} strokeWidth={1.45} /></span>
         <h2>{t("No nodes yet")}</h2><p>{t("Place an object or paste an image or a link.")}</p><div className="board-empty-actions">
           <button className="primary small" onClick={() => chooseTool('sticky')}><StickyNote size={15} /> {t(" Place a sticky note")}</button>
-          <button className="secondary small" onClick={addAtCenter}><Type size={15} /> {t(" Add text")}</button></div></div>}
+          <button className="secondary small" onClick={addAtCenter}><Type size={15} /> {t(" Add text")}</button>
+          <button className="secondary small" onClick={() => setDiagramOpen(true)}><Workflow size={15} />{t('Create diagram')}</button></div></div>}
       {tool === 'select' && selectedItem?.kind === 'label' && <TextToolbar key={selectedItem.id} node={selectedItem} onChange={changes => editText(selectedItem.id, changes)}
         colorSelection={colorSelection?.id === selectedItem.id ? colorSelection : null}
         onColorChange={changes => { if (textColorController.current?.id === selectedItem.id) textColorController.current.controller.apply(changes); }}
@@ -681,14 +717,19 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, 
         <button className="icon-button" aria-label={t("Zoom out")} title={t("Zoom out")} onClick={() => void flow.zoomOut()}><Minus size={16} /></button>
         <button className="graph-zoom-value" aria-label={t("Reset zoom")} title={t("Reset zoom")} onClick={() => void flow.zoomTo(1)}>{Math.round(zoom * 100)}%</button>
         <button className="icon-button" aria-label={t("Zoom in")} title={t("Zoom in")} onClick={() => void flow.zoomIn()}><Plus size={16} /></button>
-        <button className="icon-button" aria-label={t("Fit to content")} title={t("Fit to content")} onClick={() => void flow.fitView({ padding: 0.22, maxZoom: 1.35 })}><Focus size={16} /></button>
+        <button className="icon-button" aria-label={t("Fit to content")} title={t("Fit to content")} onClick={() => void flow.fitView({ padding: boardFitPadding, maxZoom: 1.35 })}><Focus size={16} /></button>
       </div>
       {menu && <div ref={contextMenuRef} className={`graph-popover${menuEdge ? ' graph-edge-menu' : ''}`} style={{
         left: Math.max(8, Math.min(menu.point.x + 11, (pane.current?.clientWidth ?? 320) - (menuEdge ? 258 : 194))),
-        top: Math.max(8, Math.min(menu.point.y + 10, (pane.current?.clientHeight ?? 350) - (menuEdge ? 365 : menu.kind === 'pane' ? 275 : 245))),
+        top: Math.max(8, Math.min(menu.point.y + 10, (pane.current?.clientHeight ?? 350) - (menuEdge ? 510 : menu.kind === 'pane' ? 275 : 245))),
       }}>
-        {menuEdge && <ConnectionMenu edge={menuEdge} onClose={() => setMenu(null)} onDelete={() => deleteSelection(new Set(), new Set([menuEdge.id]))} onChange={(changes) => {
+        {menuEdge && <ConnectionMenu edge={menuEdge} onClose={() => setMenu(null)} onDelete={() => deleteSelection(new Set(), new Set([menuEdge.id]))} onApplyToAll={() => {
+          const appearance = connectionAppearance(menuEdge);
+          apply({ ...content.current, edges: content.current.edges.map(edge => ({ ...edge, ...appearance })) });
+          rememberConnectionStyle(menuEdge);
+        }} onChange={(changes) => {
           apply({ ...content.current, edges: content.current.edges.map((edge) => edge.id === menuEdge.id ? { ...edge, ...changes } : edge) });
+          if (['style', 'direction', 'dashed', 'strokeWidth'].some(key => key in changes)) rememberConnectionStyle({ ...menuEdge, ...changes });
         }} />}
         {menuNode && <>
           {(menuNode.kind === 'link' || (!isMedia(menuNode) && menuNode.kind !== 'ink')) && <button onClick={() => editNode(menuNode)}><Pencil size={15} /> {t(" Edit")}</button>}
@@ -707,10 +748,11 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, 
           <button onClick={() => { setMenu(null); void pasteFromClipboard(menu.position); }}><Copy size={15} /> {t(" Paste")}</button>
           <button onClick={() => { setMenu(null); importFiles(() => api.chooseBoardFiles(caseId), menu.position); }}><Paperclip size={15} /> {t(" Attach files")}</button>
           <button onClick={() => { setMenu(null); setLinkDraft({ point: menu.position }); }}><Globe2 size={15} /> {t(" Add web link")}</button>
-          <button onClick={() => { setMenu(null); void flow.fitView({ padding: 0.22, maxZoom: 1.35 }); }}><Crosshair size={15} /> {t(" Fit view")}</button>
+          <button onClick={() => { setMenu(null); void flow.fitView({ padding: boardFitPadding, maxZoom: 1.35 }); }}><Crosshair size={15} /> {t(" Fit view")}</button>
         </>}
       </div>}
     </div>
+    {diagramOpen && <ProcessDiagramDialog theme={theme} connectionStyle={newConnectionStyle.current} onClose={() => setDiagramOpen(false)} onCreate={addDiagram} />}
     {draft && <NodeDialog node={draft.node} editing={draft.editing} onClose={() => setDraft(null)} onSubmit={(node) => {
       const previous = content.current;
       const former = previous.nodes.find(item => item.id === node.id);
@@ -719,7 +761,7 @@ export function GraphEditor({ caseId, caseTitle, graph, theme, canvasTextStyle, 
       setDraft(null); setTool('select');
     }} />}
     {renaming && <GraphNameDialog title={title} onClose={() => setRenaming(false)} onSubmit={(name) => {
-      if (name !== title) { setTitle(name); enqueue(name, { ...content.current, viewport: viewport.current, snap }); }
+      if (name !== title) { setTitle(name); enqueue(name, { ...content.current, viewport: viewport.current, snap, grid }); }
       setRenaming(false);
     }} />}
     {linkDraft && <BoardLinkDialog initial={linkDraft.node?.url ? { label: linkDraft.node.label, url: linkDraft.node.url } : undefined} onClose={() => setLinkDraft(null)}

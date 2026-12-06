@@ -33,7 +33,7 @@ async function diagramPreviews(item: WorkspaceRecord, theme: Theme) {
   for (const id of ids) {
     const graph = await api.getGraph(item.caseId, id);
     const images = await exportImages(item.caseId, graph.snapshot.nodes);
-    const preview = await graphPng(graphSvg(graph.snapshot, theme, images));
+    const preview = await graphPng(graphSvg(graph.snapshot, theme, images, graph.snapshot.grid));
     entries.push([id, `data:image/png;base64,${preview}`]);
   }
   return Object.fromEntries(entries);

@@ -881,6 +881,28 @@ test('system theme and canvas text defaults survive restarts without leaking bet
   assert.equal(accounts.profile().preferences.canvasTextStyle, undefined);
 });
 
+test('connection defaults persist per account and reject invalid appearance without replacing saved choices', async (context) => {
+  const env = environment(context);
+  let accounts = env.reopen();
+  await accounts.register(registration('ConnectionDefaults'));
+  assert.equal(accounts.profile().preferences.canvasConnectionStyle, undefined);
+  const expected = { style: 'curved', direction: 'none', dashed: true, strokeWidth: 6 };
+  accounts.preferences({ canvasConnectionStyle: { ...expected, label: 'Do not reuse', sourceSide: 'bottom' } });
+  assert.deepEqual(accounts.profile().preferences.canvasConnectionStyle, expected);
+  accounts.preferences({ compact: true });
+  assert.deepEqual(accounts.profile().preferences.canvasConnectionStyle, expected);
+  for (const invalid of [null, {}, { ...expected, style: 'invalid' }, { ...expected, direction: 'invalid' }, { ...expected, dashed: 'true' }, { ...expected, strokeWidth: 13 }]) {
+    assert.throws(() => accounts.preferences({ canvasConnectionStyle: invalid }), /Invalid/);
+    assert.deepEqual(accounts.profile().preferences.canvasConnectionStyle, expected);
+  }
+  accounts = env.reopen();
+  await accounts.signIn(credentials('ConnectionDefaults'));
+  assert.deepEqual(accounts.profile().preferences.canvasConnectionStyle, expected);
+  accounts.signOut();
+  await accounts.register(registration('OtherConnectionDefaults'));
+  assert.equal(accounts.profile().preferences.canvasConnectionStyle, undefined);
+});
+
 test('legacy appearance starts following the OS once and later manual choices persist', async (context) => {
   const accounts = environment(context).reopen();
   await accounts.register(registration('LegacyAppearance'));

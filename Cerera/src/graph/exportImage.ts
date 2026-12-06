@@ -1,8 +1,7 @@
 import type { Theme } from '../api';
-import { Position } from '@xyflow/react';
 import { boardColor } from './boardStyle';
-import { arrow, connectionPath, lineMarkers } from './geometry';
-import { absolutePoint, isBoardPiece, isContainer, isMedia, nodeSize, type GraphContent, type GraphNode } from './model';
+import { arrow, connectionAnchor, connectionPath, lineMarkers, sidePosition } from './geometry';
+import { absolutePoint, defaultConnectionWidth, isBoardPiece, isContainer, isMedia, nodeSize, type BoardGrid, type GraphContent, type GraphNode } from './model';
 import { parseBoardLink } from './media';
 import { textStyle } from './textStyle';
 import { textRuns } from '../../desktop/board-text-ranges.mjs';
@@ -114,7 +113,7 @@ function boardElement(node: GraphNode, box: Box, theme: Theme) {
   return `${surfaces[node.shape ?? 'rectangle']}${top}<text text-anchor="${note ? 'start' : 'middle'}" fill="${colors.ink}" font-size="13" font-weight="530">${label}</text>`;
 }
 
-export function graphSvg(content: GraphContent, theme: Theme, images = new Map<string, string>()) {
+export function graphSvg(content: GraphContent, theme: Theme, images = new Map<string, string>(), grid: BoardGrid = 'dots') {
   const colors = palettes[theme];
   const byId = new Map(content.nodes.map((node) => [node.id, node]));
   const boxes = new Map(content.nodes.map((node) => [node.id, { ...absolutePoint(node, byId), ...nodeSize(node) }]));
@@ -122,9 +121,8 @@ export function graphSvg(content: GraphContent, theme: Theme, images = new Map<s
     const from = boxes.get(edge.source), to = boxes.get(edge.target);
     if (!from || !to) return [];
     const sourceSide = edge.sourceSide ?? 'right', targetSide = edge.targetSide ?? 'left';
-    const source = { x: from.x + (sourceSide === 'right' ? from.width : 0), y: from.y + from.height / 2 };
-    const target = { x: to.x + (targetSide === 'right' ? to.width : 0), y: to.y + to.height / 2 };
-    const route = connectionPath(edge.style, source, target, from.x, sourceSide === 'left' ? Position.Left : Position.Right, targetSide === 'left' ? Position.Left : Position.Right);
+    const source = connectionAnchor(from, sourceSide), target = connectionAnchor(to, targetSide);
+    const route = connectionPath(edge.style, source, target, from.x, sidePosition[sourceSide], sidePosition[targetSide]);
     // Include the path's coordinate hull so outward bends cannot be cropped from PNG/SVG.
     const coordinates = route[0].match(/-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi)?.map(Number) ?? [];
     const xs = coordinates.filter((_, index) => index % 2 === 0), ys = coordinates.filter((_, index) => index % 2 === 1);
@@ -147,7 +145,7 @@ export function graphSvg(content: GraphContent, theme: Theme, images = new Map<s
   const edges = routes.map(({ edge, route: [path, labelX, labelY] }) => {
     const marker = lineMarkers(edge.direction, 'arrow');
     const label = edge.label ? `<rect x="${labelX - edge.label.length * 3.25 - 5}" y="${labelY - 9}" width="${edge.label.length * 6.5 + 10}" height="18" rx="4" fill="${colors.background}" stroke="${colors.border}"/><text x="${labelX}" y="${labelY + 4}" text-anchor="middle" fill="${colors.ink}" font-size="11">${escapeXml(edge.label)}</text>` : '';
-    return `<path d="${path}" fill="none" stroke="${colors.line}" stroke-width="1.25" stroke-linecap="round"${edge.dashed ? ' stroke-dasharray="5 4"' : ''}${marker.markerStart ? ` marker-start="${marker.markerStart}"` : ''}${marker.markerEnd ? ` marker-end="${marker.markerEnd}"` : ''}/>${label}`;
+    return `<path d="${path}" fill="none" stroke="${colors.line}" stroke-width="${edge.strokeWidth ?? defaultConnectionWidth}" stroke-linecap="round"${edge.dashed ? ' stroke-dasharray="5 4"' : ''}${marker.markerStart ? ` marker-start="${marker.markerStart}"` : ''}${marker.markerEnd ? ` marker-end="${marker.markerEnd}"` : ''}/>${label}`;
   }).join('');
   const nodes = content.nodes.filter((node) => !isContainer(node)).map((node) => {
     const box = boxes.get(node.id)!;
@@ -172,7 +170,10 @@ export function graphSvg(content: GraphContent, theme: Theme, images = new Map<s
     return `${surface}<text x="${box.x + (card ? 33 : 11)}" y="${box.y + (card ? 20 : 22)}" font-size="13" fill="${colors.ink}">${clipped(node.label, box.width - (card ? 44 : 22))}</text>${subtype}`;
   }).join('');
   const [left, top, boxWidth, boxHeight] = viewBox.split(' ');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${imageWidth}" height="${imageHeight}" viewBox="${viewBox}"><defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="${colors.dot}"/></pattern><marker id="arrow" markerWidth="${arrow.width}" markerHeight="${arrow.height}" refX="${arrow.tip}" refY="${arrow.middle}" orient="auto-start-reverse" markerUnits="userSpaceOnUse"><path d="${arrow.shape}" fill="${colors.line}"/></marker></defs><rect x="${left}" y="${top}" width="${boxWidth}" height="${boxHeight}" fill="${colors.background}"/><rect x="${left}" y="${top}" width="${boxWidth}" height="${boxHeight}" fill="url(#grid)"/><g font-family="Segoe UI, Arial, sans-serif">${frames}${edges}${nodes}</g></svg>`;
+  const gridMark = grid === 'lines' ? `<path d="M20 0H0V20" fill="none" stroke="${colors.dot}" stroke-width=".5"/>` : `<circle cx="1" cy="1" r="1" fill="${colors.dot}"/>`;
+  const gridSize = grid === 'lines' ? 20 : 24;
+  const arrowMarker = `<marker id="arrow" viewBox="0 0 ${arrow.width} ${arrow.height}" markerWidth="${arrow.width / defaultConnectionWidth}" markerHeight="${arrow.height / defaultConnectionWidth}" refX="${arrow.tip}" refY="${arrow.middle}" orient="auto-start-reverse" markerUnits="strokeWidth"><path d="${arrow.shape}" fill="${colors.line}"/></marker>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${imageWidth}" height="${imageHeight}" viewBox="${viewBox}"><defs><pattern id="grid" width="${gridSize}" height="${gridSize}" patternUnits="userSpaceOnUse">${gridMark}</pattern>${arrowMarker}</defs><rect x="${left}" y="${top}" width="${boxWidth}" height="${boxHeight}" fill="${colors.background}"/>${grid === 'none' ? '' : `<rect x="${left}" y="${top}" width="${boxWidth}" height="${boxHeight}" fill="url(#grid)"/>`}<g font-family="Segoe UI, Arial, sans-serif">${frames}${edges}${nodes}</g></svg>`;
   return { svg, imageWidth, imageHeight };
 }
 

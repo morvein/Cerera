@@ -9,7 +9,7 @@ import { OrganizedList } from '../Organization';
 import { ErrorMessage } from '../ui';
 import { GraphEditor } from './GraphEditor';
 import { GraphNameDialog } from './dialogs';
-import type { BoardTextStyle, GraphDocument, GraphSummary } from './model';
+import type { BoardTextStyle, ConnectionAppearance, GraphDocument, GraphSummary } from './model';
 import type { RegisterGraphSave, SaveGraph } from './useGraphSave';
 import type { WorkspaceRecord } from '../records/types';
 import '@xyflow/react/dist/style.css';
@@ -23,9 +23,10 @@ export function GraphLanding({ cases, onOpen, onCases }: { cases: CaseItem[]; on
       <CaseRows items={cases} onSelect={onOpen} empty={t("Create an investigation to add its first graph.")} /></section></>;
 }
 
-export function GraphWorkspace({ item, theme, canvasTextStyle, onTextStyle, registerSave, flush, notify, focused, onFocusMode, target, onOpenRecord }: {
+export function GraphWorkspace({ item, theme, canvasTextStyle, onTextStyle, canvasConnectionStyle, onConnectionStyle, registerSave, flush, notify, focused, onFocusMode, target, onOpenRecord }: {
   item: CaseItem; theme: Theme; registerSave: RegisterGraphSave; flush: SaveGraph;
   canvasTextStyle?: BoardTextStyle; onTextStyle: (style: BoardTextStyle) => void;
+  canvasConnectionStyle?: ConnectionAppearance; onConnectionStyle: (style: ConnectionAppearance) => void;
   notify: (message: string, error?: boolean) => void;
   focused: boolean; onFocusMode: () => void;
   target: string | null; onOpenRecord: (item: WorkspaceRecord) => void;
@@ -96,6 +97,7 @@ export function GraphWorkspace({ item, theme, canvasTextStyle, onTextStyle, regi
     {document && <ReactFlowProvider key={document.id}>
       <GraphEditor caseId={item.id} caseTitle={item.title} graph={document} theme={theme} registerSave={registerSave} onSaved={onSaved} onNotice={notify}
         canvasTextStyle={canvasTextStyle} onTextStyle={onTextStyle}
+        canvasConnectionStyle={canvasConnectionStyle} onConnectionStyle={onConnectionStyle}
         boardControls={boardControls} focused={focused} onFocusMode={onFocusMode} records={records} onOpenRecord={onOpenRecord} />
     </ReactFlowProvider>}
     {!document && loading && <p className="graph-loading" role="status">{t("Loading graphs…")}</p>}

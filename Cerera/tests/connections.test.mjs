@@ -2,14 +2,33 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { Position } from '@xyflow/react';
 import { normalizeGraphSnapshot } from '../desktop/graphs.mjs';
-import { connectionPath } from '../src/graph/geometry.ts';
-import { canvasEdges } from '../src/graph/model.ts';
+import { connectionPath, lineMarkers } from '../src/graph/geometry.ts';
+import { canvasEdges, connectionAppearance, defaultConnectionWidth, pasteContent, selectedContent } from '../src/graph/model.ts';
 
 const edge = { id: 'line', source: 'a', target: 'b', style: 'curved', direction: 'forward', dashed: false, label: '' };
 const snapshot = {
   nodes: ['a', 'b'].map((id, index) => ({ id, kind: 'label', label: id, description: '', entityType: '', position: { x: 200, y: index * 180 } })),
   edges: [edge], viewport: { x: 0, y: 0, zoom: 1 }, snap: false,
 };
+
+test('connection widths and disabled arrowheads survive validation, canvas conversion and copying', () => {
+  assert.deepEqual(connectionAppearance({ ...edge, label: 'Keep this only here', sourceSide: 'top' }), { style: 'curved', direction: 'forward', dashed: false, strokeWidth: 1.25 });
+  assert.equal(defaultConnectionWidth, 1.25);
+  assert.equal(normalizeGraphSnapshot(snapshot).edges[0].strokeWidth, undefined);
+  for (const strokeWidth of [.5, 1.25, 1.7, 6, 12]) for (const direction of ['none', 'forward', 'reverse', 'both']) {
+    const input = { ...snapshot, edges: [{ ...edge, strokeWidth, direction }] };
+    const saved = normalizeGraphSnapshot(input);
+    assert.deepEqual(saved, input);
+    assert.deepEqual(canvasEdges(saved.edges)[0].data, input.edges[0]);
+    const copied = pasteContent(selectedContent(saved, new Set(['a', 'b'])), { x: 30, y: 30 });
+    assert.equal(copied.edges[0].strokeWidth, strokeWidth);
+    assert.equal(copied.edges[0].direction, direction);
+  }
+  assert.deepEqual(lineMarkers('none', 'arrow'), { markerStart: undefined, markerEnd: undefined });
+  for (const strokeWidth of [null, '2', 0, -.5, .49, 12.01, NaN, Infinity, {}]) {
+    assert.throws(() => normalizeGraphSnapshot({ ...snapshot, edges: [{ ...edge, strokeWidth }] }), /coordinates or size/);
+  }
+});
 
 test('legacy arrows keep their right-to-left anchors without a data migration', () => {
   assert.deepEqual(normalizeGraphSnapshot(snapshot), snapshot);
@@ -20,8 +39,8 @@ test('legacy arrows keep their right-to-left anchors without a data migration', 
     connectionPath('orthogonal', { x: 300, y: 20 }, { x: 500, y: 90 }, 200, Position.Right, Position.Left));
 });
 
-test('all four anchor combinations survive normalization and map to actual handles', () => {
-  for (const sourceSide of ['left', 'right']) for (const targetSide of ['left', 'right']) {
+test('all sixteen anchor combinations survive normalization and map to actual handles', () => {
+  for (const sourceSide of ['left', 'right', 'top', 'bottom']) for (const targetSide of ['left', 'right', 'top', 'bottom']) {
     const connection = { ...edge, sourceSide, targetSide };
     const saved = normalizeGraphSnapshot({ ...snapshot, edges: [connection] });
     assert.deepEqual(saved.edges, [connection]);
@@ -30,8 +49,17 @@ test('all four anchor combinations survive normalization and map to actual handl
     assert.equal(canvas.targetHandle, targetSide);
     assert.equal(canvas.reconnectable, true);
   }
-  for (const key of ['sourceSide', 'targetSide']) for (const invalid of [null, 'top', '', {}, 1]) {
+  for (const key of ['sourceSide', 'targetSide']) for (const invalid of [null, 'diagonal', '', {}, 1]) {
     assert.throws(() => normalizeGraphSnapshot({ ...snapshot, edges: [{ ...edge, [key]: invalid }] }), /connection side/);
+  }
+});
+
+test('top and bottom same-side curves bow outside their captions', () => {
+  for (const side of [Position.Top, Position.Bottom]) for (const endX of [200, 400, 0]) {
+    const [path, x, y] = connectionPath('curved', { x: 200, y: 100 }, { x: endX, y: 100 }, undefined, side, side);
+    assert.ok(Number.isFinite(x));
+    assert.ok(side === Position.Top ? y < 100 : y > 100);
+    assert.doesNotMatch(path, /NaN|Infinity/);
   }
 });
 

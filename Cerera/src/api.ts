@@ -1,6 +1,6 @@
 import { version as appVersion } from '../package.json';
 import { getLanguage, t } from './i18n';
-import type { BoardClipboard, BoardFile, BoardFileData, BoardTextStyle, BoardUpload, ExportFormat, GraphDocument, GraphSnapshot, GraphSummary } from './graph/model';
+import type { BoardClipboard, BoardFile, BoardFileData, BoardTextStyle, BoardUpload, ConnectionAppearance, ExportFormat, GraphDocument, GraphSnapshot, GraphSummary } from './graph/model';
 import type { CaseRecordKind, DocumentFormat, RecordDraft, RecordKind, SearchResult, WorkspaceRecord } from './records/types';
 
 export { appVersion };
@@ -8,7 +8,7 @@ export { appVersion };
 export type Theme = 'light' | 'dark';
 export type ThemePreference = Theme | 'system';
 export type CaseView = 'bubbles' | 'list';
-export type Preferences = { theme: ThemePreference; canvasTextStyle?: BoardTextStyle; caseView: CaseView; compact: boolean; reducedMotion: boolean; language:'en'|'ru' };
+export type Preferences = { theme: ThemePreference; canvasTextStyle?: BoardTextStyle; canvasConnectionStyle?: ConnectionAppearance; caseView: CaseView; compact: boolean; reducedMotion: boolean; language:'en'|'ru' };
 export type Profile = { username: string; preferences: Preferences; notice?: string };
 export type CaseStatus = 'active' | 'completed' | 'archived';
 export type Organization = { folder?: string; favorite?: boolean };

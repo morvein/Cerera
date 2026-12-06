@@ -4,7 +4,7 @@ import { randomBytes, randomUUID } from 'node:crypto';
 import { passwordKey, seal, unseal } from './crypto.mjs';
 import { openRegistry, openVault, transaction } from './database.mjs';
 import { InputError, Investigations } from './investigations.mjs';
-import { Graphs, normalizeTextStyle } from './graphs.mjs';
+import { Graphs, normalizeConnectionAppearance, normalizeTextStyle } from './graphs.mjs';
 
 const keepFor = 30 * 24 * 60 * 60 * 1000;
 const defaults = { theme: 'system', themeVersion: 1, caseView: 'bubbles', compact: false, reducedMotion: false, language:'en' };
@@ -189,6 +189,7 @@ export class Accounts {
     const preferences = { ...profile.preferences };
     if (['light', 'dark', 'system'].includes(input?.theme)) preferences.theme = input.theme;
     if (input?.canvasTextStyle !== undefined) preferences.canvasTextStyle = normalizeTextStyle(input.canvasTextStyle);
+    if (input?.canvasConnectionStyle !== undefined) preferences.canvasConnectionStyle = normalizeConnectionAppearance(input.canvasConnectionStyle);
     if (input?.caseView === 'bubbles' || input?.caseView === 'list') preferences.caseView = input.caseView;
     if (typeof input?.compact === 'boolean') preferences.compact = input.compact;
     if (typeof input?.reducedMotion === 'boolean') preferences.reducedMotion = input.reducedMotion;
