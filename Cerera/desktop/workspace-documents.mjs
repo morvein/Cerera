@@ -1,4 +1,4 @@
-import MarkdownIt from 'markdown-it';
+import { markdown } from './document-markdown.mjs';
 import { readFileSync } from 'node:fs';
 import { InputError } from './investigations.mjs';
 import reportPage from './report-page.json' with { type: 'json' };
@@ -7,23 +7,6 @@ import { systematisationFlow } from './systematisation-document.mjs';
 const flowTypography = readFileSync(new URL('./report-style.css', import.meta.url), 'utf8');
 
 export const escapeHtml = (text) => String(text ?? '').replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
-
-const markdown = new MarkdownIt({ html: false, linkify: false, breaks: true }).disable('image');
-markdown.validateLink = (url) => /^https?:\/\//i.test(url);
-markdown.core.ruler.after('inline', 'underline', (state) => {
-  for (const inline of state.tokens) {
-    if (inline.type !== 'inline') continue;
-    inline.children = inline.children.flatMap((token) => {
-      if (token.type !== 'text' || !token.content.includes('++')) return [token];
-      return token.content.split(/(\+\+[^+\n]+\+\+)/g).filter(Boolean).flatMap((part) => {
-        const value = new state.Token('text', '', 0);
-        if (!part.startsWith('++') || !part.endsWith('++') || part.length <= 4) { value.content = part; return [value]; }
-        value.content = part.slice(2, -2);
-        return [new state.Token('u_open', 'u', 1), value, new state.Token('u_close', 'u', -1)];
-      });
-    });
-  }
-});
 
 const themes = {
   paper: { bg: '#fff', text: '#1d2328', muted: '#4f5860', line: '#d1d6da', surface: '#f3f5f6' },

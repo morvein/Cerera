@@ -15,6 +15,7 @@ const methods = [
 
 methods.push('transferSystematisation');
 methods.push('transferHypothesis');
+methods.push('transferDossier');
 methods.push('windowLanguage');
 const api = Object.fromEntries(methods.map((method) => [method, async (...args) => {
   const result = await ipcRenderer.invoke(`cerera:${method}`, ...args);

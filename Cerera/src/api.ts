@@ -101,6 +101,7 @@ interface CereraApi {
   exportDocument(caseId: string | null, id: string, format: DocumentFormat, diagrams: Record<string, string>): Promise<boolean>;
   transferSystematisation(caseId: string, id: string, targetId: string | null): Promise<WorkspaceRecord>;
   transferHypothesis(caseId: string, id: string, targetId: string | null): Promise<WorkspaceRecord>;
+  transferDossier(caseId: string, id: string, targetId: string | null, diagrams: Record<string, string>): Promise<WorkspaceRecord>;
   openRecordLink(caseId: string | null, id: string): Promise<void>;
   copyWorkspaceText(value: string): Promise<void>;
   confirmReportSave: ConfirmReportSave;

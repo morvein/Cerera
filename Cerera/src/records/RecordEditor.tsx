@@ -136,12 +136,14 @@ export function RecordEditor(props: Props) {
   const sheetWork = useRef<Promise<void> | null>(null);
   const { draft, update, state, commit, stored } = useEditor(props, sheetWork);
   const formId = useId();
-  const [action, setAction] = useState<'' | 'preview' | 'export' | 'attach'>('');
+  const [action, setAction] = useState<'' | 'preview' | 'export' | 'attach' | 'transfer'>('');
   const [preview, setPreview] = useState('');
   const [focus, setFocus] = useState(false);
   const [hashes, setHashes] = useState<Record<string, { sha256: string; verified: boolean }>>({});
   const [archive, setArchive] = useState(false);
   const [transfer, setTransfer] = useState(false);
+  const [transferImages, setTransferImages] = useState<Record<string, string>>({});
+  const transferable = kind === 'hypothesis' || kind === 'dossier';
   const section = sections[kind];
   const bookmarkLabel = props.bookmarked ? 'Убрать отчёт из закладок' : 'Добавить отчёт в закладки';
   const document = usesBlocks(kind);
@@ -208,6 +210,16 @@ export function RecordEditor(props: Props) {
     finally { setAction(''); }
   }
 
+  async function prepareTransfer() {
+    setAction('transfer');
+    try {
+      if (!await commit()) return;
+      setTransferImages(kind === 'dossier' ? await diagramPreviews(stored.current!, theme) : {});
+      setTransfer(true);
+    } catch (failure) { notice(errorText(failure), true); }
+    finally { setAction(''); }
+  }
+
   const Details = visual ? 'details' : 'div';
   const exportMenu = document && item && <select aria-label={t("Export document")} value="" disabled={action !== ''} onChange={(event) => void output(event.target.value as DocumentFormat)}>
     <option disabled value="">{t("Export…")}</option><option value="pdf">{t("PDF")}</option><option value="html">{t("HTML")}</option><option value="markdown">{t("Markdown")}</option></select>;
@@ -240,13 +252,13 @@ export function RecordEditor(props: Props) {
         aria-pressed={props.bookmarked} disabled={props.bookmarkBusy} onClick={() => props.onBookmark(item, !props.bookmarked)}><Star size={16} /></button>}
       {item && active && <button type="button" className="icon-button" aria-label={t("Archive record")} title={t("Archive record")} onClick={() => setArchive(true)}><Trash2 size={16} /></button>}
     </div></div>
-    {kind === 'hypothesis' && active && <div className="hypothesis-document-actions record-action-row">
+    {transferable && active && <div className="hypothesis-document-actions record-action-row">
       <button type="button" className="secondary small" disabled={!item || action !== ''} onClick={() => void output()}><Eye size={15} />{preview ? t('Back to editing') : t('Preview')}</button>
-      <button type="button" className="secondary small" disabled={!item || action !== ''} onClick={() => void run(async () => { if (await commit()) setTransfer(true); })}><FileText size={15} />{t('Перенести в Report')}</button>
+      <button type="button" className="secondary small" disabled={!item || action !== ''} onClick={() => void prepareTransfer()}><FileText size={15} />{t('Перенести в Report')}</button>
       <button type="button" className="primary small" disabled={!item || action !== ''} onClick={() => void output('pdf')}><Download size={15} />{action === 'export' ? t('Preparing…') : t('Download PDF')}</button>
-      {!item && <span className="record-save">{t('Save the hypothesis to preview, export or add it to a report.')}</span>}
+      {!item && <span className="record-save">{t(kind === 'hypothesis' ? 'Save the hypothesis to preview, export or add it to a report.' : 'Save the dossier to preview, export or add it to a report.')}</span>}
     </div>}
-    {transfer && caseId && item && <TransferDialog caseId={caseId} sourceId={item.id} sourceKind="hypothesis" onClose={() => setTransfer(false)} onDone={report => { setTransfer(false); notice('Документ перенесен в Reports.'); onOpen(report); }} />}
+    {transfer && caseId && item && <TransferDialog caseId={caseId} sourceId={item.id} sourceKind={kind === 'dossier' ? 'dossier' : 'hypothesis'} diagrams={transferImages} onClose={() => setTransfer(false)} onDone={report => { setTransfer(false); notice('Документ перенесен в Reports.'); onOpen(report); }} />}
     {kind === 'hypothesis' && preview && <div className="hypothesis-document-preview"><iframe className="record-print-preview" title={t('PDF preview')} sandbox="" src={preview} /></div>}
     {!active && <div className="record-editor-body"><p>{t("This entry is in Trash.")}</p><button className="secondary" onClick={() => void run(async () => { onSaved(await api.changeRecord(caseId, item!.id, 'restore')); notice('Record restored.'); })}>{t("Restore record")}</button></div>}
     {active && <form hidden={kind === 'hypothesis' && Boolean(preview)} id={formId} className={`record-editor-body form-stack${visual ? ' record-paper-form' : ''}`}

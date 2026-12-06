@@ -7024,5 +7024,8 @@
   ["Edit template {0}", "Редактировать шаблон {0}"],
   ["Add headings, text and tables. Your template will be available in Dossiers in every investigation.", "Добавьте заголовки, текст и таблицы. Шаблон будет доступен в разделе «Досье» во всех расследованиях."],
   ["Create a template with your own headings, text and tables to reuse in new dossiers.", "Создайте шаблон со своими заголовками, текстом и таблицами для новых досье."],
-  ["Follow system", "Как в системе"]
+  ["Follow system", "Как в системе"],
+  ["Save the dossier to preview, export or add it to a report.", "Сохраните досье для предпросмотра, скачивания PDF и переноса в отчёт."],
+  ["Choose a dossier to transfer.", "Выберите досье для переноса."],
+  ["Choose a valid graph image.", "Выберите корректное изображение графа."]
 ]

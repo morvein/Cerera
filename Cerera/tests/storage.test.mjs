@@ -200,6 +200,52 @@ test('hypothesis PDF content transfers as an editable snapshot to new and existi
   assert.throws(() => renderDocument(investigation.id, records.get(investigation.id, source.id), graphs), /Choose a document/);
 });
 
+test('dossiers transfer editable content, citations, attachments and graph snapshots without changing the source', async context => {
+  const accounts = environment(context).reopen();
+  await accounts.register(registration('DossierReports'));
+  const { cases, graphs } = accounts.requireSession(), records = graphs.records;
+  const investigation = cases.create({ title: 'Dossier reports' }), other = cases.create({ title: 'Other' });
+  const evidence = records.save(investigation.id, 'source', null, { title: 'Registry', fields: { url: 'https://example.test/registry' }, description: 'Verified source' });
+  const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=', 'base64');
+  const [image, file] = graphs.assets.add(investigation.id, [{ name: 'Photo.png', data: png }, { name: 'Evidence.txt', data: Buffer.from('Original evidence') }]);
+  const graph = graphs.create(investigation.id, 'Connections');
+  const source = records.save(investigation.id, 'dossier', null, { title: 'Company dossier', description: 'Summary <script>', tags: 'company', folder: 'Dossiers',
+    refs: [{ id: evidence.id, role: 'related' }], files: [file.id], blocks: [
+      { id: 'heading', kind: 'heading', text: 'Owners', level: 1 },
+      { id: 'text', kind: 'markdown', text: '**Иван**\n\n| Name | Role |\n| --- | --- |\n| Иван | Director |\n\n- Verified' },
+      { id: 'citation', kind: 'source', ref: evidence.id }, { id: 'image', kind: 'image', ref: image.id, text: 'Subject photo' },
+      { id: 'file', kind: 'file', ref: file.id }, { id: 'graph', kind: 'graph', ref: graph.id },
+    ] });
+  const before = records.get(investigation.id, source.id);
+  const diagrams = { [graph.id]: `data:image/png;base64,${png.toString('base64')}` };
+  const copy = records.transferDossier(investigation.id, source.id, null, 'ru', diagrams);
+  assert.equal(copy.fields.reportMode, 'flow');
+  assert.equal(copy.flow.content.filter(node => node.type === 'reportImage').length, 2);
+  assert.ok(copy.flow.content.some(node => node.type === 'table'));
+  assert.deepEqual(copy.refs, source.refs); assert.deepEqual(copy.files, source.files);
+  const output = renderDocument(investigation.id, copy, graphs);
+  for (const value of ['Owners', 'Иван', '<table>', '<strong>', 'https://example.test/registry', 'Subject photo', 'Connections', 'Evidence.txt', '&lt;script&gt;']) assert.ok(output.html.includes(value), value);
+  const target = records.save(investigation.id, 'report', null, { title: 'Existing', fields: { reportMode: 'flow' }, refs: source.refs, files: source.files,
+    flow: { type: 'doc', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Keep this' }] }] } });
+  const appended = records.transferDossier(investigation.id, source.id, target.id, 'ru', diagrams);
+  assert.deepEqual(appended.flow.content[0], target.flow.content[0]);
+  assert.equal(appended.flow.content[1].type, 'pageBreak');
+  assert.equal(appended.refs.length, 1); assert.equal(appended.files.length, 1);
+  assert.deepEqual(records.get(investigation.id, source.id), before);
+  const imported = importCase(graphs, exportCase(graphs, investigation.id));
+  const importedCopy = records.list(imported.id, 'report').find(item => item.title === copy.title);
+  assert.match(renderDocument(imported.id, importedCopy, graphs).html, /Subject photo/);
+  const count = graphs.assets.list(investigation.id).length;
+  const oversized = records.save(investigation.id, 'report', null, { title: 'Full report', fields: { reportMode: 'flow' }, flow: { type: 'doc', content: Array.from({ length: 50 }, () => ({ type: 'reportImage', attrs: { asset: image.id } })) }, files: Array.from({ length: 50 }, (_, i) => graphs.assets.add(investigation.id, [{ name: `file${i}`, data: Buffer.from('a') }])[0].id) });
+  assert.throws(() => records.transferDossier(investigation.id, source.id, oversized.id, 'ru', diagrams), /too many items/);
+  assert.equal(graphs.assets.list(investigation.id).length, count + 50);
+  assert.throws(() => records.transferDossier(other.id, source.id), /not found/);
+  assert.throws(() => records.transferDossier(investigation.id, source.id, evidence.id), /writing report/);
+  assert.throws(() => records.transferDossier(investigation.id, source.id, null, 'ru', { [graph.id]: 'invalid' }), /valid graph image/);
+  records.change(investigation.id, source.id, 'delete');
+  assert.throws(() => records.transferDossier(investigation.id, source.id), /Choose a dossier/);
+});
+
 test('workspace search finds words across inline formatting without joining separate paragraphs', async (context) => {
   const accounts = environment(context).reopen();
   await accounts.register(registration('SearchFormatting'));

@@ -293,6 +293,7 @@ function registerHandlers() {
     saveRecord: (caseId, kind, id, input) => accounts.requireSession().graphs.records.save(caseId, kind, id, input),
     transferSystematisation: (caseId, id, targetId) => accounts.requireSession().graphs.records.transferSystematisation(caseId, id, targetId,uiLanguage),
     transferHypothesis: (caseId, id, targetId) => accounts.requireSession().graphs.records.transferHypothesis(caseId, id, targetId,uiLanguage),
+    transferDossier: (caseId, id, targetId, diagrams) => accounts.requireSession().graphs.records.transferDossier(caseId, id, targetId, uiLanguage, diagrams),
     changeRecord: (caseId, id, action) => accounts.requireSession().graphs.records.change(caseId, id, action),
     renameRecordFolder: (caseId, kind, from, to) => accounts.requireSession().graphs.records.renameFolder(caseId, kind, from, to),
     searchWorkspace: (query, caseId) => accounts.requireSession().graphs.records.search(query, caseId),

@@ -4,7 +4,7 @@ import { api, errorText } from "../api";
 import { Dialog, ErrorMessage } from "../ui";
 import type { WorkspaceRecord } from "./types";
 
-export function TransferDialog({ caseId, sourceId, sourceKind = "systematisation", onClose, onDone }: { caseId:string; sourceId:string; sourceKind?:"systematisation" | "hypothesis"; onClose:() => void; onDone:(report:WorkspaceRecord) => void }) {
+export function TransferDialog({ caseId, sourceId, sourceKind = "systematisation", diagrams = {}, onClose, onDone }: { caseId:string; sourceId:string; sourceKind?:"systematisation" | "hypothesis" | "dossier"; diagrams?:Record<string, string>; onClose:() => void; onDone:(report:WorkspaceRecord) => void }) {
   useLanguage();
   const [reports, setReports] = useState<WorkspaceRecord[]>([]);
   const [target, setTarget] = useState('');
@@ -20,7 +20,8 @@ export function TransferDialog({ caseId, sourceId, sourceKind = "systematisation
   }, [caseId, reload]);
   return <Dialog title={t("Перенести в Report")} busy={busy} onClose={onClose}><form className="dialog-form form-stack" onSubmit={async event => {
     event.preventDefault(); setBusy(true); setError('');
-    try { onDone(await (sourceKind === "hypothesis" ? api.transferHypothesis : api.transferSystematisation)(caseId, sourceId, target || null)); }
+    try { onDone(await (sourceKind === "dossier" ? api.transferDossier(caseId, sourceId, target || null, diagrams)
+      : (sourceKind === "hypothesis" ? api.transferHypothesis : api.transferSystematisation)(caseId, sourceId, target || null))); }
     catch (failure) { setError(errorText(failure)); }
     finally { setBusy(false); }
   }}><p>{t("Весь документ будет перенесен вместе с разделами, списками и таблицами. В Reports можно редактировать текст и ячейки.")}</p>

@@ -25,7 +25,7 @@ const operations = {
   organize_file: '{caseId,id,folder?,favorite?}: organize attachment.',
   verify_file: '{caseId,id}: verify attachment hash.',
   bookmark_report: '{caseId,id,enabled:boolean}: bookmark/unbookmark report.',
-  transfer_to_report: '{caseId,id,targetId:null|string}: transfer a systematisation dossier or hypothesis into a new/existing report.',
+  transfer_to_report: '{caseId,id,targetId:null|string}: transfer a dossier or hypothesis into a new/existing report.',
   list_editor_reports: '{library,query?}: list saved reports in the Cerera report editor (Polya); library names come from overview.',
   get_editor_report: '{library,id}: read full editor report including doc, page, fonts and updated timestamp.',
   read_editor_asset: '{library,id}: read an image asset by its hash from an editor report, up to 8 MB.',
@@ -116,6 +116,7 @@ export function workspaceOperation(owner, name, raw, editor, allowChanges = true
     case 'transfer_to_report': {
       const item = records.get(caseId, p.id);
       if (item.kind === 'hypothesis') return records.transferHypothesis(caseId, p.id, p.targetId ?? null, 'ru');
+      if (item.kind === 'dossier' && !item.fields.sysTemplate) return records.transferDossier(caseId, p.id, p.targetId ?? null, 'ru');
       if (item.kind !== 'dossier' || !item.fields.sysTemplate) throw new InputError('Choose a hypothesis or systematisation dossier.');
       return records.transferSystematisation(caseId, p.id, p.targetId ?? null, 'ru');
     }

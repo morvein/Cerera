@@ -7,6 +7,7 @@ import { flowImageIds, flowText, normalizeFlow } from './report-flow.mjs';
 import { normalizeSystematisation, normalizeSystematisationSchema } from './systematisation.mjs';
 import { systematisationFlow } from './systematisation-document.mjs';
 import { hypothesisFlow } from './hypothesis-document.mjs';
+import { dossierFlow } from './dossier-document.mjs';
 
 export const caseKinds = ['entity', 'source', 'dossier', 'report', 'hypothesis'];
 export const libraryKinds = ['template', 'tool'];
@@ -211,7 +212,7 @@ export class WorkspaceRecords {
     }
   }
 
-  save(caseId, kind, id, input) {
+  save(caseId, kind, id, input, prepare) {
     const owner = this.scope(caseId, kind);
     const body = normalizeRecord(owner, kind, input);
     return transaction(this.db, () => {
@@ -220,6 +221,7 @@ export class WorkspaceRecords {
       const now = new Date().toISOString();
       const item = { ...body, id: prior?.id ?? randomUUID(), caseId: owner, kind,
         createdAt: prior?.createdAt ?? now, updatedAt: now, deletedAt: null, revision: (prior?.revision ?? -1) + 1 };
+      prepare?.();
       this.validateLinks(owner, item);
       this.insert(item);
       if (kind === 'report' && prior && prior.title !== item.title) {
@@ -267,6 +269,37 @@ export class WorkspaceRecords {
     }
     return this.save(caseId, 'report', null, { title:source.title, folder:source.folder, tags:source.tags,
       fields:{ reportMode:'flow', reportStyle:'systematisation' }, flow, layout:{ ...source.layout, numbering:false, header:'', footer:'' } });
+  }
+
+  transferDossier(caseId, id, targetId = null, language = 'ru', diagrams = {}) {
+    const source = this.get(caseId, id);
+    if (source.deletedAt || source.kind !== 'dossier' || source.fields.sysTemplate) throw new InputError('Choose a dossier to transfer.');
+    const target = targetId === null ? null : this.get(caseId, targetId);
+    if (target && (target.deletedAt || target.kind !== 'report' || target.fields.reportMode !== 'flow' || !target.flow)) throw new InputError('Choose a writing report to append this document.');
+    const snapshots = {}, uploads = [];
+    for (const graphId of new Set(source.blocks.filter(block => block.kind === 'graph').map(block => block.ref))) {
+      const graph = this.graphs.get(caseId, graphId), uri = diagrams?.[graphId];
+      if (uri === undefined) continue;
+      if (typeof uri !== 'string' || uri.length > 22_000_000 || !/^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]*={0,2}$/.test(uri)) throw new InputError('Choose a valid graph image.');
+      const assetId = randomUUID(); snapshots[graphId] = assetId;
+      uploads.push({ id: assetId, name: `${graph.title}.png`, data: Buffer.from(uri.slice(22), 'base64') });
+    }
+    const flow = dossierFlow(source, this.list(caseId), this.graphs.assets, this.graphs, snapshots, language);
+    const refs = source.refs.filter(ref => !this.get(caseId, ref.id).deletedAt);
+    const known = new Set(refs.map(ref => ref.id));
+    for (const block of source.blocks) if (block.kind === 'source' && !known.has(block.ref) && !this.get(caseId, block.ref).deletedAt) {
+      refs.push({ id: block.ref, role: 'related' }); known.add(block.ref);
+    }
+    const files = [...new Set([...source.files, ...source.blocks.filter(block => block.kind === 'file').map(block => block.ref)])];
+    const input = target ? { ...target,
+      refs: [...target.refs, ...refs.filter(ref => !target.refs.some(existing => existing.id === ref.id))],
+      files: [...new Set([...target.files, ...files])],
+      flow: { type: 'doc', content: [...target.flow.content, { type: 'pageBreak' }, ...flow.content] },
+    } : { title: source.title, folder: source.folder, tags: source.tags, refs, files, flow,
+      fields: { reportMode: 'flow', reportStyle: 'systematisation' }, layout: source.layout };
+    return this.save(caseId, 'report', target?.id ?? null, input, () => {
+      for (const upload of uploads) this.graphs.assets.insert(caseId, upload, upload.id);
+    });
   }
 
   change(caseId, id, action) {
