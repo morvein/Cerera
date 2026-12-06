@@ -54,3 +54,26 @@ test('rounded same-side arrows route outside texts and opposite-side arrows foll
   const [reverse] = connectionPath('curved', { x: 200, y: 0 }, { x: 100, y: 180 }, 200, Position.Left, Position.Right);
   assert.match(reverse, /^M200,0 C150,0 150,180 100,180$/);
 });
+
+test('labels on unequal rounded routes sit halfway along the line, including its bends', () => {
+  // The first horizontal leg is longer than half the entire route. The label
+  // belongs on that leg, rather than on the outer vertical segment.
+  const cornerLength = 12 * (1 + Math.asinh(1) / Math.SQRT2);
+  const halfLength = (640 + 180 + 40 - 4 * 12 + 2 * cornerLength) / 2;
+  for (const [source, target] of [
+    [{ x: 200, y: 0 }, { x: 800, y: 180 }],
+    [{ x: 800, y: 180 }, { x: 200, y: 0 }],
+  ]) {
+    const [, x, y] = connectionPath('orthogonal', source, target, undefined, Position.Right, Position.Right);
+    assert.ok(Math.abs(x - (200 + halfLength)) < .05, `label x: ${x}`);
+    assert.equal(y, 0);
+  }
+});
+
+test('straight and zero-length connections keep finite centered labels', () => {
+  assert.deepEqual(connectionPath('straight', { x: -100, y: 20 }, { x: 500, y: 180 }).slice(1), [200, 100, 300, 80]);
+  for (const style of ['straight', 'curved', 'orthogonal']) {
+    const [, x, y] = connectionPath(style, { x: 200, y: 100 }, { x: 200, y: 100 });
+    assert.ok(Number.isFinite(x) && Number.isFinite(y));
+  }
+});
